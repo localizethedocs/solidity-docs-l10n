@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Solidity latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-05-11 11:02+0000\n"
+"POT-Creation-Date: 2026-11-30 21:01+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -71,8 +71,8 @@ msgstr ""
 #: non-default cases followed by default-case.:-1 ../../../paths containing
 #: dots declarations outside
 msgid ""
-".. syntax:autogrammar:: SolidityParser.g4    :root-rule: SolidityParser."
-"sourceUnit    :undocumented:    :cc-to-dash:"
+".. syntax:autogrammar:: SolidityParser.g4    :root-rule: "
+"SolidityParser.sourceUnit    :undocumented:    :cc-to-dash:"
 msgstr ""
 
 #: ../../../Import directives import identifiers from different files.:33
@@ -157,12 +157,11 @@ msgid ""
 "assumed if no mutability is specified."
 msgstr ""
 
-#: ../../../An override specifier used for functions, modifiers or state
-#: variables.:156
+#: ../../../An override specifier used for functions, or state variables.:156
 msgid ""
-"An override specifier used for functions, modifiers or state variables. In "
-"cases where there are ambiguous declarations in several base contracts being "
-"overridden, a complete list of base contracts has to be given."
+"An override specifier used for functions, or state variables. In cases where "
+"there are ambiguous declarations in several base contracts being overridden, "
+"a complete list of base contracts has to be given."
 msgstr ""
 
 #: ../../../The definition of contract, library, interface or free
@@ -181,90 +180,90 @@ msgid ""
 "statement for the body of a function to which the modifier is applied."
 msgstr ""
 
-#: ../../../Definition of the special fallback function.:206
+#: ../../../Definition of the special fallback function.:197
 msgid "Definition of the special fallback function."
 msgstr ""
 
-#: ../../../Definition of the special receive function.:229
+#: ../../../Definition of the special receive function.:220
 msgid "Definition of the special receive function."
 msgstr ""
 
 #: ../../../Definition of a struct. Can occur at top-level within source unit
-#: or contract, library interface.:250
+#: or contract, library interface.:241
 msgid ""
 "Definition of a struct. Can occur at top-level within a source unit or "
 "within a contract, library or interface."
 msgstr ""
 
-#: ../../../The declaration of a named struct member.:254
+#: ../../../The declaration of a named struct member.:245
 msgid "The declaration of a named struct member."
 msgstr ""
 
 #: ../../../Definition of an enum. Can occur at top-level within a source unit
-#: or contract, library interface.:258
+#: or contract, library interface.:249
 msgid ""
 "Definition of an enum. Can occur at top-level within a source unit or within "
 "a contract, library or interface."
 msgstr ""
 
 #: ../../../Definition of a user defined value type. Can occur at top-level
-#: within source unit or contract, library interface.:262
+#: within source unit or contract, library interface.:253
 msgid ""
 "Definition of a user defined value type. Can occur at top-level within a "
 "source unit or within a contract, library or interface."
 msgstr ""
 
-#: ../../../The declaration of a state variable.:268
+#: ../../../The declaration of a state variable.:259
 msgid "The declaration of a state variable."
 msgstr ""
 
-#: ../../../The declaration of a constant variable.:288
+#: ../../../The declaration of a constant variable.:279
 msgid "The declaration of a constant variable."
 msgstr ""
 
-#: ../../../Parameter of an event.:299
+#: ../../../Parameter of an event.:290
 msgid "Parameter of an event."
 msgstr ""
 
 #: ../../../Definition of an event. Can occur in contracts, libraries or
-#: interfaces.:303
+#: interfaces.:294
 msgid ""
 "Definition of an event. Can occur in contracts, libraries or interfaces."
 msgstr ""
 
-#: ../../../Parameter of an error.:312
+#: ../../../Parameter of an error.:303
 msgid "Parameter of an error."
 msgstr ""
 
-#: ../../../Definition of an error.:316
+#: ../../../Definition of an error.:307
 msgid "Definition of an error."
 msgstr ""
 
 #: ../../../Operators that users are allowed to implement for some types with
-#: `using for`.:324
+#: `using for`.:315
 msgid ""
 "Operators that users are allowed to implement for some types with `using "
 "for`."
 msgstr ""
 
-#: ../../../Using directive to attach library functions and free types.:344
+#: ../../../Using directive to attach library functions and free types.:335
 msgid ""
 "Using directive to attach library functions and free functions to types. Can "
 "occur within contracts and libraries and at the file level."
 msgstr ""
 
 #: ../../../A type name can be an elementary type, a function mapping
-#: user-defined type:356
+#: user-defined type:347
 msgid ""
 "A type name can be an elementary type, a function type, a mapping type, a "
 "user-defined type (e.g. a contract or struct) or an array type."
 msgstr ""
 
-#: ../../../The declaration of a single variable.:372
+#: ../../../The declaration of a single variable.:363
 msgid "The declaration of a single variable."
 msgstr ""
 
-#: ../../../Complex expression.:378
+#: ../../../Complex expression.:369
 msgid ""
 "Complex expression. Can be an index access, an index range access, a member "
 "access, a function call (with optional function call options), a type "
@@ -275,108 +274,108 @@ msgid ""
 msgstr ""
 
 #: ../../../An inline array expression denotes a statically sized of the common
-#: type contained expressions.:422
+#: type contained expressions.:413
 msgid ""
 "An inline array expression denotes a statically sized array of the common "
 "type of the contained expressions."
 msgstr ""
 
 #: ../../../Besides regular non-keyword Identifiers, some keywords like 'from'
-#: and 'error' can also be used as identifiers.:427
+#: and 'error' can also be used as identifiers.:418
 msgid ""
 "Besides regular non-keyword Identifiers, some keywords like 'from' and "
 "'error' can also be used as identifiers."
 msgstr ""
 
 #: ../../../A full string literal consists of either one or several consecutive
-#: quoted strings.:437
+#: quoted strings.:428
 msgid ""
 "A full string literal consists of either one or several consecutive quoted "
 "strings."
 msgstr ""
 
 #: ../../../A full hex string literal that consists of either one or several
-#: consecutive strings.:441
+#: consecutive strings.:432
 msgid ""
 "A full hex string literal that consists of either one or several consecutive "
 "hex strings."
 msgstr ""
 
 #: ../../../A full unicode string literal that consists of either one or
-#: several consecutive strings.:445
+#: several consecutive strings.:436
 msgid ""
 "A full unicode string literal that consists of either one or several "
 "consecutive unicode strings."
 msgstr ""
 
 #: ../../../Number literals can be decimal or hexadecimal numbers with an
-#: optional unit.:450
+#: optional unit.:441
 msgid ""
 "Number literals can be decimal or hexadecimal numbers with an optional unit."
 msgstr ""
 
-#: ../../../A curly-braced block of statements. Opens its own scope.:455
+#: ../../../A curly-braced block of statements. Opens its own scope.:446
 msgid "A curly-braced block of statements. Opens its own scope."
 msgstr ""
 
-#: ../../../If statement with optional else part.:481
+#: ../../../If statement with optional else part.:472
 msgid "If statement with optional else part."
 msgstr ""
 
-#: ../../../For statement with optional init, condition and post-loop part.:485
+#: ../../../For statement with optional init, condition and post-loop part.:476
 msgid "For statement with optional init, condition and post-loop part."
 msgstr ""
 
 #: ../../../A continue statement. Only allowed inside for, while or do-while
-#: loops.:491
+#: loops.:482
 msgid "A continue statement. Only allowed inside for, while or do-while loops."
 msgstr ""
 
 #: ../../../A break statement. Only allowed inside for, while or do-while
-#: loops.:495
+#: loops.:486
 msgid "A break statement. Only allowed inside for, while or do-while loops."
 msgstr ""
 
 #: ../../../A try statement. The contained expression needs to be an external
-#: function call or a contract creation.:499
+#: function call or a contract creation.:490
 msgid ""
 "A try statement. The contained expression needs to be an external function "
 "call or a contract creation."
 msgstr ""
 
-#: ../../../The catch clause of a try statement.:503
+#: ../../../The catch clause of a try statement.:494
 msgid "The catch clause of a try statement."
 msgstr ""
 
 #: ../../../An emit statement. The contained expression needs to refer an
-#: event.:509
+#: event.:500
 msgid "An emit statement. The contained expression needs to refer to an event."
 msgstr ""
 
 #: ../../../A revert statement. The contained expression needs to refer an
-#: error.:513
+#: error.:504
 msgid ""
 "A revert statement. The contained expression needs to refer to an error."
 msgstr ""
 
-#: ../../../An inline assembly block.:517
+#: ../../../An inline assembly block.:508
 msgid ""
 "An inline assembly block. The contents of an inline assembly block use a "
 "separate scanner/lexer, i.e. the set of keywords and allowed identifiers is "
 "different inside an inline assembly block."
 msgstr ""
 
-#: ../../../Assembly flags.:524
+#: ../../../Assembly flags.:515
 msgid "Assembly flags. Comma-separated list of double-quoted strings as flags."
 msgstr ""
 
-#: ../../../A tuple of variable names to be used in declarations.:532
+#: ../../../A tuple of variable names to be used in declarations.:523
 msgid ""
 "A tuple of variable names to be used in variable declarations. May contain "
 "empty fields."
 msgstr ""
 
-#: ../../../A variable declaration statement.:541
+#: ../../../A variable declaration statement.:532
 msgid ""
 "A variable declaration statement. A single variable may be declared without "
 "initial value, whereas a tuple of variables can only be declared with "
@@ -384,11 +383,11 @@ msgid ""
 msgstr ""
 
 #: ../../../Only elementary types or user defined are viable as mapping
-#: keys.:550
+#: keys.:541
 msgid "Only elementary types or user defined types are viable as mapping keys."
 msgstr ""
 
-#: ../../../A Yul statement within an inline assembly block.:555
+#: ../../../A Yul statement within an inline assembly block.:546
 msgid ""
 "A Yul statement within an inline assembly block. continue and break "
 "statements are only valid within for loops. leave statements are only valid "
@@ -396,7 +395,7 @@ msgid ""
 msgstr ""
 
 #: ../../../The declaration of one or more Yul variables with optional initial
-#: value.:575
+#: value.:566
 msgid ""
 "The declaration of one or more Yul variables with optional initial value. If "
 "multiple variables are declared, only a function call is a valid initial "
@@ -404,21 +403,21 @@ msgid ""
 msgstr ""
 
 #: ../../../Any expression can be assigned to a single Yul variable,
-#: whereas:583
+#: whereas:574
 msgid ""
 "Any expression can be assigned to a single Yul variable, whereas multi-"
 "assignments require a function call on the right-hand side."
 msgstr ""
 
 #: ../../../A Yul switch statement can consist of only a default-case
-#: (deprecated) or:595
+#: (deprecated) or:586
 msgid ""
 "A Yul switch statement can consist of only a default-case (deprecated) or "
 "one or more non-default cases optionally followed by a default-case."
 msgstr ""
 
 #: ../../../While only identifiers without dots can be declared within inline
-#: assembly,:612
+#: assembly,:603
 msgid ""
 "While only identifiers without dots can be declared within inline assembly, "
 "paths containing dots can refer to declarations outside the inline assembly "
@@ -426,7 +425,7 @@ msgid ""
 msgstr ""
 
 #: ../../../A call to a function with return values can only occur as
-#: right-hand side of an assignment or:617
+#: right-hand side of an assignment or:608
 msgid ""
 "A call to a function with return values can only occur as right-hand side of "
 "an assignment or a variable declaration."
@@ -451,8 +450,8 @@ msgstr ""
 #: ../../../uint uint256.:-1 ../../../unescaped double-quotes single-quotes,
 #: respectively.:-1
 msgid ""
-".. syntax:autogrammar:: SolidityLexer.g4    :root-rule: SolidityParser."
-"sourceUnit    :fragments:    :cc-to-dash:"
+".. syntax:autogrammar:: SolidityLexer.g4    :root-rule: "
+"SolidityParser.sourceUnit    :fragments:    :cc-to-dash:"
 msgstr ""
 
 #: ../../../Unit denomination for numbers.:66
