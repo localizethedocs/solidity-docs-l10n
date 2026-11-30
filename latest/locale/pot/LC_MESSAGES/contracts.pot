@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Solidity latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-16 17:56+0000\n"
+"POT-Creation-Date: 2026-11-30 21:01+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -95,7 +95,7 @@ msgstr ""
 #: ../../../contracts/creating-contracts.rst:35
 msgid ""
 "// SPDX-License-Identifier: GPL-3.0\n"
-"pragma solidity >=0.4.22 <0.9.0;\n"
+"pragma solidity >=0.4.22 <0.10.0;\n"
 "\n"
 "\n"
 "contract OwnedToken {\n"
@@ -289,7 +289,7 @@ msgstr ""
 #: ../../../contracts/visibility-and-getters.rst:66
 msgid ""
 "// SPDX-License-Identifier: GPL-3.0\n"
-"pragma solidity >=0.4.16 <0.9.0;\n"
+"pragma solidity >=0.4.16 <0.10.0;\n"
 "\n"
 "contract C {\n"
 "    function f(uint a) private pure returns (uint b) { return a + 1; }\n"
@@ -308,7 +308,7 @@ msgstr ""
 #: ../../../contracts/visibility-and-getters.rst:81
 msgid ""
 "// SPDX-License-Identifier: GPL-3.0\n"
-"pragma solidity >=0.4.16 <0.9.0;\n"
+"pragma solidity >=0.4.16 <0.10.0;\n"
 "\n"
 "contract C {\n"
 "    uint private data;\n"
@@ -356,7 +356,7 @@ msgstr ""
 #: ../../../contracts/visibility-and-getters.rst:126
 msgid ""
 "// SPDX-License-Identifier: GPL-3.0\n"
-"pragma solidity >=0.4.16 <0.9.0;\n"
+"pragma solidity >=0.4.16 <0.10.0;\n"
 "\n"
 "contract C {\n"
 "    uint public data = 42;\n"
@@ -380,7 +380,7 @@ msgstr ""
 #: ../../../contracts/visibility-and-getters.rst:147
 msgid ""
 "// SPDX-License-Identifier: GPL-3.0\n"
-"pragma solidity >=0.4.0 <0.9.0;\n"
+"pragma solidity >=0.4.0 <0.10.0;\n"
 "\n"
 "contract C {\n"
 "    uint public data;\n"
@@ -404,7 +404,7 @@ msgstr ""
 #: ../../../contracts/visibility-and-getters.rst:167
 msgid ""
 "// SPDX-License-Identifier: GPL-3.0\n"
-"pragma solidity >=0.4.16 <0.9.0;\n"
+"pragma solidity >=0.4.16 <0.10.0;\n"
 "\n"
 "contract arrayExample {\n"
 "    // public state variable\n"
@@ -437,7 +437,7 @@ msgstr ""
 #: ../../../contracts/visibility-and-getters.rst:194
 msgid ""
 "// SPDX-License-Identifier: GPL-3.0\n"
-"pragma solidity >=0.4.0 <0.9.0;\n"
+"pragma solidity >=0.4.0 <0.10.0;\n"
 "\n"
 "contract Complex {\n"
 "    struct Data {\n"
@@ -485,15 +485,14 @@ msgstr ""
 
 #: ../../../contracts/function-modifiers.rst:13
 msgid ""
-"Modifiers are inheritable properties of contracts and may be overridden by "
-"derived contracts, but only if they are marked ``virtual``. For details, "
-"please see :ref:`Modifier Overriding <modifier-overriding>`."
+"Modifiers are inheritable properties of contracts. A derived contract "
+"inherits modifiers from its base contracts."
 msgstr ""
 
-#: ../../../contracts/function-modifiers.rst:18
+#: ../../../contracts/function-modifiers.rst:16
 msgid ""
 "// SPDX-License-Identifier: GPL-3.0\n"
-"pragma solidity >=0.7.1 <0.9.0;\n"
+"pragma solidity >=0.7.1 <0.10.0;\n"
 "\n"
 "contract owned {\n"
 "    constructor() { owner = payable(msg.sender); }\n"
@@ -570,29 +569,28 @@ msgid ""
 "}"
 msgstr ""
 
-#: ../../../contracts/function-modifiers.rst:96
+#: ../../../contracts/function-modifiers.rst:94
 msgid ""
 "If you want to access a modifier ``m`` defined in a contract ``C``, you can "
-"use ``C.m`` to reference it without virtual lookup. It is only possible to "
-"use modifiers defined in the current contract or its base contracts. "
-"Modifiers can also be defined in libraries but their use is limited to "
-"functions of the same library."
+"use ``C.m`` to reference it. It is only possible to use modifiers defined in "
+"the current contract or its base contracts. Modifiers can also be defined in "
+"libraries but their use is limited to functions of the same library."
 msgstr ""
 
-#: ../../../contracts/function-modifiers.rst:101
+#: ../../../contracts/function-modifiers.rst:99
 msgid ""
 "Multiple modifiers are applied to a function by specifying them in a "
 "whitespace-separated list and are evaluated in the order presented."
 msgstr ""
 
-#: ../../../contracts/function-modifiers.rst:104
+#: ../../../contracts/function-modifiers.rst:102
 msgid ""
 "Modifiers cannot implicitly access or change the arguments and return values "
 "of functions they modify. Their values can only be passed to them explicitly "
 "at the point of invocation."
 msgstr ""
 
-#: ../../../contracts/function-modifiers.rst:107
+#: ../../../contracts/function-modifiers.rst:105
 msgid ""
 "In function modifiers, it is necessary to specify when you want the function "
 "to which the modifier is applied to be run. The placeholder statement "
@@ -602,20 +600,20 @@ msgid ""
 "trailing characters in variable names, which is a stylistic choice."
 msgstr ""
 
-#: ../../../contracts/function-modifiers.rst:113
+#: ../../../contracts/function-modifiers.rst:111
 msgid ""
 "Explicit returns from a modifier or function body only leave the current "
 "modifier or function body. Return variables are assigned and control flow "
 "continues after the ``_`` in the preceding modifier."
 msgstr ""
 
-#: ../../../contracts/function-modifiers.rst:118
+#: ../../../contracts/function-modifiers.rst:116
 msgid ""
 "In an earlier version of Solidity, ``return`` statements in functions having "
 "modifiers behaved differently."
 msgstr ""
 
-#: ../../../contracts/function-modifiers.rst:121
+#: ../../../contracts/function-modifiers.rst:119
 msgid ""
 "An explicit return from a modifier with ``return;`` does not affect the "
 "values returned by the function. The modifier can, however, choose not to "
@@ -624,19 +622,18 @@ msgid ""
 "had an empty body."
 msgstr ""
 
-#: ../../../contracts/function-modifiers.rst:126
+#: ../../../contracts/function-modifiers.rst:124
 msgid ""
 "The ``_`` symbol can appear in the modifier multiple times. Each occurrence "
 "is replaced with the function body, and the function returns the return "
 "value of the final occurrence."
 msgstr ""
 
-#: ../../../contracts/function-modifiers.rst:129
+#: ../../../contracts/function-modifiers.rst:127
 msgid ""
 "Arbitrary expressions are allowed for modifier arguments and in this "
 "context, all symbols visible from the function are visible in the modifier. "
-"Symbols introduced in the modifier are not visible in the function (as they "
-"might change by overriding)."
+"Symbols introduced in the modifier are not visible in the function."
 msgstr ""
 
 #: ../../../contracts/transient-storage.rst:7
@@ -703,7 +700,7 @@ msgstr ""
 #: ../../../contracts/transient-storage.rst:47
 msgid ""
 "// SPDX-License-Identifier: GPL-3.0\n"
-"pragma solidity ^0.8.28;\n"
+"pragma solidity >=0.8.28 <0.10.0;\n"
 "\n"
 "contract Generosity {\n"
 "    mapping(address => bool) sentGifts;\n"
@@ -811,7 +808,7 @@ msgstr ""
 #: ../../../contracts/transient-storage.rst:120
 msgid ""
 "// SPDX-License-Identifier: GPL-3.0\n"
-"pragma solidity ^0.8.28;\n"
+"pragma solidity >=0.8.28 <0.10.0;\n"
 "\n"
 "contract MulService {\n"
 "    uint transient multiplier;\n"
@@ -928,7 +925,7 @@ msgstr ""
 #: ../../../contracts/constant-state-variables.rst:31
 msgid ""
 "// SPDX-License-Identifier: GPL-3.0\n"
-"pragma solidity ^0.8.21;\n"
+"pragma solidity >=0.8.21 <0.10.0;\n"
 "\n"
 "uint constant X = 32**22 + 8;\n"
 "\n"
@@ -1052,7 +1049,7 @@ msgstr ""
 #: ../../../contracts/custom-storage-layout.rst:13
 msgid ""
 "// SPDX-License-Identifier: GPL-3.0\n"
-"pragma solidity ^0.8.29;\n"
+"pragma solidity >=0.8.29 <0.10.0;\n"
 "\n"
 "contract C layout at 0xAAAA + 0x11 {\n"
 "    uint[3] x; // Occupies slots 0xAABB..0xAABD\n"
@@ -1146,7 +1143,7 @@ msgstr ""
 #: ../../../contracts/functions.rst:15
 msgid ""
 "// SPDX-License-Identifier: GPL-3.0\n"
-"pragma solidity >=0.7.1 <0.9.0;\n"
+"pragma solidity >=0.7.1 <0.10.0;\n"
 "\n"
 "function sum(uint[] memory arr) pure returns (uint s) {\n"
 "    for (uint i = 0; i < arr.length; i++)\n"
@@ -1204,7 +1201,7 @@ msgstr ""
 #: ../../../contracts/functions.rst:61
 msgid ""
 "// SPDX-License-Identifier: GPL-3.0\n"
-"pragma solidity >=0.4.16 <0.9.0;\n"
+"pragma solidity >=0.4.16 <0.10.0;\n"
 "\n"
 "contract Simple {\n"
 "    uint sum;\n"
@@ -1239,7 +1236,7 @@ msgstr ""
 #: ../../../contracts/functions.rst:86
 msgid ""
 "// SPDX-License-Identifier: GPL-3.0\n"
-"pragma solidity >=0.4.16 <0.9.0;\n"
+"pragma solidity >=0.4.16 <0.10.0;\n"
 "\n"
 "contract Simple {\n"
 "    function arithmetic(uint a, uint b)\n"
@@ -1272,7 +1269,7 @@ msgstr ""
 #: ../../../contracts/functions.rst:113
 msgid ""
 "// SPDX-License-Identifier: GPL-3.0\n"
-"pragma solidity >=0.4.16 <0.9.0;\n"
+"pragma solidity >=0.4.16 <0.10.0;\n"
 "\n"
 "contract Simple {\n"
 "    function arithmetic(uint a, uint b)\n"
@@ -1306,29 +1303,20 @@ msgid "internal function types,"
 msgstr ""
 
 #: ../../../contracts/functions.rst:137
-msgid "reference types with location set to ``storage``,"
-msgstr ""
-
-#: ../../../contracts/functions.rst:138
-msgid ""
-"multi-dimensional arrays (applies only to :ref:`ABI coder v1 <abi_coder>`),"
+msgid "reference types with location set to ``storage``."
 msgstr ""
 
 #: ../../../contracts/functions.rst:139
-msgid "structs (applies only to :ref:`ABI coder v1 <abi_coder>`)."
-msgstr ""
-
-#: ../../../contracts/functions.rst:141
 msgid ""
 "This restriction does not apply to library functions because of their "
 "different :ref:`internal ABI <library-selectors>`."
 msgstr ""
 
-#: ../../../contracts/functions.rst:146
+#: ../../../contracts/functions.rst:144
 msgid "Returning Multiple Values"
 msgstr ""
 
-#: ../../../contracts/functions.rst:148
+#: ../../../contracts/functions.rst:146
 msgid ""
 "When a function has multiple return types, the statement ``return (v0, "
 "v1, ..., vn)`` can be used to return multiple values. The number of "
@@ -1337,72 +1325,71 @@ msgid ""
 "conversion-elementary-types>`."
 msgstr ""
 
-#: ../../../contracts/functions.rst:155
+#: ../../../contracts/functions.rst:153
 msgid "State Mutability"
 msgstr ""
 
-#: ../../../contracts/functions.rst:162
+#: ../../../contracts/functions.rst:160
 msgid "View Functions"
 msgstr ""
 
-#: ../../../contracts/functions.rst:164
+#: ../../../contracts/functions.rst:162
 msgid ""
 "Functions can be declared ``view`` in which case they promise not to modify "
 "the state."
 msgstr ""
 
-#: ../../../contracts/functions.rst:167
+#: ../../../contracts/functions.rst:165
 msgid ""
-"If the compiler's EVM target is Byzantium or newer (default) the opcode "
-"``STATICCALL`` is used when ``view`` functions are called, which enforces "
-"the state to stay unmodified as part of the EVM execution. For library "
-"``view`` functions ``DELEGATECALL`` is used, because there is no combined "
-"``DELEGATECALL`` and ``STATICCALL``. This means library ``view`` functions "
-"do not have run-time checks that prevent state modifications. This should "
-"not impact security negatively because library code is usually known at "
-"compile-time and the static checker performs compile-time checks."
+"The opcode ``STATICCALL`` is used when ``view`` functions are called, which "
+"enforces the state to stay unmodified as part of the EVM execution. For "
+"library ``view`` functions ``DELEGATECALL`` is used, because there is no "
+"combined ``DELEGATECALL`` and ``STATICCALL``. This means library ``view`` "
+"functions do not have run-time checks that prevent state modifications. This "
+"should not impact security negatively because library code is usually known "
+"at compile-time and the static checker performs compile-time checks."
 msgstr ""
 
-#: ../../../contracts/functions.rst:175
+#: ../../../contracts/functions.rst:172
 msgid "The following statements are considered modifying the state:"
 msgstr ""
 
-#: ../../../contracts/functions.rst:177
+#: ../../../contracts/functions.rst:174
 msgid "Writing to state variables (storage and transient storage)."
 msgstr ""
 
-#: ../../../contracts/functions.rst:178
+#: ../../../contracts/functions.rst:175
 msgid ":ref:`Emitting events <events>`."
 msgstr ""
 
-#: ../../../contracts/functions.rst:179
+#: ../../../contracts/functions.rst:176
 msgid ":ref:`Creating other contracts <creating-contracts>`."
 msgstr ""
 
-#: ../../../contracts/functions.rst:180
+#: ../../../contracts/functions.rst:177
 msgid "Using ``selfdestruct``."
 msgstr ""
 
-#: ../../../contracts/functions.rst:181
+#: ../../../contracts/functions.rst:178
 msgid "Sending Ether via calls."
 msgstr ""
 
-#: ../../../contracts/functions.rst:182
+#: ../../../contracts/functions.rst:179
 msgid "Calling any function not marked ``view`` or ``pure``."
 msgstr ""
 
-#: ../../../contracts/functions.rst:183
+#: ../../../contracts/functions.rst:180
 msgid "Using low-level calls."
 msgstr ""
 
-#: ../../../contracts/functions.rst:184 ../../../contracts/functions.rst:233
+#: ../../../contracts/functions.rst:181 ../../../contracts/functions.rst:230
 msgid "Using inline assembly that contains certain opcodes."
 msgstr ""
 
-#: ../../../contracts/functions.rst:186
+#: ../../../contracts/functions.rst:183
 msgid ""
 "// SPDX-License-Identifier: GPL-3.0\n"
-"pragma solidity >=0.5.0 <0.9.0;\n"
+"pragma solidity >=0.5.0 <0.10.0;\n"
 "\n"
 "contract C {\n"
 "    function f(uint a, uint b) public view returns (uint) {\n"
@@ -1411,17 +1398,17 @@ msgid ""
 "}"
 msgstr ""
 
-#: ../../../contracts/functions.rst:198
+#: ../../../contracts/functions.rst:195
 msgid ""
 "``constant`` on functions used to be an alias to ``view``, but this was "
 "dropped in version 0.5.0."
 msgstr ""
 
-#: ../../../contracts/functions.rst:201
+#: ../../../contracts/functions.rst:198
 msgid "Getter methods are automatically marked ``view``."
 msgstr ""
 
-#: ../../../contracts/functions.rst:204
+#: ../../../contracts/functions.rst:201
 msgid ""
 "Prior to version 0.5.0, the compiler did not use the ``STATICCALL`` opcode "
 "for ``view`` functions. This enabled state modifications in ``view`` "
@@ -1430,11 +1417,11 @@ msgid ""
 "prevented on the level of the EVM."
 msgstr ""
 
-#: ../../../contracts/functions.rst:216
+#: ../../../contracts/functions.rst:213
 msgid "Pure Functions"
 msgstr ""
 
-#: ../../../contracts/functions.rst:218
+#: ../../../contracts/functions.rst:215
 msgid ""
 "Functions can be declared ``pure`` in which case they promise not to read "
 "from or modify the state. In particular, it should be possible to evaluate a "
@@ -1443,41 +1430,41 @@ msgid ""
 "reading from ``immutable`` variables can be a non-pure operation."
 msgstr ""
 
-#: ../../../contracts/functions.rst:224
+#: ../../../contracts/functions.rst:221
 msgid ""
-"If the compiler's EVM target is Byzantium or newer (default) the opcode "
-"``STATICCALL`` is used, which does not guarantee that the state is not read, "
-"but at least that it is not modified."
+"The opcode ``STATICCALL`` is used when ``pure`` functions are called, which "
+"does not guarantee that the state is not read, but at least that it is not "
+"modified."
 msgstr ""
 
-#: ../../../contracts/functions.rst:227
+#: ../../../contracts/functions.rst:224
 msgid ""
 "In addition to the list of state modifying statements explained above, the "
 "following are considered reading from the state:"
 msgstr ""
 
-#: ../../../contracts/functions.rst:229
+#: ../../../contracts/functions.rst:226
 msgid "Reading from state variables (storage and transient storage)."
 msgstr ""
 
-#: ../../../contracts/functions.rst:230
+#: ../../../contracts/functions.rst:227
 msgid "Accessing ``address(this).balance`` or ``<address>.balance``."
 msgstr ""
 
-#: ../../../contracts/functions.rst:231
+#: ../../../contracts/functions.rst:228
 msgid ""
 "Accessing any of the members of ``block``, ``tx``, ``msg`` (with the "
 "exception of ``msg.sig`` and ``msg.data``)."
 msgstr ""
 
-#: ../../../contracts/functions.rst:232
+#: ../../../contracts/functions.rst:229
 msgid "Calling any function not marked ``pure``."
 msgstr ""
 
-#: ../../../contracts/functions.rst:235
+#: ../../../contracts/functions.rst:232
 msgid ""
 "// SPDX-License-Identifier: GPL-3.0\n"
-"pragma solidity >=0.5.0 <0.9.0;\n"
+"pragma solidity >=0.5.0 <0.10.0;\n"
 "\n"
 "contract C {\n"
 "    function f(uint a, uint b) public pure returns (uint) {\n"
@@ -1486,14 +1473,14 @@ msgid ""
 "}"
 msgstr ""
 
-#: ../../../contracts/functions.rst:246
+#: ../../../contracts/functions.rst:243
 msgid ""
 "Pure functions are able to use the ``revert()`` and ``require()`` functions "
 "to revert potential state changes when an :ref:`error occurs <assert-and-"
 "require>`."
 msgstr ""
 
-#: ../../../contracts/functions.rst:249
+#: ../../../contracts/functions.rst:246
 msgid ""
 "Reverting a state change is not considered a \"state modification\", as only "
 "changes to the state made previously in code that did not have the ``view`` "
@@ -1501,18 +1488,18 @@ msgid ""
 "the ``revert`` and not pass it on."
 msgstr ""
 
-#: ../../../contracts/functions.rst:253
+#: ../../../contracts/functions.rst:250
 msgid "This behavior is also in line with the ``STATICCALL`` opcode."
 msgstr ""
 
-#: ../../../contracts/functions.rst:256
+#: ../../../contracts/functions.rst:253
 msgid ""
 "It is not possible to prevent functions from reading the state at the level "
 "of the EVM, it is only possible to prevent them from writing to the state "
 "(i.e. only ``view`` can be enforced at the EVM level, ``pure`` can not)."
 msgstr ""
 
-#: ../../../contracts/functions.rst:261
+#: ../../../contracts/functions.rst:258
 msgid ""
 "Prior to version 0.5.0, the compiler did not use the ``STATICCALL`` opcode "
 "for ``pure`` functions. This enabled state modifications in ``pure`` "
@@ -1521,7 +1508,7 @@ msgid ""
 "prevented on the level of the EVM."
 msgstr ""
 
-#: ../../../contracts/functions.rst:269
+#: ../../../contracts/functions.rst:266
 msgid ""
 "Prior to version 0.4.17 the compiler did not enforce that ``pure`` is not "
 "reading the state. It is a compile-time type check, which can be "
@@ -1531,15 +1518,15 @@ msgid ""
 "be called at runtime is actually of that type."
 msgstr ""
 
-#: ../../../contracts/functions.rst:278
+#: ../../../contracts/functions.rst:275
 msgid "Special Functions"
 msgstr ""
 
-#: ../../../contracts/functions.rst:285
+#: ../../../contracts/functions.rst:282
 msgid "Receive Ether Function"
 msgstr ""
 
-#: ../../../contracts/functions.rst:287
+#: ../../../contracts/functions.rst:284
 msgid ""
 "A contract can have at most one ``receive`` function, declared using "
 "``receive() external payable { ... }`` (without the ``function`` keyword). "
@@ -1548,7 +1535,7 @@ msgid ""
 "can override and can have modifiers."
 msgstr ""
 
-#: ../../../contracts/functions.rst:294
+#: ../../../contracts/functions.rst:291
 msgid ""
 "The receive function is executed on a call to the contract with empty "
 "calldata. This is the function that is executed on plain Ether transfers "
@@ -1560,7 +1547,7 @@ msgid ""
 "function call and throws an exception."
 msgstr ""
 
-#: ../../../contracts/functions.rst:303
+#: ../../../contracts/functions.rst:300
 msgid ""
 "In the worst case, the ``receive`` function can only rely on 2300 gas being "
 "available (for example when ``send`` or ``transfer`` is used), leaving "
@@ -1568,30 +1555,30 @@ msgid ""
 "operations will consume more gas than the 2300 gas stipend:"
 msgstr ""
 
-#: ../../../contracts/functions.rst:308
+#: ../../../contracts/functions.rst:305
 msgid "Writing to storage"
 msgstr ""
 
-#: ../../../contracts/functions.rst:309
+#: ../../../contracts/functions.rst:306
 msgid "Creating a contract"
 msgstr ""
 
-#: ../../../contracts/functions.rst:310
+#: ../../../contracts/functions.rst:307
 msgid "Calling an external function which consumes a large amount of gas"
 msgstr ""
 
-#: ../../../contracts/functions.rst:311
+#: ../../../contracts/functions.rst:308
 msgid "Sending Ether"
 msgstr ""
 
-#: ../../../contracts/functions.rst:314
+#: ../../../contracts/functions.rst:311
 msgid ""
 "``send()`` and ``transfer()`` are deprecated and scheduled for removal. See "
 "the section on :ref:`send <send-address-member>` and :ref:`transfer <balance-"
 "transfer-address-members>` for more information."
 msgstr ""
 
-#: ../../../contracts/functions.rst:318
+#: ../../../contracts/functions.rst:315
 msgid ""
 "When Ether is sent directly to a contract (without a function call, i.e. "
 "sender uses ``send`` or ``transfer``) but the receiving contract does not "
@@ -1603,36 +1590,36 @@ msgid ""
 "interface confusions on the part of the sender)."
 msgstr ""
 
-#: ../../../contracts/functions.rst:327
+#: ../../../contracts/functions.rst:324
 msgid ""
 "A contract without a receive Ether function can receive Ether as a recipient "
 "of a *coinbase transaction* (aka *miner block reward*) or as a destination "
 "of a ``selfdestruct``."
 msgstr ""
 
-#: ../../../contracts/functions.rst:331
+#: ../../../contracts/functions.rst:328
 msgid ""
 "A contract cannot react to such Ether transfers and thus also cannot reject "
 "them. This is a design choice of the EVM and Solidity cannot work around it."
 msgstr ""
 
-#: ../../../contracts/functions.rst:335
+#: ../../../contracts/functions.rst:332
 msgid ""
 "It also means that ``address(this).balance`` can be higher than the sum of "
 "some manual accounting implemented in a contract (i.e. having a counter "
 "updated in the receive Ether function)."
 msgstr ""
 
-#: ../../../contracts/functions.rst:339
+#: ../../../contracts/functions.rst:336
 msgid ""
 "Below you can see an example of a Sink contract that uses function "
 "``receive``."
 msgstr ""
 
-#: ../../../contracts/functions.rst:341
+#: ../../../contracts/functions.rst:338
 msgid ""
 "// SPDX-License-Identifier: GPL-3.0\n"
-"pragma solidity >=0.6.0 <0.9.0;\n"
+"pragma solidity >=0.6.0 <0.10.0;\n"
 "\n"
 "// This contract keeps all Ether sent to it with no way\n"
 "// to get it back.\n"
@@ -1644,11 +1631,11 @@ msgid ""
 "}"
 msgstr ""
 
-#: ../../../contracts/functions.rst:360
+#: ../../../contracts/functions.rst:357
 msgid "Fallback Function"
 msgstr ""
 
-#: ../../../contracts/functions.rst:362
+#: ../../../contracts/functions.rst:359
 msgid ""
 "A contract can have at most one ``fallback`` function, declared using either "
 "``fallback () external [payable]`` or ``fallback (bytes calldata input) "
@@ -1657,7 +1644,7 @@ msgid ""
 "fallback function can be virtual, can override and can have modifiers."
 msgstr ""
 
-#: ../../../contracts/functions.rst:368
+#: ../../../contracts/functions.rst:365
 msgid ""
 "The fallback function is executed on a call to the contract if none of the "
 "other functions match the given function signature, or if no data was "
@@ -1666,7 +1653,7 @@ msgid ""
 "receive Ether it must be marked ``payable``."
 msgstr ""
 
-#: ../../../contracts/functions.rst:374
+#: ../../../contracts/functions.rst:371
 msgid ""
 "If the version with parameters is used, ``input`` will contain the full data "
 "sent to the contract (equal to ``msg.data``) and can return data in "
@@ -1674,7 +1661,7 @@ msgid ""
 "returned without modifications (not even padding)."
 msgstr ""
 
-#: ../../../contracts/functions.rst:378
+#: ../../../contracts/functions.rst:375
 msgid ""
 "In the worst case, if a payable fallback function is also used in place of a "
 "receive function, it can only rely on 2300 gas being available "
@@ -1682,13 +1669,13 @@ msgid ""
 "description of the implications of this)."
 msgstr ""
 
-#: ../../../contracts/functions.rst:383
+#: ../../../contracts/functions.rst:380
 msgid ""
 "Like any function, the fallback function can execute complex operations as "
 "long as there is enough gas passed on to it."
 msgstr ""
 
-#: ../../../contracts/functions.rst:387
+#: ../../../contracts/functions.rst:384
 msgid ""
 "A ``payable`` fallback function is also executed for plain Ether transfers, "
 "if no :ref:`receive Ether function <receive-ether-function>` is present. It "
@@ -1697,7 +1684,7 @@ msgid ""
 "interface confusions."
 msgstr ""
 
-#: ../../../contracts/functions.rst:394
+#: ../../../contracts/functions.rst:391
 msgid ""
 "If you want to decode the input data, you can check the first four bytes for "
 "the function selector and then you can use ``abi.decode`` together with the "
@@ -1706,10 +1693,10 @@ msgid ""
 "used as a last resort and proper functions should be used instead."
 msgstr ""
 
-#: ../../../contracts/functions.rst:403
+#: ../../../contracts/functions.rst:400
 msgid ""
 "// SPDX-License-Identifier: GPL-3.0\n"
-"pragma solidity >=0.6.2 <0.9.0;\n"
+"pragma solidity >=0.6.2 <0.10.0;\n"
 "\n"
 "contract Test {\n"
 "    uint x;\n"
@@ -1781,11 +1768,11 @@ msgid ""
 "}"
 msgstr ""
 
-#: ../../../contracts/functions.rst:474
+#: ../../../contracts/functions.rst:471
 msgid "Function Overloading"
 msgstr ""
 
-#: ../../../contracts/functions.rst:476
+#: ../../../contracts/functions.rst:473
 msgid ""
 "A contract can have multiple functions of the same name but with different "
 "parameter types. This process is called \"overloading\" and also applies to "
@@ -1793,10 +1780,10 @@ msgid ""
 "``f`` in the scope of contract ``A``."
 msgstr ""
 
-#: ../../../contracts/functions.rst:482
+#: ../../../contracts/functions.rst:479
 msgid ""
 "// SPDX-License-Identifier: GPL-3.0\n"
-"pragma solidity >=0.4.16 <0.9.0;\n"
+"pragma solidity >=0.4.16 <0.10.0;\n"
 "\n"
 "contract A {\n"
 "    function f(uint value) public pure returns (uint out) {\n"
@@ -1810,17 +1797,17 @@ msgid ""
 "}"
 msgstr ""
 
-#: ../../../contracts/functions.rst:498
+#: ../../../contracts/functions.rst:495
 msgid ""
 "Overloaded functions are also present in the external interface. It is an "
 "error if two externally visible functions differ by their Solidity types but "
 "not by their external types."
 msgstr ""
 
-#: ../../../contracts/functions.rst:501
+#: ../../../contracts/functions.rst:498
 msgid ""
 "// SPDX-License-Identifier: GPL-3.0\n"
-"pragma solidity >=0.4.16 <0.9.0;\n"
+"pragma solidity >=0.4.16 <0.10.0;\n"
 "\n"
 "// This will not compile\n"
 "contract A {\n"
@@ -1837,17 +1824,17 @@ msgid ""
 "}"
 msgstr ""
 
-#: ../../../contracts/functions.rst:521
+#: ../../../contracts/functions.rst:518
 msgid ""
 "Both ``f`` function overloads above end up accepting the address type for "
 "the ABI although they are considered different inside Solidity."
 msgstr ""
 
-#: ../../../contracts/functions.rst:525
+#: ../../../contracts/functions.rst:522
 msgid "Overload resolution and Argument matching"
 msgstr ""
 
-#: ../../../contracts/functions.rst:527
+#: ../../../contracts/functions.rst:524
 msgid ""
 "Overloaded functions are selected by matching the function declarations in "
 "the current scope to the arguments supplied in the function call. Functions "
@@ -1856,14 +1843,14 @@ msgid ""
 "resolution fails."
 msgstr ""
 
-#: ../../../contracts/functions.rst:533
+#: ../../../contracts/functions.rst:530
 msgid "Return parameters are not taken into account for overload resolution."
 msgstr ""
 
-#: ../../../contracts/functions.rst:535
+#: ../../../contracts/functions.rst:532
 msgid ""
 "// SPDX-License-Identifier: GPL-3.0\n"
-"pragma solidity >=0.4.16 <0.9.0;\n"
+"pragma solidity >=0.4.16 <0.10.0;\n"
 "\n"
 "contract A {\n"
 "    function f(uint8 val) public pure returns (uint8 out) {\n"
@@ -1876,7 +1863,7 @@ msgid ""
 "}"
 msgstr ""
 
-#: ../../../contracts/functions.rst:550
+#: ../../../contracts/functions.rst:547
 msgid ""
 "Calling ``f(50)`` would create a type error since ``50`` can be implicitly "
 "converted both to ``uint8`` and ``uint256`` types. On another hand "
@@ -2002,7 +1989,7 @@ msgstr ""
 #: ../../../contracts/events.rst:89
 msgid ""
 "// SPDX-License-Identifier: GPL-3.0\n"
-"pragma solidity >=0.4.21 <0.9.0;\n"
+"pragma solidity >=0.4.21 <0.10.0;\n"
 "\n"
 "contract ClientReceipt {\n"
 "    event Deposit(\n"
@@ -2121,7 +2108,7 @@ msgstr ""
 #: ../../../contracts/errors.rst:19
 msgid ""
 "// SPDX-License-Identifier: GPL-3.0\n"
-"pragma solidity ^0.8.27;\n"
+"pragma solidity >=0.8.27 <0.10.0;\n"
 "\n"
 "/// Insufficient balance for transfer. Needed `required` but only\n"
 "/// `available` available.\n"
@@ -2291,7 +2278,7 @@ msgstr ""
 #: ../../../contracts/inheritance.rst:39
 msgid ""
 "// SPDX-License-Identifier: GPL-3.0\n"
-"pragma solidity >=0.7.0 <0.9.0;\n"
+"pragma solidity >=0.7.0 <0.10.0;\n"
 "\n"
 "contract Owned {\n"
 "    address payable owner;\n"
@@ -2387,7 +2374,7 @@ msgstr ""
 #: ../../../contracts/inheritance.rst:127
 msgid ""
 "// SPDX-License-Identifier: GPL-3.0\n"
-"pragma solidity >=0.7.0 <0.9.0;\n"
+"pragma solidity >=0.7.0 <0.10.0;\n"
 "\n"
 "contract Owned {\n"
 "    address payable owner;\n"
@@ -2445,7 +2432,7 @@ msgstr ""
 #: ../../../contracts/inheritance.rst:181
 msgid ""
 "// SPDX-License-Identifier: GPL-3.0\n"
-"pragma solidity >=0.7.0 <0.9.0;\n"
+"pragma solidity >=0.7.0 <0.10.0;\n"
 "\n"
 "contract Owned {\n"
 "    address payable owner;\n"
@@ -2526,7 +2513,7 @@ msgstr ""
 #: ../../../contracts/inheritance.rst:257
 msgid ""
 "// SPDX-License-Identifier: GPL-3.0\n"
-"pragma solidity >=0.7.0 <0.9.0;\n"
+"pragma solidity >=0.7.0 <0.10.0;\n"
 "\n"
 "contract Base\n"
 "{\n"
@@ -2555,7 +2542,7 @@ msgstr ""
 #: ../../../contracts/inheritance.rst:281
 msgid ""
 "// SPDX-License-Identifier: GPL-3.0\n"
-"pragma solidity >=0.6.0 <0.9.0;\n"
+"pragma solidity >=0.6.0 <0.10.0;\n"
 "\n"
 "contract Base1\n"
 "{\n"
@@ -2585,7 +2572,7 @@ msgstr ""
 #: ../../../contracts/inheritance.rst:308
 msgid ""
 "// SPDX-License-Identifier: GPL-3.0\n"
-"pragma solidity >=0.6.0 <0.9.0;\n"
+"pragma solidity >=0.6.0 <0.10.0;\n"
 "\n"
 "contract A { function f() public pure{} }\n"
 "contract B is A {}\n"
@@ -2646,7 +2633,7 @@ msgstr ""
 #: ../../../contracts/inheritance.rst:356
 msgid ""
 "// SPDX-License-Identifier: GPL-3.0\n"
-"pragma solidity >=0.6.0 <0.9.0;\n"
+"pragma solidity >=0.6.0 <0.10.0;\n"
 "\n"
 "contract A\n"
 "{\n"
@@ -2666,87 +2653,24 @@ msgid ""
 msgstr ""
 
 #: ../../../contracts/inheritance.rst:381
-msgid "Modifier Overriding (deprecated)"
-msgstr ""
-
-#: ../../../contracts/inheritance.rst:383
-msgid ""
-"Function modifiers can override each other. This works in the same way "
-"as :ref:`function overriding <function-overriding>` (except that there is no "
-"overloading for modifiers). The ``virtual`` keyword must be used on the "
-"overridden modifier and the ``override`` keyword must be used in the "
-"overriding modifier:"
-msgstr ""
-
-#: ../../../contracts/inheritance.rst:388
-msgid ""
-"// SPDX-License-Identifier: GPL-3.0\n"
-"pragma solidity >=0.6.0 <0.9.0;\n"
-"\n"
-"contract Base\n"
-"{\n"
-"    // This will report a warning (deprecation)\n"
-"    modifier foo() virtual {_;}\n"
-"}\n"
-"\n"
-"contract Inherited is Base\n"
-"{\n"
-"    modifier foo() override {_;}\n"
-"}"
-msgstr ""
-
-#: ../../../contracts/inheritance.rst:405
-msgid ""
-"In case of multiple inheritance, all direct base contracts must be specified "
-"explicitly:"
-msgstr ""
-
-#: ../../../contracts/inheritance.rst:408
-msgid ""
-"// SPDX-License-Identifier: GPL-3.0\n"
-"pragma solidity >=0.6.0 <0.9.0;\n"
-"\n"
-"contract Base1\n"
-"{\n"
-"    // This will report a warning (deprecation)\n"
-"    modifier foo() virtual {_;}\n"
-"}\n"
-"\n"
-"contract Base2\n"
-"{\n"
-"    // This will report a warning (deprecation)\n"
-"    modifier foo() virtual {_;}\n"
-"}\n"
-"\n"
-"contract Inherited is Base1, Base2\n"
-"{\n"
-"    modifier foo() override(Base1, Base2) {_;}\n"
-"}"
-msgstr ""
-
-#: ../../../contracts/inheritance.rst:431
-msgid "``virtual`` modifiers are deprecated and scheduled for removal."
-msgstr ""
-
-#: ../../../contracts/inheritance.rst:439
 msgid "Constructors"
 msgstr ""
 
-#: ../../../contracts/inheritance.rst:441
+#: ../../../contracts/inheritance.rst:383
 msgid ""
 "A constructor is an optional function declared with the ``constructor`` "
 "keyword which is executed upon contract creation, and where you can run "
 "contract initialization code."
 msgstr ""
 
-#: ../../../contracts/inheritance.rst:445
+#: ../../../contracts/inheritance.rst:387
 msgid ""
 "Before the constructor code is executed, state variables are initialised to "
 "their specified value if you initialise them inline, or their :ref:`default "
 "value<default-value>` if you do not."
 msgstr ""
 
-#: ../../../contracts/inheritance.rst:448
+#: ../../../contracts/inheritance.rst:390
 msgid ""
 "After the constructor has run, the final code of the contract is deployed to "
 "the blockchain. The deployment of the code costs additional gas linear to "
@@ -2756,16 +2680,16 @@ msgid ""
 "functions that are only called from the constructor."
 msgstr ""
 
-#: ../../../contracts/inheritance.rst:456
+#: ../../../contracts/inheritance.rst:398
 msgid ""
 "If there is no constructor, the contract will assume the default "
 "constructor, which is equivalent to ``constructor() {}``. For example:"
 msgstr ""
 
-#: ../../../contracts/inheritance.rst:460
+#: ../../../contracts/inheritance.rst:402
 msgid ""
 "// SPDX-License-Identifier: GPL-3.0\n"
-"pragma solidity >=0.7.0 <0.9.0;\n"
+"pragma solidity >=0.7.0 <0.10.0;\n"
 "\n"
 "abstract contract A {\n"
 "    uint public a;\n"
@@ -2780,7 +2704,7 @@ msgid ""
 "}"
 msgstr ""
 
-#: ../../../contracts/inheritance.rst:477
+#: ../../../contracts/inheritance.rst:419
 msgid ""
 "You can use internal parameters in a constructor (for example storage "
 "pointers). In this case, the contract has to be marked :ref:`abstract "
@@ -2788,24 +2712,24 @@ msgid ""
 "values from outside but only through the constructors of derived contracts."
 msgstr ""
 
-#: ../../../contracts/inheritance.rst:482
+#: ../../../contracts/inheritance.rst:424
 msgid ""
 "Prior to version 0.4.22, constructors were defined as functions with the "
 "same name as the contract. This syntax was deprecated and is not allowed "
 "anymore in version 0.5.0."
 msgstr ""
 
-#: ../../../contracts/inheritance.rst:486
+#: ../../../contracts/inheritance.rst:428
 msgid ""
 "Prior to version 0.7.0, you had to specify the visibility of constructors as "
 "either ``internal`` or ``public``."
 msgstr ""
 
-#: ../../../contracts/inheritance.rst:493
+#: ../../../contracts/inheritance.rst:435
 msgid "Arguments for Base Constructors"
 msgstr ""
 
-#: ../../../contracts/inheritance.rst:495
+#: ../../../contracts/inheritance.rst:437
 msgid ""
 "The constructors of all the base contracts will be called following the "
 "linearization rules explained below. If the base constructors have "
@@ -2813,10 +2737,10 @@ msgid ""
 "in two ways:"
 msgstr ""
 
-#: ../../../contracts/inheritance.rst:499
+#: ../../../contracts/inheritance.rst:441
 msgid ""
 "// SPDX-License-Identifier: GPL-3.0\n"
-"pragma solidity >=0.7.0 <0.9.0;\n"
+"pragma solidity >=0.7.0 <0.10.0;\n"
 "\n"
 "contract Base {\n"
 "    uint x;\n"
@@ -2843,7 +2767,7 @@ msgid ""
 "}"
 msgstr ""
 
-#: ../../../contracts/inheritance.rst:528
+#: ../../../contracts/inheritance.rst:470
 msgid ""
 "One way is directly in the inheritance list (``is Base(7)``).  The other is "
 "in the way a modifier is invoked as part of the derived constructor "
@@ -2855,7 +2779,7 @@ msgid ""
 "constructor. Specifying arguments in both places is an error."
 msgstr ""
 
-#: ../../../contracts/inheritance.rst:539
+#: ../../../contracts/inheritance.rst:481
 msgid ""
 "If a derived contract does not specify the arguments to all of its base "
 "contracts' constructors, it must be declared abstract. In that case, when "
@@ -2866,11 +2790,11 @@ msgid ""
 "``Derived3`` and ``DerivedFromDerived``."
 msgstr ""
 
-#: ../../../contracts/inheritance.rst:552
+#: ../../../contracts/inheritance.rst:494
 msgid "Multiple Inheritance and Linearization"
 msgstr ""
 
-#: ../../../contracts/inheritance.rst:554
+#: ../../../contracts/inheritance.rst:496
 msgid ""
 "Languages that allow multiple inheritance have to deal with several "
 "problems.  One is the `Diamond Problem <https://en.wikipedia.org/wiki/"
@@ -2884,7 +2808,7 @@ msgid ""
 "used in Python."
 msgstr ""
 
-#: ../../../contracts/inheritance.rst:565
+#: ../../../contracts/inheritance.rst:507
 msgid ""
 "Another simplifying way to explain this is that when a function is called "
 "that is defined multiple times in different contracts, the given bases are "
@@ -2893,16 +2817,16 @@ msgid ""
 "searched, it is skipped."
 msgstr ""
 
-#: ../../../contracts/inheritance.rst:570
+#: ../../../contracts/inheritance.rst:512
 msgid ""
 "In the following code, Solidity will give the error \"Linearization of "
 "inheritance graph impossible\"."
 msgstr ""
 
-#: ../../../contracts/inheritance.rst:573
+#: ../../../contracts/inheritance.rst:515
 msgid ""
 "// SPDX-License-Identifier: GPL-3.0\n"
-"pragma solidity >=0.4.0 <0.9.0;\n"
+"pragma solidity >=0.4.0 <0.10.0;\n"
 "\n"
 "contract X {}\n"
 "contract A is X {}\n"
@@ -2910,21 +2834,21 @@ msgid ""
 "contract C is A, X {}"
 msgstr ""
 
-#: ../../../contracts/inheritance.rst:583
+#: ../../../contracts/inheritance.rst:525
 msgid ""
 "The reason for this is that ``C`` requests ``X`` to override ``A`` (by "
 "specifying ``A, X`` in this order), but ``A`` itself requests to override "
 "``X``, which is a contradiction that cannot be resolved."
 msgstr ""
 
-#: ../../../contracts/inheritance.rst:588
+#: ../../../contracts/inheritance.rst:530
 msgid ""
 "Due to the fact that you have to explicitly override a function that is "
 "inherited from multiple bases without a unique override, C3 linearization is "
 "not too important in practice."
 msgstr ""
 
-#: ../../../contracts/inheritance.rst:592
+#: ../../../contracts/inheritance.rst:534
 msgid ""
 "One area where inheritance linearization is especially important and perhaps "
 "not as clear is when there are multiple constructors in the inheritance "
@@ -2933,10 +2857,10 @@ msgid ""
 "inheriting contract's constructor.  For example:"
 msgstr ""
 
-#: ../../../contracts/inheritance.rst:594
+#: ../../../contracts/inheritance.rst:536
 msgid ""
 "// SPDX-License-Identifier: GPL-3.0\n"
-"pragma solidity >=0.7.0 <0.9.0;\n"
+"pragma solidity >=0.7.0 <0.10.0;\n"
 "\n"
 "contract Base1 {\n"
 "    constructor() {}\n"
@@ -2971,33 +2895,29 @@ msgid ""
 "}"
 msgstr ""
 
-#: ../../../contracts/inheritance.rst:633
+#: ../../../contracts/inheritance.rst:575
 msgid "Inheriting Different Kinds of Members of the Same Name"
 msgstr ""
 
-#: ../../../contracts/inheritance.rst:635
+#: ../../../contracts/inheritance.rst:577
 msgid ""
 "The only situations where, due to inheritance, a contract may contain "
 "multiple definitions sharing the same name are:"
 msgstr ""
 
-#: ../../../contracts/inheritance.rst:638
+#: ../../../contracts/inheritance.rst:580
 msgid "Overloading of functions."
 msgstr ""
 
-#: ../../../contracts/inheritance.rst:639
+#: ../../../contracts/inheritance.rst:581
 msgid "Overriding of virtual functions."
 msgstr ""
 
-#: ../../../contracts/inheritance.rst:640
+#: ../../../contracts/inheritance.rst:582
 msgid "Overriding of external virtual functions by state variable getters."
 msgstr ""
 
-#: ../../../contracts/inheritance.rst:641
-msgid "Overriding of virtual modifiers."
-msgstr ""
-
-#: ../../../contracts/inheritance.rst:642
+#: ../../../contracts/inheritance.rst:583
 msgid "Overloading of events."
 msgstr ""
 
@@ -3026,7 +2946,7 @@ msgstr ""
 #: ../../../contracts/abstract-contracts.rst:19
 msgid ""
 "// SPDX-License-Identifier: GPL-3.0\n"
-"pragma solidity >=0.6.0 <0.9.0;\n"
+"pragma solidity >=0.6.0 <0.10.0;\n"
 "\n"
 "abstract contract Feline {\n"
 "    function utterance() public virtual returns (bytes32);\n"
@@ -3044,7 +2964,7 @@ msgstr ""
 #: ../../../contracts/abstract-contracts.rst:31
 msgid ""
 "// SPDX-License-Identifier: GPL-3.0\n"
-"pragma solidity >=0.6.0 <0.9.0;\n"
+"pragma solidity >=0.6.0 <0.10.0;\n"
 "\n"
 "abstract contract Feline {\n"
 "    function utterance() public pure virtual returns (bytes32);\n"
@@ -3155,7 +3075,7 @@ msgstr ""
 #: ../../../contracts/interfaces.rst:25
 msgid ""
 "// SPDX-License-Identifier: GPL-3.0\n"
-"pragma solidity >=0.6.2 <0.9.0;\n"
+"pragma solidity >=0.6.2 <0.10.0;\n"
 "\n"
 "interface Token {\n"
 "    enum TokenType { Fungible, NonFungible }\n"
@@ -3185,7 +3105,7 @@ msgstr ""
 #: ../../../contracts/interfaces.rst:46
 msgid ""
 "// SPDX-License-Identifier: GPL-3.0\n"
-"pragma solidity >=0.6.2 <0.9.0;\n"
+"pragma solidity >=0.6.2 <0.10.0;\n"
 "\n"
 "interface ParentA {\n"
 "    function test() external returns (uint256);\n"
@@ -3223,20 +3143,19 @@ msgstr ""
 msgid ""
 "Libraries are similar to contracts, but their purpose is that they are "
 "deployed only once at a specific address and their code is reused using the "
-"``DELEGATECALL`` (``CALLCODE`` until Homestead) feature of the EVM. This "
-"means that if library functions are called, their code is executed in the "
-"context of the calling contract, i.e. ``this`` points to the calling "
-"contract, and especially the storage from the calling contract can be "
-"accessed. As a library is an isolated piece of source code, it can only "
-"access state variables of the calling contract if they are explicitly "
-"supplied (it would have no way to name them, otherwise). Library functions "
-"can only be called directly (i.e. without the use of ``DELEGATECALL``) if "
-"they do not modify the state (i.e. if they are ``view`` or ``pure`` "
-"functions), because libraries are assumed to be stateless. In particular, it "
-"is not possible to destroy a library."
+"``DELEGATECALL`` feature of the EVM. This means that if library functions "
+"are called, their code is executed in the context of the calling contract, "
+"i.e. ``this`` points to the calling contract, and especially the storage "
+"from the calling contract can be accessed. As a library is an isolated piece "
+"of source code, it can only access state variables of the calling contract "
+"if they are explicitly supplied (it would have no way to name them, "
+"otherwise). Library functions can only be called directly (i.e. without the "
+"use of ``DELEGATECALL``) if they do not modify the state (i.e. if they are "
+"``view`` or ``pure`` functions), because libraries are assumed to be "
+"stateless. In particular, it is not possible to destroy a library."
 msgstr ""
 
-#: ../../../contracts/libraries.rst:24
+#: ../../../contracts/libraries.rst:23
 msgid ""
 "Until version 0.4.20, it was possible to destroy libraries by circumventing "
 "Solidity's type system. Starting from that version, libraries contain "
@@ -3244,7 +3163,7 @@ msgid ""
 "to be called directly (i.e. without ``DELEGATECALL``)."
 msgstr ""
 
-#: ../../../contracts/libraries.rst:30
+#: ../../../contracts/libraries.rst:29
 msgid ""
 "Libraries can be seen as implicit base contracts of the contracts that use "
 "them. They will not be explicitly visible in the inheritance hierarchy, but "
@@ -3259,7 +3178,7 @@ msgid ""
 "instead of a ``DELEGATECALL``."
 msgstr ""
 
-#: ../../../contracts/libraries.rst:43
+#: ../../../contracts/libraries.rst:42
 msgid ""
 "The inheritance analogy breaks down when it comes to public functions. "
 "Calling a public library function with ``L.f()`` results in an external call "
@@ -3267,17 +3186,17 @@ msgid ""
 "when ``A`` is a base contract of the current contract."
 msgstr ""
 
-#: ../../../contracts/libraries.rst:50
+#: ../../../contracts/libraries.rst:49
 msgid ""
 "The following example illustrates how to use libraries (but using a manual "
 "method, be sure to check out :ref:`using for <using-for>` for a more "
 "advanced example to implement a set)."
 msgstr ""
 
-#: ../../../contracts/libraries.rst:54
+#: ../../../contracts/libraries.rst:53
 msgid ""
 "// SPDX-License-Identifier: GPL-3.0\n"
-"pragma solidity >=0.6.0 <0.9.0;\n"
+"pragma solidity >=0.6.0 <0.10.0;\n"
 "\n"
 "\n"
 "// We define a new struct datatype that will be used to\n"
@@ -3337,7 +3256,7 @@ msgid ""
 "}"
 msgstr ""
 
-#: ../../../contracts/libraries.rst:115
+#: ../../../contracts/libraries.rst:114
 msgid ""
 "Of course, you do not have to follow this way to use libraries: they can "
 "also be used without defining struct data types. Functions also work without "
@@ -3345,27 +3264,26 @@ msgid ""
 "reference parameters and in any position."
 msgstr ""
 
-#: ../../../contracts/libraries.rst:121
+#: ../../../contracts/libraries.rst:120
 msgid ""
 "The calls to ``Set.contains``, ``Set.insert`` and ``Set.remove`` are all "
 "compiled as calls (``DELEGATECALL``) to an external contract/library. If you "
 "use libraries, be aware that an actual external function call is performed. "
 "``msg.sender``, ``msg.value`` and ``this`` will retain their values in this "
-"call, though (prior to Homestead, because of the use of ``CALLCODE``, "
-"``msg.sender`` and ``msg.value`` changed, though)."
+"call, though."
 msgstr ""
 
-#: ../../../contracts/libraries.rst:129
+#: ../../../contracts/libraries.rst:127
 msgid ""
 "The following example shows how to use :ref:`types stored in memory <data-"
 "location>` and internal functions in libraries in order to implement custom "
 "types without the overhead of external function calls:"
 msgstr ""
 
-#: ../../../contracts/libraries.rst:133
+#: ../../../contracts/libraries.rst:131
 msgid ""
 "// SPDX-License-Identifier: GPL-3.0\n"
-"pragma solidity ^0.8.0;\n"
+"pragma solidity >=0.8.0 <0.10.0;\n"
 "\n"
 "struct bigint {\n"
 "    uint[] limbs;\n"
@@ -3427,13 +3345,13 @@ msgid ""
 "}"
 msgstr ""
 
-#: ../../../contracts/libraries.rst:195
+#: ../../../contracts/libraries.rst:193
 msgid ""
 "It is possible to obtain the address of a library by converting the library "
 "type to the ``address`` type, i.e. using ``address(LibraryName)``."
 msgstr ""
 
-#: ../../../contracts/libraries.rst:198
+#: ../../../contracts/libraries.rst:196
 msgid ""
 "As the compiler does not know the address where the library will be "
 "deployed, the compiled hex code will contain placeholders of the form "
@@ -3450,36 +3368,36 @@ msgid ""
 "the commandline compiler for linking."
 msgstr ""
 
-#: ../../../contracts/libraries.rst:208
+#: ../../../contracts/libraries.rst:206
 msgid ""
 "In comparison to contracts, libraries are restricted in the following ways:"
 msgstr ""
 
-#: ../../../contracts/libraries.rst:210
+#: ../../../contracts/libraries.rst:208
 msgid "they cannot have state variables"
 msgstr ""
 
-#: ../../../contracts/libraries.rst:211
+#: ../../../contracts/libraries.rst:209
 msgid "they cannot inherit nor be inherited"
 msgstr ""
 
-#: ../../../contracts/libraries.rst:212
+#: ../../../contracts/libraries.rst:210
 msgid "they cannot receive Ether"
 msgstr ""
 
-#: ../../../contracts/libraries.rst:213
+#: ../../../contracts/libraries.rst:211
 msgid "they cannot be destroyed"
 msgstr ""
 
-#: ../../../contracts/libraries.rst:215
+#: ../../../contracts/libraries.rst:213
 msgid "(These might be lifted at a later point.)"
 msgstr ""
 
-#: ../../../contracts/libraries.rst:221
+#: ../../../contracts/libraries.rst:219
 msgid "Function Signatures and Selectors in Libraries"
 msgstr ""
 
-#: ../../../contracts/libraries.rst:223
+#: ../../../contracts/libraries.rst:221
 msgid ""
 "While external calls to public or external library functions are possible, "
 "the calling convention for such calls is considered to be internal to "
@@ -3491,60 +3409,60 @@ msgid ""
 "of types not supported in the contract ABI use an internal encoding."
 msgstr ""
 
-#: ../../../contracts/libraries.rst:229
+#: ../../../contracts/libraries.rst:227
 msgid "The following identifiers are used for the types in the signatures:"
 msgstr ""
 
-#: ../../../contracts/libraries.rst:231
+#: ../../../contracts/libraries.rst:229
 msgid ""
 "Value types, non-storage ``string`` and non-storage ``bytes`` use the same "
 "identifiers as in the contract ABI."
 msgstr ""
 
-#: ../../../contracts/libraries.rst:232
+#: ../../../contracts/libraries.rst:230
 msgid ""
 "Non-storage array types follow the same convention as in the contract ABI, "
 "i.e. ``<type>[]`` for dynamic arrays and ``<type>[M]`` for fixed-size arrays "
 "of ``M`` elements."
 msgstr ""
 
-#: ../../../contracts/libraries.rst:234
+#: ../../../contracts/libraries.rst:232
 msgid ""
 "Non-storage structs are referred to by their fully qualified name, i.e. "
 "``C.S`` for ``contract C { struct S { ... } }``."
 msgstr ""
 
-#: ../../../contracts/libraries.rst:235
+#: ../../../contracts/libraries.rst:233
 msgid ""
 "Storage pointer mappings use ``mapping(<keyType> => <valueType>) storage`` "
 "where ``<keyType>`` and ``<valueType>`` are the identifiers for the key and "
 "value types of the mapping, respectively."
 msgstr ""
 
-#: ../../../contracts/libraries.rst:237
+#: ../../../contracts/libraries.rst:235
 msgid ""
 "Other storage pointer types use the type identifier of their corresponding "
 "non-storage type, but append a single space followed by ``storage`` to it."
 msgstr ""
 
-#: ../../../contracts/libraries.rst:240
+#: ../../../contracts/libraries.rst:238
 msgid ""
 "The argument encoding is the same as for the regular contract ABI, except "
 "for storage pointers, which are encoded as a ``uint256`` value referring to "
 "the storage slot to which they point."
 msgstr ""
 
-#: ../../../contracts/libraries.rst:243
+#: ../../../contracts/libraries.rst:241
 msgid ""
 "Similarly to the contract ABI, the selector consists of the first four bytes "
 "of the Keccak256-hash of the signature. Its value can be obtained from "
 "Solidity using the ``.selector`` member as follows:"
 msgstr ""
 
-#: ../../../contracts/libraries.rst:246
+#: ../../../contracts/libraries.rst:244
 msgid ""
 "// SPDX-License-Identifier: GPL-3.0\n"
-"pragma solidity >=0.5.14 <0.9.0;\n"
+"pragma solidity >=0.5.14 <0.10.0;\n"
 "\n"
 "library L {\n"
 "    function f(uint256) external {}\n"
@@ -3557,18 +3475,18 @@ msgid ""
 "}"
 msgstr ""
 
-#: ../../../contracts/libraries.rst:266
+#: ../../../contracts/libraries.rst:264
 msgid "Call Protection For Libraries"
 msgstr ""
 
-#: ../../../contracts/libraries.rst:268
+#: ../../../contracts/libraries.rst:266
 msgid ""
 "As mentioned in the introduction, if a library's code is executed using a "
 "``CALL`` instead of a ``DELEGATECALL`` or ``CALLCODE``, it will revert "
 "unless a ``view`` or ``pure`` function is called."
 msgstr ""
 
-#: ../../../contracts/libraries.rst:272
+#: ../../../contracts/libraries.rst:270
 msgid ""
 "The EVM does not provide a direct way for a contract to detect whether it "
 "was called using ``CALL`` or not, but a contract can use the ``ADDRESS`` "
@@ -3577,7 +3495,7 @@ msgid ""
 "the mode of calling."
 msgstr ""
 
-#: ../../../contracts/libraries.rst:279
+#: ../../../contracts/libraries.rst:277
 msgid ""
 "More specifically, the runtime code of a library always starts with a push "
 "instruction, which is a zero of 20 bytes at compilation time. When the "
@@ -3588,7 +3506,7 @@ msgid ""
 "for any non-view and non-pure function."
 msgstr ""
 
-#: ../../../contracts/libraries.rst:289
+#: ../../../contracts/libraries.rst:287
 msgid ""
 "This means that the actual code stored on chain for a library is different "
 "from the code reported by the compiler as ``deployedBytecode``."
@@ -3797,7 +3715,7 @@ msgstr ""
 #: ../../../contracts/using-for.rst:107
 msgid ""
 "// SPDX-License-Identifier: GPL-3.0\n"
-"pragma solidity ^0.8.13;\n"
+"pragma solidity >=0.8.13 <0.10.0;\n"
 "\n"
 "struct Data { mapping(uint => bool) flags; }\n"
 "// Now we attach functions to the type.\n"
@@ -3857,7 +3775,7 @@ msgstr ""
 #: ../../../contracts/using-for.rst:163
 msgid ""
 "// SPDX-License-Identifier: GPL-3.0\n"
-"pragma solidity ^0.8.13;\n"
+"pragma solidity >=0.8.13 <0.10.0;\n"
 "\n"
 "library Search {\n"
 "    function indexOf(uint[] storage self, uint value)\n"
@@ -3908,7 +3826,7 @@ msgstr ""
 #: ../../../contracts/using-for.rst:206
 msgid ""
 "// SPDX-License-Identifier: GPL-3.0\n"
-"pragma solidity ^0.8.19;\n"
+"pragma solidity >=0.8.19 <0.10.0;\n"
 "\n"
 "type UFixed16x2 is uint16;\n"
 "\n"
@@ -3941,7 +3859,7 @@ msgstr ""
 
 #: ../../../contracts.rst:1 ../../../contracts/abstract-contracts.rst:1
 #: ../../../contracts/creating-contracts.rst:1
-#: ../../../contracts/inheritance.rst:1 ../../../contracts/inheritance.rst:490
+#: ../../../contracts/inheritance.rst:1 ../../../contracts/inheritance.rst:432
 #: ../../../contracts/interfaces.rst:1
 msgid "contract"
 msgstr ""
@@ -3952,8 +3870,8 @@ msgstr ""
 
 #: ../../../contracts/creating-contracts.rst:1
 #: ../../../contracts/creating-contracts.rst:26
-#: ../../../contracts/inheritance.rst:434
-#: ../../../contracts/inheritance.rst:490
+#: ../../../contracts/inheritance.rst:376
+#: ../../../contracts/inheritance.rst:432
 msgid "constructor"
 msgstr ""
 
@@ -3986,16 +3904,15 @@ msgid "getter"
 msgstr ""
 
 #: ../../../contracts/function-modifiers.rst:1
-#: ../../../contracts/functions.rst:1 ../../../contracts/functions.rst:157
-#: ../../../contracts/functions.rst:211 ../../../contracts/functions.rst:280
-#: ../../../contracts/functions.rst:355 ../../../contracts/inheritance.rst:240
+#: ../../../contracts/functions.rst:1 ../../../contracts/functions.rst:155
+#: ../../../contracts/functions.rst:208 ../../../contracts/functions.rst:277
+#: ../../../contracts/functions.rst:352 ../../../contracts/inheritance.rst:240
 #: ../../../contracts/using-for.rst:1
 #: ../../../contracts/visibility-and-getters.rst:113
 msgid "function"
 msgstr ""
 
 #: ../../../contracts/function-modifiers.rst:1
-#: ../../../contracts/inheritance.rst:376
 msgid "modifier"
 msgstr ""
 
@@ -4079,39 +3996,39 @@ msgstr ""
 msgid "struct"
 msgstr ""
 
-#: ../../../contracts/functions.rst:157
+#: ../../../contracts/functions.rst:155
 msgid "view function"
 msgstr ""
 
-#: ../../../contracts/functions.rst:157
+#: ../../../contracts/functions.rst:155
 msgid "view"
 msgstr ""
 
-#: ../../../contracts/functions.rst:211
+#: ../../../contracts/functions.rst:208
 msgid "pure function"
 msgstr ""
 
-#: ../../../contracts/functions.rst:211
+#: ../../../contracts/functions.rst:208
 msgid "pure"
 msgstr ""
 
-#: ../../../contracts/functions.rst:280
+#: ../../../contracts/functions.rst:277
 msgid "receive ether function"
 msgstr ""
 
-#: ../../../contracts/functions.rst:280
+#: ../../../contracts/functions.rst:277
 msgid "receive"
 msgstr ""
 
-#: ../../../contracts/functions.rst:355
+#: ../../../contracts/functions.rst:352
 msgid "fallback function"
 msgstr ""
 
-#: ../../../contracts/functions.rst:355
+#: ../../../contracts/functions.rst:352
 msgid "fallback"
 msgstr ""
 
-#: ../../../contracts/functions.rst:469
+#: ../../../contracts/functions.rst:466
 msgid "overload"
 msgstr ""
 
@@ -4132,7 +4049,7 @@ msgid "topic"
 msgstr ""
 
 #: ../../../contracts/errors.rst:1 ../../../contracts/events.rst:77
-#: ../../../contracts/libraries.rst:218
+#: ../../../contracts/libraries.rst:216
 msgid "selector"
 msgstr ""
 
@@ -4156,7 +4073,7 @@ msgstr ""
 msgid "of an error"
 msgstr ""
 
-#: ../../../contracts/inheritance.rst:1 ../../../contracts/inheritance.rst:547
+#: ../../../contracts/inheritance.rst:1 ../../../contracts/inheritance.rst:489
 msgid "inheritance"
 msgstr ""
 
@@ -4164,7 +4081,7 @@ msgstr ""
 msgid "base class"
 msgstr ""
 
-#: ../../../contracts/inheritance.rst:1 ../../../contracts/inheritance.rst:490
+#: ../../../contracts/inheritance.rst:1 ../../../contracts/inheritance.rst:432
 msgid "base"
 msgstr ""
 
@@ -4173,33 +4090,32 @@ msgid "deriving"
 msgstr ""
 
 #: ../../../contracts/inheritance.rst:240
-#: ../../../contracts/inheritance.rst:376
 msgid "overriding"
 msgstr ""
 
-#: ../../../contracts/inheritance.rst:490
+#: ../../../contracts/inheritance.rst:432
 msgid "inheritance list"
 msgstr ""
 
 #: ../../../contracts/abstract-contracts.rst:1
-#: ../../../contracts/inheritance.rst:490
+#: ../../../contracts/inheritance.rst:432
 msgid "abstract"
 msgstr ""
 
 #: ../../../contracts/abstract-contracts.rst:1
-#: ../../../contracts/inheritance.rst:490
+#: ../../../contracts/inheritance.rst:432
 msgid "abstract contract"
 msgstr ""
 
-#: ../../../contracts/inheritance.rst:547
+#: ../../../contracts/inheritance.rst:489
 msgid "multiple"
 msgstr ""
 
-#: ../../../contracts/inheritance.rst:547
+#: ../../../contracts/inheritance.rst:489
 msgid "linearization"
 msgstr ""
 
-#: ../../../contracts/inheritance.rst:547
+#: ../../../contracts/inheritance.rst:489
 msgid "C3 linearization"
 msgstr ""
 
@@ -4223,15 +4139,15 @@ msgstr ""
 msgid "delegatecall"
 msgstr ""
 
-#: ../../../contracts/libraries.rst:48 ../../../contracts/using-for.rst:1
+#: ../../../contracts/libraries.rst:47 ../../../contracts/using-for.rst:1
 msgid "using for"
 msgstr ""
 
-#: ../../../contracts/libraries.rst:48
+#: ../../../contracts/libraries.rst:47
 msgid "set"
 msgstr ""
 
-#: ../../../contracts/libraries.rst:218
+#: ../../../contracts/libraries.rst:216
 msgid "of a library function"
 msgstr ""
 

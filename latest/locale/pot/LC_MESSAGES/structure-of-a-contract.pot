@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Solidity latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-05-11 11:02+0000\n"
+"POT-Creation-Date: 2026-11-30 21:01+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -24,11 +24,11 @@ msgstr ""
 #: ../../../structure-of-a-contract.rst:9
 msgid ""
 "Contracts in Solidity are similar to classes in object-oriented languages. "
-"Each contract can contain declarations of :ref:`structure-state-variables`, :"
-"ref:`structure-functions`, :ref:`structure-function-modifiers`, :ref:"
-"`structure-events`, :ref:`structure-errors`, :ref:`structure-struct-types` "
-"and :ref:`structure-enum-types`. Furthermore, contracts can inherit from "
-"other contracts."
+"Each contract can contain declarations of :ref:`structure-state-"
+"variables`, :ref:`structure-functions`, :ref:`structure-function-"
+"modifiers`, :ref:`structure-events`, :ref:`structure-"
+"errors`, :ref:`structure-struct-types` and :ref:`structure-enum-types`. "
+"Furthermore, contracts can inherit from other contracts."
 msgstr ""
 
 #: ../../../structure-of-a-contract.rst:14
@@ -58,7 +58,7 @@ msgstr ""
 #: ../../../structure-of-a-contract.rst:29
 msgid ""
 "// SPDX-License-Identifier: GPL-3.0\n"
-"pragma solidity >=0.4.0 <0.9.0;\n"
+"pragma solidity >=0.4.0 <0.10.0;\n"
 "\n"
 "contract SimpleStorage {\n"
 "    uint storedData; // State variable\n"
@@ -68,8 +68,8 @@ msgstr ""
 
 #: ../../../structure-of-a-contract.rst:39
 msgid ""
-"See the :ref:`types` section for valid state variable types and :ref:"
-"`visibility-and-getters` for possible choices for visibility."
+"See the :ref:`types` section for valid state variable types "
+"and :ref:`visibility-and-getters` for possible choices for visibility."
 msgstr ""
 
 #: ../../../structure-of-a-contract.rst:46
@@ -85,7 +85,7 @@ msgstr ""
 #: ../../../structure-of-a-contract.rst:52
 msgid ""
 "// SPDX-License-Identifier: GPL-3.0\n"
-"pragma solidity >=0.7.1 <0.9.0;\n"
+"pragma solidity >=0.7.1 <0.10.0;\n"
 "\n"
 "contract SimpleAuction {\n"
 "    function bid() public payable { // Function\n"
@@ -126,13 +126,8 @@ msgstr ""
 
 #: ../../../structure-of-a-contract.rst:84
 msgid ""
-"Like functions, modifiers can be :ref:`overridden <modifier-overriding>`."
-msgstr ""
-
-#: ../../../structure-of-a-contract.rst:86
-msgid ""
 "// SPDX-License-Identifier: GPL-3.0\n"
-"pragma solidity >=0.4.22 <0.9.0;\n"
+"pragma solidity >=0.4.22 <0.10.0;\n"
 "\n"
 "contract Purchase {\n"
 "    address public seller;\n"
@@ -151,18 +146,18 @@ msgid ""
 "}"
 msgstr ""
 
-#: ../../../structure-of-a-contract.rst:110
+#: ../../../structure-of-a-contract.rst:108
 msgid "Events"
 msgstr ""
 
-#: ../../../structure-of-a-contract.rst:112
+#: ../../../structure-of-a-contract.rst:110
 msgid "Events are convenience interfaces with the EVM logging facilities."
 msgstr ""
 
-#: ../../../structure-of-a-contract.rst:114
+#: ../../../structure-of-a-contract.rst:112
 msgid ""
 "// SPDX-License-Identifier: GPL-3.0\n"
-"pragma solidity ^0.8.22;\n"
+"pragma solidity >=0.8.22 <0.10.0;\n"
 "\n"
 "event HighestBidIncreased(address bidder, uint amount); // Event\n"
 "\n"
@@ -175,17 +170,17 @@ msgid ""
 "}"
 msgstr ""
 
-#: ../../../structure-of-a-contract.rst:128
+#: ../../../structure-of-a-contract.rst:126
 msgid ""
 "See :ref:`events` in contracts section for information on how events are "
 "declared and can be used from within a dapp."
 msgstr ""
 
-#: ../../../structure-of-a-contract.rst:134
+#: ../../../structure-of-a-contract.rst:132
 msgid "Errors"
 msgstr ""
 
-#: ../../../structure-of-a-contract.rst:136
+#: ../../../structure-of-a-contract.rst:134
 msgid ""
 "Errors allow you to define descriptive names and data for failure "
 "situations. Errors can be used in :ref:`revert statements <revert-"
@@ -194,10 +189,10 @@ msgid ""
 "error to the user."
 msgstr ""
 
-#: ../../../structure-of-a-contract.rst:142
+#: ../../../structure-of-a-contract.rst:140
 msgid ""
 "// SPDX-License-Identifier: GPL-3.0\n"
-"pragma solidity ^0.8.4;\n"
+"pragma solidity >=0.8.4 <0.10.0;\n"
 "\n"
 "/// Not enough funds for transfer. Requested `requested`,\n"
 "/// but only `available` available.\n"
@@ -216,24 +211,24 @@ msgid ""
 "}"
 msgstr ""
 
-#: ../../../structure-of-a-contract.rst:163
+#: ../../../structure-of-a-contract.rst:161
 msgid "See :ref:`errors` in the contracts section for more information."
 msgstr ""
 
-#: ../../../structure-of-a-contract.rst:168
+#: ../../../structure-of-a-contract.rst:166
 msgid "Struct Types"
 msgstr ""
 
-#: ../../../structure-of-a-contract.rst:170
+#: ../../../structure-of-a-contract.rst:168
 msgid ""
-"Structs are custom defined types that can group several variables (see :ref:"
-"`structs` in types section)."
+"Structs are custom defined types that can group several variables "
+"(see :ref:`structs` in types section)."
 msgstr ""
 
-#: ../../../structure-of-a-contract.rst:173
+#: ../../../structure-of-a-contract.rst:171
 msgid ""
 "// SPDX-License-Identifier: GPL-3.0\n"
-"pragma solidity >=0.4.0 <0.9.0;\n"
+"pragma solidity >=0.4.0 <0.10.0;\n"
 "\n"
 "contract Ballot {\n"
 "    struct Voter { // Struct\n"
@@ -245,20 +240,20 @@ msgid ""
 "}"
 msgstr ""
 
-#: ../../../structure-of-a-contract.rst:190
+#: ../../../structure-of-a-contract.rst:188
 msgid "Enum Types"
 msgstr ""
 
-#: ../../../structure-of-a-contract.rst:192
+#: ../../../structure-of-a-contract.rst:190
 msgid ""
 "Enums can be used to create custom types with a finite set of 'constant "
 "values' (see :ref:`enums` in types section)."
 msgstr ""
 
-#: ../../../structure-of-a-contract.rst:195
+#: ../../../structure-of-a-contract.rst:193
 msgid ""
 "// SPDX-License-Identifier: GPL-3.0\n"
-"pragma solidity >=0.4.0 <0.9.0;\n"
+"pragma solidity >=0.4.0 <0.10.0;\n"
 "\n"
 "contract Purchase {\n"
 "    enum State { Created, Locked, Inactive } // Enum\n"

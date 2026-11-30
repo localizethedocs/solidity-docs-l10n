@@ -37,9 +37,9 @@
     "branch" : "develop",
     "commit" : 
     {
-      "date" : "2026-11-16 13:44:53 +0100",
-      "hash" : "41d9e65bb809a1605b506507678e4987ff495926",
-      "title" : "Merge pull request #17224 from walnuthq/fix/json-integer-range-checks"
+      "date" : "2026-11-30 20:17:34 +0100",
+      "hash" : "6aaca585b96e8cab003353697dc77ff8659b08d0",
+      "title" : "Merge pull request #17290 from argotorg/fix-oversized-types-skipped-validation"
     }
   },
   "type" : "branch",

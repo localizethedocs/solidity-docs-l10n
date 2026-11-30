@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Solidity latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-05 16:54+0000\n"
+"POT-Creation-Date: 2026-11-30 21:01+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -67,32 +67,28 @@ msgid "Division by zero."
 msgstr ""
 
 #: ../../../smtchecker.rst:32
-msgid "Trivial conditions and unreachable code."
-msgstr ""
-
-#: ../../../smtchecker.rst:33
 msgid "Popping an empty array."
 msgstr ""
 
-#: ../../../smtchecker.rst:34
+#: ../../../smtchecker.rst:33
 msgid "Out of bounds index access."
 msgstr ""
 
-#: ../../../smtchecker.rst:35
+#: ../../../smtchecker.rst:34
 msgid "Insufficient funds for a transfer."
 msgstr ""
 
-#: ../../../smtchecker.rst:37
+#: ../../../smtchecker.rst:36
 msgid ""
-"All the targets above are automatically checked by default if all engines "
-"are enabled, except underflow and overflow for Solidity >=0.8.7."
+"All the targets above are automatically checked by default if SMTChecker is "
+"enabled, except underflow and overflow for Solidity >=0.8.7."
 msgstr ""
 
-#: ../../../smtchecker.rst:40
+#: ../../../smtchecker.rst:39
 msgid "The potential warnings that the SMTChecker reports are:"
 msgstr ""
 
-#: ../../../smtchecker.rst:42
+#: ../../../smtchecker.rst:41
 msgid ""
 "``<failing  property> happens here.``. This means that the SMTChecker proved "
 "that a certain property fails. A counterexample may be given, however in "
@@ -101,7 +97,7 @@ msgid ""
 "abstractions for Solidity code that is either hard or impossible to express."
 msgstr ""
 
-#: ../../../smtchecker.rst:43
+#: ../../../smtchecker.rst:42
 msgid ""
 "``<failing property> might happen here``. This means that the solver could "
 "not prove either case within the given timeout. Since the result is unknown, "
@@ -110,24 +106,14 @@ msgid ""
 "too hard for the engine to solve."
 msgstr ""
 
-#: ../../../smtchecker.rst:45
+#: ../../../smtchecker.rst:44
 msgid ""
-"To enable the SMTChecker, you must select :ref:`which engine should "
-"run<smtchecker_engines>`, where the default is no engine. Selecting the "
-"engine enables the SMTChecker on all files."
+"To enable the SMTChecker, :ref:`select the CHC engine "
+"explicitly<smtchecker_engines>`. Selecting the engine enables the SMTChecker "
+"on all files."
 msgstr ""
 
-#: ../../../smtchecker.rst:50
-msgid ""
-"Prior to Solidity 0.8.4, the default way to enable the SMTChecker was via "
-"``pragma experimental SMTChecker;`` and only the contracts containing the "
-"pragma would be analyzed. That pragma has been deprecated, and although it "
-"still enables the SMTChecker for backwards compatibility, it will be removed "
-"in Solidity 0.9.0. Note also that now using the pragma even in a single file "
-"enables the SMTChecker for all files."
-msgstr ""
-
-#: ../../../smtchecker.rst:59
+#: ../../../smtchecker.rst:49
 msgid ""
 "The lack of warnings for a verification target represents an undisputed "
 "mathematical proof of correctness, assuming no bugs in the SMTChecker and "
@@ -140,15 +126,15 @@ msgid ""
 "complex properties."
 msgstr ""
 
-#: ../../../smtchecker.rst:71
+#: ../../../smtchecker.rst:61
 msgid "Tutorial"
 msgstr ""
 
-#: ../../../smtchecker.rst:74
+#: ../../../smtchecker.rst:64
 msgid "Overflow"
 msgstr ""
 
-#: ../../../smtchecker.rst:76
+#: ../../../smtchecker.rst:66
 msgid ""
 "// SPDX-License-Identifier: GPL-3.0\n"
 "pragma solidity >=0.8.0;\n"
@@ -171,17 +157,17 @@ msgid ""
 "}"
 msgstr ""
 
-#: ../../../smtchecker.rst:98
+#: ../../../smtchecker.rst:88
 msgid ""
 "The contract above shows an overflow check example. The SMTChecker does not "
 "check underflow and overflow by default for Solidity >=0.8.7, so we need to "
-"use the command-line option ``--model-checker-targets \"underflow,"
-"overflow\"`` or the JSON option ``settings.modelChecker.targets = "
-"[\"underflow\", \"overflow\"]``. See :ref:`this section for targets "
+"use the command-line option ``--model-checker-targets "
+"\"underflow,overflow\"`` or the JSON option ``settings.modelChecker.targets "
+"= [\"underflow\", \"overflow\"]``. See :ref:`this section for targets "
 "configuration<smtchecker_targets>`. Here, it reports the following:"
 msgstr ""
 
-#: ../../../smtchecker.rst:105
+#: ../../../smtchecker.rst:95
 msgid ""
 "Warning: CHC: Overflow (resulting value larger than 2**256 - 1) happens "
 "here.\n"
@@ -205,13 +191,13 @@ msgid ""
 "  |                    ^^^^^^^"
 msgstr ""
 
-#: ../../../smtchecker.rst:122
+#: ../../../smtchecker.rst:112
 msgid ""
 "If we add ``require`` statements that filter out overflow cases, the "
 "SMTChecker proves that no overflow is reachable (by not reporting warnings):"
 msgstr ""
 
-#: ../../../smtchecker.rst:125
+#: ../../../smtchecker.rst:115
 msgid ""
 "// SPDX-License-Identifier: GPL-3.0\n"
 "pragma solidity >=0.8.0;\n"
@@ -236,18 +222,18 @@ msgid ""
 "}"
 msgstr ""
 
-#: ../../../smtchecker.rst:151
+#: ../../../smtchecker.rst:141
 msgid "Assert"
 msgstr ""
 
-#: ../../../smtchecker.rst:153
+#: ../../../smtchecker.rst:143
 msgid ""
 "An assertion represents an invariant in your code: a property that must be "
 "true *for all transactions, including all input and storage values*, "
 "otherwise there is a bug."
 msgstr ""
 
-#: ../../../smtchecker.rst:156
+#: ../../../smtchecker.rst:146
 msgid ""
 "The code below defines a function ``f`` that guarantees no overflow. "
 "Function ``inv`` defines the specification that ``f`` is monotonically "
@@ -257,7 +243,7 @@ msgid ""
 "property and the function definition to see what results come out!"
 msgstr ""
 
-#: ../../../smtchecker.rst:163
+#: ../../../smtchecker.rst:153
 msgid ""
 "// SPDX-License-Identifier: GPL-3.0\n"
 "pragma solidity >=0.8.0;\n"
@@ -275,7 +261,7 @@ msgid ""
 "}"
 msgstr ""
 
-#: ../../../smtchecker.rst:180
+#: ../../../smtchecker.rst:170
 msgid ""
 "We can also add assertions inside loops to verify more complicated "
 "properties. The following code searches for the maximum element of an "
@@ -283,7 +269,7 @@ msgid ""
 "element must be greater or equal every element in the array."
 msgstr ""
 
-#: ../../../smtchecker.rst:185
+#: ../../../smtchecker.rst:175
 msgid ""
 "// SPDX-License-Identifier: GPL-3.0\n"
 "pragma solidity >=0.8.0;\n"
@@ -303,38 +289,38 @@ msgid ""
 "}"
 msgstr ""
 
-#: ../../../smtchecker.rst:204
+#: ../../../smtchecker.rst:194
 msgid ""
 "Note that in this example the SMTChecker will automatically try to prove "
 "three properties:"
 msgstr ""
 
-#: ../../../smtchecker.rst:206
+#: ../../../smtchecker.rst:196
 msgid "``++i`` in the first loop does not overflow."
 msgstr ""
 
-#: ../../../smtchecker.rst:207
+#: ../../../smtchecker.rst:197
 msgid "``++i`` in the second loop does not overflow."
 msgstr ""
 
-#: ../../../smtchecker.rst:208
+#: ../../../smtchecker.rst:198
 msgid "The assertion is always true."
 msgstr ""
 
-#: ../../../smtchecker.rst:212
+#: ../../../smtchecker.rst:202
 msgid ""
 "The properties involve loops, which makes it *much much* harder than the "
 "previous examples, so beware of loops!"
 msgstr ""
 
-#: ../../../smtchecker.rst:215
+#: ../../../smtchecker.rst:205
 msgid ""
 "All the properties are correctly proven safe. Feel free to change the "
 "properties and/or add restrictions on the array to see different results. "
 "For example, changing the code to"
 msgstr ""
 
-#: ../../../smtchecker.rst:219
+#: ../../../smtchecker.rst:209
 msgid ""
 "// SPDX-License-Identifier: GPL-3.0\n"
 "pragma solidity >=0.8.0;\n"
@@ -355,11 +341,11 @@ msgid ""
 "}"
 msgstr ""
 
-#: ../../../smtchecker.rst:239
+#: ../../../smtchecker.rst:229
 msgid "gives us:"
 msgstr ""
 
-#: ../../../smtchecker.rst:241
+#: ../../../smtchecker.rst:231
 msgid ""
 "Warning: CHC: Assertion violation happens here.\n"
 "Counterexample:\n"
@@ -375,11 +361,11 @@ msgid ""
 "14 |            assert(m > a[i]);"
 msgstr ""
 
-#: ../../../smtchecker.rst:258
+#: ../../../smtchecker.rst:248
 msgid "State Properties"
 msgstr ""
 
-#: ../../../smtchecker.rst:260
+#: ../../../smtchecker.rst:250
 msgid ""
 "So far the examples only demonstrated the use of the SMTChecker over pure "
 "code, proving properties about specific operations or algorithms. A common "
@@ -388,7 +374,7 @@ msgid ""
 "fail for such a property."
 msgstr ""
 
-#: ../../../smtchecker.rst:266
+#: ../../../smtchecker.rst:256
 msgid ""
 "As an example, consider a 2D grid where both axis have coordinates in the "
 "range (-2^127, 2^127 - 1). Let us place a robot at position (0, 0). The "
@@ -397,7 +383,7 @@ msgid ""
 "below."
 msgstr ""
 
-#: ../../../smtchecker.rst:271
+#: ../../../smtchecker.rst:261
 msgid ""
 "// SPDX-License-Identifier: GPL-3.0\n"
 "pragma solidity >=0.8.0;\n"
@@ -438,7 +424,7 @@ msgid ""
 "}"
 msgstr ""
 
-#: ../../../smtchecker.rst:311
+#: ../../../smtchecker.rst:301
 msgid ""
 "Function ``inv`` represents an invariant of the state machine that ``x + y`` "
 "must be even. The SMTChecker manages to prove that regardless how many "
@@ -447,27 +433,27 @@ msgid ""
 "well.  Hint: this invariant is inductive."
 msgstr ""
 
-#: ../../../smtchecker.rst:318
+#: ../../../smtchecker.rst:308
 msgid ""
 "We can also trick the SMTChecker into giving us a path to a certain position "
 "we think might be reachable.  We can add the property that (2, 4) is *not* "
 "reachable, by adding the following function."
 msgstr ""
 
-#: ../../../smtchecker.rst:322
+#: ../../../smtchecker.rst:312
 msgid ""
 "function reach_2_4() public view {\n"
 "    assert(!(x == 2 && y == 4));\n"
 "}"
 msgstr ""
 
-#: ../../../smtchecker.rst:328
+#: ../../../smtchecker.rst:318
 msgid ""
 "This property is false, and while proving that the property is false, the "
 "SMTChecker tells us exactly *how* to reach (2, 4):"
 msgstr ""
 
-#: ../../../smtchecker.rst:331
+#: ../../../smtchecker.rst:321
 msgid ""
 "Warning: CHC: Assertion violation happens here.\n"
 "Counterexample:\n"
@@ -491,18 +477,18 @@ msgid ""
 "   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^"
 msgstr ""
 
-#: ../../../smtchecker.rst:354
+#: ../../../smtchecker.rst:344
 msgid ""
 "Note that the path above is not necessarily deterministic, as there are "
 "other paths that could reach (2, 4). The choice of which path is shown might "
 "change depending on the used solver, its version, or just randomly."
 msgstr ""
 
-#: ../../../smtchecker.rst:359
+#: ../../../smtchecker.rst:349
 msgid "External Calls and Reentrancy"
 msgstr ""
 
-#: ../../../smtchecker.rst:361
+#: ../../../smtchecker.rst:351
 msgid ""
 "Every external call is treated as a call to unknown code by the SMTChecker. "
 "The reasoning behind that is that even if the code of the called contract is "
@@ -511,14 +497,14 @@ msgid ""
 "compile time."
 msgstr ""
 
-#: ../../../smtchecker.rst:367
+#: ../../../smtchecker.rst:357
 msgid ""
 "In some cases, it is possible to automatically infer properties over state "
 "variables that are still true even if the externally called code can do "
 "anything, including reenter the caller contract."
 msgstr ""
 
-#: ../../../smtchecker.rst:371
+#: ../../../smtchecker.rst:361
 msgid ""
 "// SPDX-License-Identifier: GPL-3.0\n"
 "pragma solidity >=0.8.0;\n"
@@ -557,7 +543,7 @@ msgid ""
 "}"
 msgstr ""
 
-#: ../../../smtchecker.rst:409
+#: ../../../smtchecker.rst:399
 msgid ""
 "The example above shows a contract that uses a mutex flag to forbid "
 "reentrancy. The solver is able to infer that when ``unknown.run()`` is "
@@ -565,14 +551,14 @@ msgid ""
 "change the value of ``x``, regardless of what the unknown called code does."
 msgstr ""
 
-#: ../../../smtchecker.rst:414
+#: ../../../smtchecker.rst:404
 msgid ""
 "If we \"forget\" to use the ``mutex`` modifier on function ``set``, the "
 "SMTChecker is able to synthesize the behavior of the externally called code "
 "so that the assertion fails:"
 msgstr ""
 
-#: ../../../smtchecker.rst:418
+#: ../../../smtchecker.rst:408
 msgid ""
 "Warning: CHC: Assertion violation happens here.\n"
 "Counterexample:\n"
@@ -590,15 +576,15 @@ msgid ""
 "   |                ^^^^^^^^^^^^^^^^^"
 msgstr ""
 
-#: ../../../smtchecker.rst:440
+#: ../../../smtchecker.rst:430
 msgid "SMTChecker Options and Tuning"
 msgstr ""
 
-#: ../../../smtchecker.rst:443
+#: ../../../smtchecker.rst:433
 msgid "Timeout"
 msgstr ""
 
-#: ../../../smtchecker.rst:445
+#: ../../../smtchecker.rst:435
 msgid ""
 "The SMTChecker uses a hardcoded resource limit (``rlimit``) chosen per "
 "solver, which is not precisely related to time. We chose the ``rlimit`` "
@@ -606,7 +592,7 @@ msgid ""
 "inside the solver."
 msgstr ""
 
-#: ../../../smtchecker.rst:449
+#: ../../../smtchecker.rst:439
 msgid ""
 "This options translates roughly to \"a few seconds timeout\" per query. Of "
 "course many properties are very complex and need a lot of time to be solved, "
@@ -617,11 +603,11 @@ msgid ""
 "no timeout."
 msgstr ""
 
-#: ../../../smtchecker.rst:458
+#: ../../../smtchecker.rst:448
 msgid "Verification Targets"
 msgstr ""
 
-#: ../../../smtchecker.rst:460
+#: ../../../smtchecker.rst:450
 msgid ""
 "The types of verification targets created by the SMTChecker can also be "
 "customized via the CLI option ``--model-checker-target <targets>`` or the "
@@ -631,78 +617,74 @@ msgid ""
 "The keywords that represent the targets are:"
 msgstr ""
 
-#: ../../../smtchecker.rst:468
+#: ../../../smtchecker.rst:458
 msgid "Assertions: ``assert``."
 msgstr ""
 
-#: ../../../smtchecker.rst:469
+#: ../../../smtchecker.rst:459
 msgid "Arithmetic underflow: ``underflow``."
 msgstr ""
 
-#: ../../../smtchecker.rst:470
+#: ../../../smtchecker.rst:460
 msgid "Arithmetic overflow: ``overflow``."
 msgstr ""
 
-#: ../../../smtchecker.rst:471
+#: ../../../smtchecker.rst:461
 msgid "Division by zero: ``divByZero``."
 msgstr ""
 
-#: ../../../smtchecker.rst:472
-msgid "Trivial conditions and unreachable code: ``constantCondition``."
-msgstr ""
-
-#: ../../../smtchecker.rst:473
+#: ../../../smtchecker.rst:462
 msgid "Popping an empty array: ``popEmptyArray``."
 msgstr ""
 
-#: ../../../smtchecker.rst:474
+#: ../../../smtchecker.rst:463
 msgid "Out of bounds array/fixed bytes index access: ``outOfBounds``."
 msgstr ""
 
-#: ../../../smtchecker.rst:475
+#: ../../../smtchecker.rst:464
 msgid "Insufficient funds for a transfer: ``balance``."
 msgstr ""
 
-#: ../../../smtchecker.rst:476
+#: ../../../smtchecker.rst:465
 msgid "All of the above: ``default`` (CLI only)."
 msgstr ""
 
-#: ../../../smtchecker.rst:478
+#: ../../../smtchecker.rst:467
 msgid ""
 "A common subset of targets might be, for example: ``--model-checker-targets "
 "assert,overflow``."
 msgstr ""
 
-#: ../../../smtchecker.rst:481
+#: ../../../smtchecker.rst:470
 msgid ""
 "All targets are checked by default, except underflow and overflow for "
 "Solidity >=0.8.7."
 msgstr ""
 
-#: ../../../smtchecker.rst:483
+#: ../../../smtchecker.rst:472
 msgid ""
 "There is no precise heuristic on how and when to split verification targets, "
 "but it can be useful especially when dealing with large contracts."
 msgstr ""
 
-#: ../../../smtchecker.rst:487
+#: ../../../smtchecker.rst:476
 msgid "Proved Targets"
 msgstr ""
 
-#: ../../../smtchecker.rst:489
+#: ../../../smtchecker.rst:478
 msgid ""
-"If there are any proved targets, the SMTChecker issues one warning per "
-"engine stating how many targets were proved. If the user wishes to see all "
-"the specific proved targets, the CLI option ``--model-checker-show-proved-"
-"safe`` and the JSON option ``settings.modelChecker.showProvedSafe = true`` "
-"can be used."
+"If there are any proved targets, the SMTChecker issues a single warning "
+"stating how many targets were proved. If the user wishes to see all the "
+"specific proved targets, the CLI option ``--model-checker-show-proved-safe`` "
+"and the JSON option ``settings.modelChecker.showProvedSafe = true`` can be "
+"used."
 msgstr ""
 
-#: ../../../smtchecker.rst:495
+#: ../../../smtchecker.rst:484
 msgid "Unproved Targets"
 msgstr ""
 
-#: ../../../smtchecker.rst:497
+#: ../../../smtchecker.rst:486
 msgid ""
 "If there are any unproved targets, the SMTChecker issues one warning stating "
 "how many unproved targets there are. If the user wishes to see all the "
@@ -711,11 +693,11 @@ msgid ""
 "used."
 msgstr ""
 
-#: ../../../smtchecker.rst:503
+#: ../../../smtchecker.rst:492
 msgid "Unsupported Language Features"
 msgstr ""
 
-#: ../../../smtchecker.rst:505
+#: ../../../smtchecker.rst:494
 msgid ""
 "Certain Solidity language features are not completely supported by the SMT "
 "encoding that the SMTChecker applies, for example assembly blocks. The "
@@ -726,15 +708,16 @@ msgid ""
 "feature. If the encoder encounters such cases it will by default report a "
 "generic warning stating how many unsupported features it has seen. If the "
 "user wishes to see all the specific unsupported features, the CLI option ``--"
-"model-checker-show-unsupported`` and the JSON option ``settings.modelChecker."
-"showUnsupported = true`` can be used, where their default value is ``false``."
+"model-checker-show-unsupported`` and the JSON option "
+"``settings.modelChecker.showUnsupported = true`` can be used, where their "
+"default value is ``false``."
 msgstr ""
 
-#: ../../../smtchecker.rst:520
+#: ../../../smtchecker.rst:509
 msgid "Verified Contracts"
 msgstr ""
 
-#: ../../../smtchecker.rst:522
+#: ../../../smtchecker.rst:511
 msgid ""
 "By default all the deployable contracts in the given sources are analyzed "
 "separately as the one that will be deployed. This means that if a contract "
@@ -749,16 +732,17 @@ msgid ""
 "by the SMTChecker."
 msgstr ""
 
-#: ../../../smtchecker.rst:533
+#: ../../../smtchecker.rst:522
 msgid ""
 "The chosen contracts can be given via a comma-separated list (whitespace is "
 "not allowed) of <source>:<contract> pairs in the CLI: ``--model-checker-"
-"contracts \"<source1.sol:contract1>,<source2.sol:contract2>,<source2.sol:"
-"contract3>\"``, and via the object ``settings.modelChecker.contracts`` in "
-"the :ref:`JSON input<compiler-api>`, which has the following form:"
+"contracts \"<source1.sol:contract1>,<source2.sol:contract2>,"
+"<source2.sol:contract3>\"``, and via the object "
+"``settings.modelChecker.contracts`` in the :ref:`JSON input<compiler-api>`, "
+"which has the following form:"
 msgstr ""
 
-#: ../../../smtchecker.rst:539
+#: ../../../smtchecker.rst:528
 msgid ""
 "\"contracts\": {\n"
 "    \"source1.sol\": [\"contract1\"],\n"
@@ -766,18 +750,18 @@ msgid ""
 "}"
 msgstr ""
 
-#: ../../../smtchecker.rst:547
+#: ../../../smtchecker.rst:536
 msgid "Trusted External Calls"
 msgstr ""
 
-#: ../../../smtchecker.rst:549
+#: ../../../smtchecker.rst:538
 msgid ""
 "By default, the SMTChecker does not assume that compile-time available code "
 "is the same as the runtime code for external calls. Take the following "
 "contracts as an example:"
 msgstr ""
 
-#: ../../../smtchecker.rst:553
+#: ../../../smtchecker.rst:542
 msgid ""
 "// SPDX-License-Identifier: GPL-3.0\n"
 "pragma solidity >=0.8.0;\n"
@@ -794,7 +778,7 @@ msgid ""
 "}"
 msgstr ""
 
-#: ../../../smtchecker.rst:569
+#: ../../../smtchecker.rst:558
 msgid ""
 "When ``MyContract.callExt`` is called, an address is given as the argument. "
 "At deployment time, we cannot know for sure that address ``_e`` actually "
@@ -803,23 +787,23 @@ msgid ""
 "contains another contract than ``Ext``."
 msgstr ""
 
-#: ../../../smtchecker.rst:575
+#: ../../../smtchecker.rst:564
 msgid ""
 "However, it can be useful to treat these external calls as trusted, for "
 "example, to test that different implementations of an interface conform to "
 "the same property. This means assuming that address ``_e`` indeed was "
 "deployed as contract ``Ext``. This mode can be enabled via the CLI option "
-"``--model-checker-ext-calls=trusted`` or the JSON field ``settings."
-"modelChecker.extCalls: \"trusted\"``."
+"``--model-checker-ext-calls=trusted`` or the JSON field "
+"``settings.modelChecker.extCalls: \"trusted\"``."
 msgstr ""
 
-#: ../../../smtchecker.rst:581
+#: ../../../smtchecker.rst:570
 msgid ""
 "Please be aware that enabling this mode can make the SMTChecker analysis "
 "much more computationally costly."
 msgstr ""
 
-#: ../../../smtchecker.rst:584
+#: ../../../smtchecker.rst:573
 msgid ""
 "An important part of this mode is that it is applied to contract types and "
 "high level external calls to contracts, and not low level calls such as "
@@ -831,7 +815,7 @@ msgid ""
 "the example below:"
 msgstr ""
 
-#: ../../../smtchecker.rst:592
+#: ../../../smtchecker.rst:581
 msgid ""
 "// SPDX-License-Identifier: GPL-3.0\n"
 "pragma solidity >=0.8.0;\n"
@@ -872,20 +856,20 @@ msgid ""
 "}"
 msgstr ""
 
-#: ../../../smtchecker.rst:632
+#: ../../../smtchecker.rst:621
 msgid ""
 "Due to the above, make sure that the trusted external calls to a certain "
 "variable of ``address`` or ``contract`` type always have the same caller "
 "expression type."
 msgstr ""
 
-#: ../../../smtchecker.rst:636
+#: ../../../smtchecker.rst:625
 msgid ""
 "It is also helpful to cast the called contract's variable as the type of the "
 "most derived type in case of inheritance."
 msgstr ""
 
-#: ../../../smtchecker.rst:639
+#: ../../../smtchecker.rst:628
 msgid ""
 "// SPDX-License-Identifier: GPL-3.0\n"
 "pragma solidity >=0.8.0;\n"
@@ -931,22 +915,22 @@ msgid ""
 "}"
 msgstr ""
 
-#: ../../../smtchecker.rst:683
+#: ../../../smtchecker.rst:672
 msgid ""
 "Note that in function ``property_transfer``, the external calls are "
 "performed on variable ``t``."
 msgstr ""
 
-#: ../../../smtchecker.rst:686
+#: ../../../smtchecker.rst:675
 msgid ""
 "Another caveat of this mode are calls to state variables of contract type "
 "outside the analyzed contract. In the code below, even though ``B`` deploys "
 "``A``, it is also possible for the address stored in ``B.a`` to be called by "
 "anyone outside of ``B`` in between transactions to ``B`` itself. To reflect "
 "the possible changes to ``B.a``, the encoding allows an unbounded number of "
-"calls to be made to ``B.a`` externally. The encoding will keep track of ``B."
-"a``'s storage, therefore assertion (2) should hold. However, currently the "
-"encoding allows such calls to be made from ``B`` conceptually, therefore "
+"calls to be made to ``B.a`` externally. The encoding will keep track of "
+"``B.a``'s storage, therefore assertion (2) should hold. However, currently "
+"the encoding allows such calls to be made from ``B`` conceptually, therefore "
 "assertion (3) fails.  Making the encoding stronger logically is an extension "
 "of the trusted mode and is under development. Note that the encoding does "
 "not keep track of storage for ``address`` variables, therefore if ``B.a`` "
@@ -954,7 +938,7 @@ msgid ""
 "change in between transactions to ``B``."
 msgstr ""
 
-#: ../../../smtchecker.rst:700
+#: ../../../smtchecker.rst:689
 msgid ""
 "// SPDX-License-Identifier: GPL-3.0\n"
 "pragma solidity >=0.8.0;\n"
@@ -985,11 +969,11 @@ msgid ""
 "}"
 msgstr ""
 
-#: ../../../smtchecker.rst:730
+#: ../../../smtchecker.rst:719
 msgid "Reported Inferred Inductive Invariants"
 msgstr ""
 
-#: ../../../smtchecker.rst:732
+#: ../../../smtchecker.rst:721
 msgid ""
 "For properties that were proved safe with the CHC engine, the SMTChecker can "
 "retrieve inductive invariants that were inferred by the Horn solver as part "
@@ -997,7 +981,7 @@ msgid ""
 "user:"
 msgstr ""
 
-#: ../../../smtchecker.rst:737
+#: ../../../smtchecker.rst:726
 msgid ""
 "Contract Invariants: these are properties over the contract's state "
 "variables that are true before and after every possible transaction that the "
@@ -1005,7 +989,7 @@ msgid ""
 "contract's state variables."
 msgstr ""
 
-#: ../../../smtchecker.rst:739
+#: ../../../smtchecker.rst:728
 msgid ""
 "Reentrancy Properties: they represent the behavior of the contract in the "
 "presence of external calls to unknown code. These properties can express a "
@@ -1016,7 +1000,7 @@ msgid ""
 "x'``."
 msgstr ""
 
-#: ../../../smtchecker.rst:743
+#: ../../../smtchecker.rst:732
 msgid ""
 "The user can choose the type of invariants to be reported using the CLI "
 "option ``--model-checker-invariants \"contract,reentrancy\"`` or as an array "
@@ -1024,11 +1008,11 @@ msgid ""
 "input<compiler-api>`. By default the SMTChecker does not report invariants."
 msgstr ""
 
-#: ../../../smtchecker.rst:747
+#: ../../../smtchecker.rst:736
 msgid "Division and Modulo With Slack Variables"
 msgstr ""
 
-#: ../../../smtchecker.rst:749
+#: ../../../smtchecker.rst:738
 msgid ""
 "Spacer, the default Horn solver used by the SMTChecker, often dislikes "
 "division and modulo operations inside Horn rules. Because of that, by "
@@ -1040,11 +1024,11 @@ msgid ""
 "toggle the encoding depending on the used solver preferences."
 msgstr ""
 
-#: ../../../smtchecker.rst:759
+#: ../../../smtchecker.rst:748
 msgid "Natspec Function Abstraction"
 msgstr ""
 
-#: ../../../smtchecker.rst:761
+#: ../../../smtchecker.rst:750
 msgid ""
 "Certain functions including common math methods such as ``pow`` and ``sqrt`` "
 "may be too complex to be analyzed in a fully automated way. These functions "
@@ -1053,7 +1037,7 @@ msgid ""
 "function is not used, and when called, the function will:"
 msgstr ""
 
-#: ../../../smtchecker.rst:767
+#: ../../../smtchecker.rst:756
 msgid ""
 "Return a nondeterministic value, and either keep the state variables "
 "unchanged if the abstracted function is view/pure, or also set the state "
@@ -1061,7 +1045,7 @@ msgid ""
 "annotation ``/// @custom:smtchecker abstract-function-nondet``."
 msgstr ""
 
-#: ../../../smtchecker.rst:768
+#: ../../../smtchecker.rst:757
 msgid ""
 "Act as an uninterpreted function. This means that the semantics of the "
 "function (given by the body) are ignored, and the only property this "
@@ -1070,60 +1054,30 @@ msgid ""
 "``/// @custom:smtchecker abstract-function-uf``."
 msgstr ""
 
-#: ../../../smtchecker.rst:773
+#: ../../../smtchecker.rst:762
 msgid "Model Checking Engines"
 msgstr ""
 
-#: ../../../smtchecker.rst:775
+#: ../../../smtchecker.rst:764
 msgid ""
-"The SMTChecker module implements two different reasoning engines, a Bounded "
-"Model Checker (BMC) and a system of Constrained Horn Clauses (CHC).  Both "
-"engines are currently under development, and have different characteristics. "
-"The engines are independent and every property warning states from which "
-"engine it came. Note that all the examples above with counterexamples were "
-"reported by CHC, the more powerful engine."
+"The SMTChecker module implements a reasoning engine based on Constrained "
+"Horn Clauses (CHC). CHC engine must be explicitly enabled via the CLI option "
+"``--model-checker-engine=chc`` or the JSON option "
+"``settings.modelChecker.engine=chc``."
 msgstr ""
 
-#: ../../../smtchecker.rst:782
+#: ../../../smtchecker.rst:769
 msgid ""
-"By default both engines are used, where CHC runs first, and every property "
-"that was not proven is passed over to BMC. You can choose a specific engine "
-"via the CLI option ``--model-checker-engine {all,bmc,chc,none}`` or the JSON "
-"option ``settings.modelChecker.engine={all,bmc,chc,none}``."
+"Prior to ``0.9``, SMTChecker supported a second engine, one based on Bounded "
+"Model Checking (BMC). Since BMC was less powerful than CHC and prone to "
+"false positives, it was removed in version ``0.9``."
 msgstr ""
 
-#: ../../../smtchecker.rst:788
-msgid "Bounded Model Checker (BMC)"
-msgstr ""
-
-#: ../../../smtchecker.rst:791
-msgid ""
-"The BMC engine has been deprecated and will be removed in a future release. "
-"Selecting it, either explicitly via ``bmc`` or implicitly via ``all``, emits "
-"a deprecation warning. Please use the CHC engine instead."
-msgstr ""
-
-#: ../../../smtchecker.rst:795
-msgid ""
-"The BMC engine analyzes functions in isolation, that is, it does not take "
-"the overall behavior of the contract over multiple transactions into account "
-"when analyzing each function.  Loops are also ignored in this engine at the "
-"moment. Internal function calls are inlined as long as they are not "
-"recursive, directly or indirectly. External function calls are inlined if "
-"possible. Knowledge that is potentially affected by reentrancy is erased."
-msgstr ""
-
-#: ../../../smtchecker.rst:802
-msgid ""
-"The characteristics above make BMC prone to reporting false positives, but "
-"it is also lightweight and should be able to quickly find small local bugs."
-msgstr ""
-
-#: ../../../smtchecker.rst:806
+#: ../../../smtchecker.rst:773
 msgid "Constrained Horn Clauses (CHC)"
 msgstr ""
 
-#: ../../../smtchecker.rst:808
+#: ../../../smtchecker.rst:775
 msgid ""
 "A contract's Control Flow Graph (CFG) is modelled as a system of Horn "
 "clauses, where the life cycle of the contract is represented by a loop that "
@@ -1134,63 +1088,48 @@ msgid ""
 "calls assume the called code is unknown and can do anything."
 msgstr ""
 
-#: ../../../smtchecker.rst:816
+#: ../../../smtchecker.rst:784
+msgid "Horn solvers"
+msgstr ""
+
+#: ../../../smtchecker.rst:786
 msgid ""
-"The CHC engine is much more powerful than BMC in terms of what it can prove, "
-"and might require more computing resources."
+"CHC engine uses a Horn solver to check verification conditions. Currently, "
+"SMTChecker supports two Horn solvers: `z3 <https://github.com/Z3Prover/"
+"z3>`_, which relies on `Spacer <https://spacer.bitbucket.io/>`_ internally "
+"and `Eldarica <https://github.com/uuverifiers/eldarica>`_."
 msgstr ""
 
-#: ../../../smtchecker.rst:820
-msgid "SMT and Horn solvers"
-msgstr ""
-
-#: ../../../smtchecker.rst:822
-msgid ""
-"The two engines detailed above use automated theorem provers as their "
-"logical backends.  BMC uses an SMT solver, whereas CHC uses a Horn solver. "
-"Often the same tool can act as both, as seen in `z3 <https://github.com/"
-"Z3Prover/z3>`_, which is primarily an SMT solver and makes `Spacer <https://"
-"spacer.bitbucket.io/>`_ available as a Horn solver, and `Eldarica <https://"
-"github.com/uuverifiers/eldarica>`_ which does both."
-msgstr ""
-
-#: ../../../smtchecker.rst:829
+#: ../../../smtchecker.rst:792
 msgid ""
 "The user can choose which solvers should be used, if available, via the CLI "
-"option ``--model-checker-solvers {all,cvc5,eld,smtlib2,z3}`` or the JSON "
-"option ``settings.modelChecker.solvers=[smtlib2,z3]``, where:"
+"option ``--model-checker-solvers {all,eld,smtlib2,z3}`` or the JSON option "
+"``settings.modelChecker.solvers=[smtlib2,z3]``, where:"
 msgstr ""
 
-#: ../../../smtchecker.rst:833
-msgid ""
-"``cvc5`` is used via its binary which must be installed in the system. Only "
-"BMC uses ``cvc5``."
-msgstr ""
-
-#: ../../../smtchecker.rst:834
+#: ../../../smtchecker.rst:796
 msgid ""
 "``eld`` is used via its binary which must be installed in the system. Only "
 "CHC uses ``eld``, and only if ``z3`` is not enabled."
 msgstr ""
 
-#: ../../../smtchecker.rst:835
+#: ../../../smtchecker.rst:797
 msgid ""
-"``smtlib2`` outputs SMT/Horn queries in the `smtlib2 <http://smtlib.cs.uiowa."
-"edu/>`_ format. These can be used together with the compiler's `callback "
+"``smtlib2`` outputs Horn queries in the `smtlib2 <http://smtlib.cs.uiowa.edu/"
+">`_ format. These can be used together with the compiler's `callback "
 "mechanism <https://github.com/argotorg/solc-js>`_ so that any solver binary "
 "from the system can be employed to synchronously return the results of the "
-"queries to the compiler. This can be used by both BMC and CHC depending on "
-"which solvers are called."
+"queries to the compiler."
 msgstr ""
 
-#: ../../../smtchecker.rst:839
+#: ../../../smtchecker.rst:800
 msgid ""
 "``z3`` is available statically in ``soljson.js`` (from Solidity 0.6.9), that "
 "is, the JavaScript binary of the compiler. Otherwise it is used via its "
 "binary which must be installed in the system."
 msgstr ""
 
-#: ../../../smtchecker.rst:842
+#: ../../../smtchecker.rst:803
 msgid ""
 "z3 version 4.8.16 broke ABI compatibility with previous versions and cannot "
 "be used with solc <=0.8.13. If you are using z3 >=4.8.16 please use solc "
@@ -1199,25 +1138,20 @@ msgid ""
 "does."
 msgstr ""
 
-#: ../../../smtchecker.rst:847
+#: ../../../smtchecker.rst:808
 msgid ""
-"Since both BMC and CHC use ``z3``, and ``z3`` is available in a greater "
-"variety of environments, including in the browser, most users will almost "
-"never need to be concerned about this option. More advanced users might "
-"apply this option to try alternative solvers on more complex problems."
+"If the CHC engine is enabled, it uses ``z3`` by default. Since ``z3`` is "
+"available for a great variety of environments, including in the browser, "
+"most users will almost never need to be concerned about this option. More "
+"advanced users might apply this option to try alternative solvers on more "
+"complex problems."
 msgstr ""
 
-#: ../../../smtchecker.rst:852
-msgid ""
-"Please note that certain combinations of chosen engine and solver will lead "
-"to the SMTChecker doing nothing, for example choosing CHC and ``cvc5``."
-msgstr ""
-
-#: ../../../smtchecker.rst:857
+#: ../../../smtchecker.rst:816
 msgid "Abstraction and False Positives"
 msgstr ""
 
-#: ../../../smtchecker.rst:859
+#: ../../../smtchecker.rst:818
 msgid ""
 "The SMTChecker implements abstractions in an incomplete and sound way: If a "
 "bug is reported, it might be a false positive introduced by abstractions "
@@ -1226,7 +1160,7 @@ msgid ""
 "false negatives (unless there is a bug in the SMTChecker)."
 msgstr ""
 
-#: ../../../smtchecker.rst:865
+#: ../../../smtchecker.rst:824
 msgid ""
 "If a target cannot be proven you can try to help the solver by using the "
 "tuning options in the previous section. If you are sure of a false positive, "
@@ -1234,237 +1168,224 @@ msgid ""
 "give some more power to the solver."
 msgstr ""
 
-#: ../../../smtchecker.rst:871
+#: ../../../smtchecker.rst:830
 msgid "SMT Encoding and Types"
 msgstr ""
 
-#: ../../../smtchecker.rst:873
+#: ../../../smtchecker.rst:832
 msgid ""
 "The SMTChecker encoding tries to be as precise as possible, mapping Solidity "
 "types and expressions to their closest `SMT-LIB <http://smtlib.cs.uiowa.edu/"
 ">`_ representation, as shown in the table below."
 msgstr ""
 
-#: ../../../smtchecker.rst:878
+#: ../../../smtchecker.rst:837
 msgid "Solidity type"
 msgstr ""
 
-#: ../../../smtchecker.rst:878
+#: ../../../smtchecker.rst:837
 msgid "SMT sort"
 msgstr ""
 
-#: ../../../smtchecker.rst:878
+#: ../../../smtchecker.rst:837
 msgid "Theories"
 msgstr ""
 
-#: ../../../smtchecker.rst:880
+#: ../../../smtchecker.rst:839
 msgid "Boolean"
 msgstr ""
 
-#: ../../../smtchecker.rst:880
+#: ../../../smtchecker.rst:839
 msgid "Bool"
 msgstr ""
 
-#: ../../../smtchecker.rst:882
+#: ../../../smtchecker.rst:841
 msgid "intN, uintN, address, bytesN, enum, contract"
 msgstr ""
 
-#: ../../../smtchecker.rst:882 ../../../smtchecker.rst:890
+#: ../../../smtchecker.rst:841 ../../../smtchecker.rst:849
 msgid "Integer"
 msgstr ""
 
-#: ../../../smtchecker.rst:882
+#: ../../../smtchecker.rst:841
 msgid "LIA, NIA"
 msgstr ""
 
-#: ../../../smtchecker.rst:885
+#: ../../../smtchecker.rst:844
 msgid "array, mapping, bytes, string"
 msgstr ""
 
-#: ../../../smtchecker.rst:885
+#: ../../../smtchecker.rst:844
 msgid "Tuple (Array elements, Integer length)"
 msgstr ""
 
-#: ../../../smtchecker.rst:885
+#: ../../../smtchecker.rst:844
 msgid "Datatypes, Arrays, LIA"
 msgstr ""
 
-#: ../../../smtchecker.rst:888
+#: ../../../smtchecker.rst:847
 msgid "struct"
 msgstr ""
 
-#: ../../../smtchecker.rst:888
+#: ../../../smtchecker.rst:847
 msgid "Tuple"
 msgstr ""
 
-#: ../../../smtchecker.rst:888
+#: ../../../smtchecker.rst:847
 msgid "Datatypes"
 msgstr ""
 
-#: ../../../smtchecker.rst:890
+#: ../../../smtchecker.rst:849
 msgid "other types"
 msgstr ""
 
-#: ../../../smtchecker.rst:890
+#: ../../../smtchecker.rst:849
 msgid "LIA"
 msgstr ""
 
-#: ../../../smtchecker.rst:893
+#: ../../../smtchecker.rst:852
 msgid ""
 "Types that are not yet supported are abstracted by a single 256-bit unsigned "
 "integer, where their unsupported operations are ignored."
 msgstr ""
 
-#: ../../../smtchecker.rst:896
+#: ../../../smtchecker.rst:855
 msgid ""
 "For more details on how the SMT encoding works internally, see the paper "
 "`SMT-based Verification of Solidity Smart Contracts <https://github.com/"
 "chriseth/solidity_isola/blob/master/main.pdf>`_."
 msgstr ""
 
-#: ../../../smtchecker.rst:900
+#: ../../../smtchecker.rst:859
 msgid "Function Calls"
 msgstr ""
 
-#: ../../../smtchecker.rst:902
-msgid ""
-"In the BMC engine, function calls to the same contract (or base contracts) "
-"are inlined when possible, that is, when their implementation is available.  "
-"Calls to functions in other contracts are not inlined even if their code is "
-"available, since we cannot guarantee that the actual deployed code is the "
-"same."
-msgstr ""
-
-#: ../../../smtchecker.rst:907
+#: ../../../smtchecker.rst:861
 msgid ""
 "The CHC engine creates nonlinear Horn clauses that use summaries of the "
 "called functions to support internal function calls. External function calls "
 "are treated as calls to unknown code, including potential reentrant calls."
 msgstr ""
 
-#: ../../../smtchecker.rst:911
+#: ../../../smtchecker.rst:865
 msgid ""
 "Complex pure functions are abstracted by an uninterpreted function (UF) over "
 "the arguments."
 msgstr ""
 
-#: ../../../smtchecker.rst:915
+#: ../../../smtchecker.rst:869
 msgid "Functions"
 msgstr ""
 
-#: ../../../smtchecker.rst:915
-msgid "BMC/CHC behavior"
+#: ../../../smtchecker.rst:869
+msgid "CHC behavior"
 msgstr ""
 
-#: ../../../smtchecker.rst:917
+#: ../../../smtchecker.rst:871
 msgid "``assert``"
 msgstr ""
 
-#: ../../../smtchecker.rst:917
+#: ../../../smtchecker.rst:871
 msgid "Verification target."
 msgstr ""
 
-#: ../../../smtchecker.rst:919
+#: ../../../smtchecker.rst:873
 msgid "``require``"
 msgstr ""
 
-#: ../../../smtchecker.rst:919
+#: ../../../smtchecker.rst:873
 msgid "Assumption."
 msgstr ""
 
-#: ../../../smtchecker.rst:921
+#: ../../../smtchecker.rst:875
 msgid "internal call"
 msgstr ""
 
-#: ../../../smtchecker.rst:921
-msgid "BMC: Inline function call. CHC: Function summaries."
+#: ../../../smtchecker.rst:875
+msgid "Function summaries."
 msgstr ""
 
-#: ../../../smtchecker.rst:924
+#: ../../../smtchecker.rst:877
 msgid "external call to known code"
 msgstr ""
 
-#: ../../../smtchecker.rst:924
+#: ../../../smtchecker.rst:877
 msgid ""
-"BMC: Inline function call or erase knowledge about state variables and local "
-"storage references. CHC: Assume called code is unknown. Try to infer "
-"invariants that hold after the call returns."
+"Assume called code is unknown. Try to infer invariants that hold after the "
+"call returns."
 msgstr ""
 
-#: ../../../smtchecker.rst:931
+#: ../../../smtchecker.rst:881
 msgid "Storage array push/pop"
 msgstr ""
 
-#: ../../../smtchecker.rst:931
+#: ../../../smtchecker.rst:881
 msgid "Supported precisely. Checks whether it is popping an empty array."
 msgstr ""
 
-#: ../../../smtchecker.rst:935
+#: ../../../smtchecker.rst:885
 msgid "ABI functions"
 msgstr ""
 
-#: ../../../smtchecker.rst:935 ../../../smtchecker.rst:939
+#: ../../../smtchecker.rst:885 ../../../smtchecker.rst:889
 msgid "Abstracted with UF."
 msgstr ""
 
-#: ../../../smtchecker.rst:937
+#: ../../../smtchecker.rst:887
 msgid "``addmod``, ``mulmod``"
 msgstr ""
 
-#: ../../../smtchecker.rst:937
+#: ../../../smtchecker.rst:887
 msgid "Supported precisely."
 msgstr ""
 
-#: ../../../smtchecker.rst:939
+#: ../../../smtchecker.rst:889
 msgid ""
 "``gasleft``, ``blobhash``, ``blockhash``, ``keccak256``, ``ecrecover``, "
 "``ripemd160``"
 msgstr ""
 
-#: ../../../smtchecker.rst:943
+#: ../../../smtchecker.rst:893
 msgid "pure functions without implementation (external or complex)"
 msgstr ""
 
-#: ../../../smtchecker.rst:943
+#: ../../../smtchecker.rst:893
 msgid "Abstracted with UF"
 msgstr ""
 
-#: ../../../smtchecker.rst:947
+#: ../../../smtchecker.rst:897
 msgid "external functions without implementation"
 msgstr ""
 
-#: ../../../smtchecker.rst:947
+#: ../../../smtchecker.rst:897
 msgid ""
-"BMC: Erase state knowledge and assume result is nondeterministic. CHC: "
 "Nondeterministic summary. Try to infer invariants that hold after the call "
 "returns."
 msgstr ""
 
-#: ../../../smtchecker.rst:953
+#: ../../../smtchecker.rst:901
 msgid "transfer"
 msgstr ""
 
-#: ../../../smtchecker.rst:953
-msgid ""
-"BMC: Checks whether the contract's balance is sufficient. CHC: does not yet "
-"perform the check."
+#: ../../../smtchecker.rst:901
+msgid "Checks whether the contract's balance is sufficient."
 msgstr ""
 
-#: ../../../smtchecker.rst:957
+#: ../../../smtchecker.rst:904
 msgid "others"
 msgstr ""
 
-#: ../../../smtchecker.rst:957
+#: ../../../smtchecker.rst:904
 msgid "Currently unsupported"
 msgstr ""
 
-#: ../../../smtchecker.rst:960
+#: ../../../smtchecker.rst:907
 msgid ""
 "Using abstraction means loss of precise knowledge, but in many cases it does "
 "not mean loss of proving power."
 msgstr ""
 
-#: ../../../smtchecker.rst:963
+#: ../../../smtchecker.rst:910
 msgid ""
 "// SPDX-License-Identifier: GPL-3.0\n"
 "pragma solidity >=0.8.0;\n"
@@ -1488,7 +1409,7 @@ msgid ""
 "}"
 msgstr ""
 
-#: ../../../smtchecker.rst:986
+#: ../../../smtchecker.rst:933
 msgid ""
 "In the example above, the SMTChecker is not expressive enough to actually "
 "compute ``ecrecover``, but by modelling the function calls as uninterpreted "
@@ -1497,7 +1418,7 @@ msgid ""
 "always true."
 msgstr ""
 
-#: ../../../smtchecker.rst:991
+#: ../../../smtchecker.rst:938
 msgid ""
 "Abstracting a function call with an UF can be done for functions known to be "
 "deterministic, and can be easily done for pure functions.  It is however "
@@ -1505,11 +1426,11 @@ msgid ""
 "depend on state variables."
 msgstr ""
 
-#: ../../../smtchecker.rst:997
+#: ../../../smtchecker.rst:944
 msgid "Reference Types and Aliasing"
 msgstr ""
 
-#: ../../../smtchecker.rst:999
+#: ../../../smtchecker.rst:946
 msgid ""
 "Solidity implements aliasing for reference types with the same :ref:`data "
 "location<data-location>`. That means one variable may be modified through a "
@@ -1521,7 +1442,7 @@ msgid ""
 "types."
 msgstr ""
 
-#: ../../../smtchecker.rst:1010
+#: ../../../smtchecker.rst:957
 msgid ""
 "// SPDX-License-Identifier: GPL-3.0\n"
 "pragma solidity >=0.8.0;\n"
@@ -1566,7 +1487,7 @@ msgid ""
 "}"
 msgstr ""
 
-#: ../../../smtchecker.rst:1054
+#: ../../../smtchecker.rst:1001
 msgid ""
 "After the assignment to ``b[0]``, we need to clear knowledge about ``a`` "
 "since it has the same type (``uint[]``) and data location (memory).  We also "
@@ -1575,7 +1496,7 @@ msgid ""
 "the same data as ``b`` or ``a``."
 msgstr ""
 
-#: ../../../smtchecker.rst:1060
+#: ../../../smtchecker.rst:1007
 msgid ""
 "Notice that we do not clear knowledge about ``array`` and ``d`` because they "
 "are located in storage, even though they also have type ``uint[]``.  "
@@ -1583,11 +1504,11 @@ msgid ""
 "``array`` and vice-versa."
 msgstr ""
 
-#: ../../../smtchecker.rst:1066
+#: ../../../smtchecker.rst:1013
 msgid "Contract Balance"
 msgstr ""
 
-#: ../../../smtchecker.rst:1068
+#: ../../../smtchecker.rst:1015
 msgid ""
 "A contract may be deployed with funds sent to it, if ``msg.value`` > 0 in "
 "the deployment transaction. However, the contract's address may already have "
@@ -1597,27 +1518,27 @@ msgid ""
 "balance may also increase without triggering any calls to the contract, if"
 msgstr ""
 
-#: ../../../smtchecker.rst:1077
+#: ../../../smtchecker.rst:1024
 msgid ""
 "``selfdestruct`` is executed by another contract with the analyzed contract "
 "as the target of the remaining funds,"
 msgstr ""
 
-#: ../../../smtchecker.rst:1079
+#: ../../../smtchecker.rst:1026
 msgid "the contract is the coinbase (i.e., ``block.coinbase``) of some block."
 msgstr ""
 
-#: ../../../smtchecker.rst:1081
+#: ../../../smtchecker.rst:1028
 msgid ""
 "To model this properly, the SMTChecker assumes that at every new transaction "
 "the contract's balance may grow by at least ``msg.value``."
 msgstr ""
 
-#: ../../../smtchecker.rst:1086
+#: ../../../smtchecker.rst:1033
 msgid "Real World Assumptions"
 msgstr ""
 
-#: ../../../smtchecker.rst:1088
+#: ../../../smtchecker.rst:1035
 msgid ""
 "Some scenarios can be expressed in Solidity and the EVM, but are expected to "
 "never occur in practice. One of such cases is the length of a dynamic "
@@ -1629,7 +1550,7 @@ msgid ""
 "address' balance can never overflow."
 msgstr ""
 
-#: ../../../smtchecker.rst:1098
+#: ../../../smtchecker.rst:1045
 msgid ""
 "A similar idea was presented in `EIP-1985 <https://eips.ethereum.org/EIPS/"
 "eip-1985>`_."
