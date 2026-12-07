@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Solidity latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-16 17:56+0000\n"
+"POT-Creation-Date: 2026-12-07 21:30+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -263,7 +263,7 @@ msgid ""
 msgstr ""
 
 #: ../../../using-the-compiler.rst:152
-msgid "``homestead`` (*support deprecated*)"
+msgid "``homestead`` (*support dropped*)"
 msgstr ""
 
 #: ../../../using-the-compiler.rst:153
@@ -271,7 +271,7 @@ msgid "(oldest version)"
 msgstr ""
 
 #: ../../../using-the-compiler.rst:154
-msgid "``tangerineWhistle`` (*support deprecated*)"
+msgid "``tangerineWhistle`` (*support dropped*)"
 msgstr ""
 
 #: ../../../using-the-compiler.rst:155
@@ -287,7 +287,7 @@ msgid ""
 msgstr ""
 
 #: ../../../using-the-compiler.rst:157
-msgid "``spuriousDragon`` (*support deprecated*)"
+msgid "``spuriousDragon`` (*support dropped*)"
 msgstr ""
 
 #: ../../../using-the-compiler.rst:158
@@ -297,7 +297,7 @@ msgid ""
 msgstr ""
 
 #: ../../../using-the-compiler.rst:159
-msgid "``byzantium`` (*support deprecated*)"
+msgid "``byzantium`` (*support dropped*)"
 msgstr ""
 
 #: ../../../using-the-compiler.rst:160
@@ -672,12 +672,15 @@ msgid ""
 "          // Improve allocation of stack slots for variables, can free up "
 "stack slots early.\n"
 "          // Optional. Default: true if Yul optimizer is enabled.\n"
+"          // Must not be disabled if \"viaSSACFG\" is enabled.\n"
 "          \"stackAllocation\": true,\n"
 "          // Optimization step sequence.\n"
 "          // The general form of the value is \"<main sequence>:<cleanup "
 "sequence>\".\n"
 "          // The setting is optional and when omitted, default values are "
 "used for both sequences.\n"
+"          // With \"viaSSACFG\" enabled, omitting the setting selects a "
+"different pair of default values.\n"
 "          // If the value does not contain the ':' delimiter, it is "
 "interpreted as the main\n"
 "          // sequence and the default is used for the cleanup sequence.\n"
@@ -694,8 +697,7 @@ msgid ""
 "      }\n"
 "    },\n"
 "    // Version of the EVM to compile for (optional).\n"
-"    // Affects type checking and code generation. Can be homestead,\n"
-"    // tangerineWhistle, spuriousDragon, byzantium, constantinople,\n"
+"    // Affects type checking and code generation. Can be constantinople,\n"
 "    // petersburg, istanbul, berlin, london, paris, shanghai, cancun,\n"
 "    // prague, osaka (default), amsterdam (experimental), or @future "
 "(experimental).\n"
@@ -856,9 +858,10 @@ msgid ""
 "    //\n"
 "    // Global level (needs \"*\" as file name and \"*\" as contract name):\n"
 "    //   ethdebug.resources - Global ethdebug type and pointer tables "
-"(ethdebug/format/info/resources schema) (experimental)\n"
+"(ethdebug/format/info/resources schema, Solidity input only) (experimental)\n"
 "    //   ethdebug.compilation - Compiler information and source list "
-"(ethdebug/format/materials/compilation schema) (experimental)\n"
+"(ethdebug/format/materials/compilation schema, Solidity input only) "
+"(experimental)\n"
 "    //\n"
 "    // Note that using `evm`, `evm.bytecode`, etc. will select every\n"
 "    // target part of that output. Additionally, `*` can be used as a "
@@ -900,8 +903,8 @@ msgid ""
 "      // See the Formal Verification section for a more detailed explanation "
 "of this option.\n"
 "      \"divModNoSlacks\": false,\n"
-"      // Choose which model checker engine to use: all (default), bmc, chc, "
-"none.\n"
+"      // Choose which model checker engine to use: all, chc, none "
+"(default).\n"
 "      \"engine\": \"chc\",\n"
 "      // Choose whether external calls should be considered trusted in case "
 "the\n"
@@ -922,10 +925,9 @@ msgid ""
 "      \"showUnsupported\": true,\n"
 "      // Choose which solvers should be used, if available.\n"
 "      // See the Formal Verification section for the solvers description.\n"
-"      \"solvers\": [\"cvc5\", \"smtlib2\", \"z3\"],\n"
-"      // Choose which targets should be checked: constantCondition,\n"
-"      // underflow, overflow, divByZero, balance, assert, popEmptyArray, "
-"outOfBounds.\n"
+"      \"solvers\": [\"eld\", \"smtlib2\", \"z3\"],\n"
+"      // Choose which targets should be checked: underflow, overflow,\n"
+"      // divByZero, balance, assert, popEmptyArray, outOfBounds.\n"
 "      // If the option is not given all targets are checked by default,\n"
 "      // except underflow/overflow for Solidity >=0.8.7.\n"
 "      // See the Formal Verification section for the targets description.\n"
@@ -942,11 +944,11 @@ msgid ""
 "}"
 msgstr ""
 
-#: ../../../using-the-compiler.rst:547
+#: ../../../using-the-compiler.rst:548
 msgid "Output Description"
 msgstr ""
 
-#: ../../../using-the-compiler.rst:549
+#: ../../../using-the-compiler.rst:550
 msgid ""
 "{\n"
 "  // Optional: not present if no errors/warnings/infos were encountered\n"
@@ -1131,103 +1133,103 @@ msgid ""
 "}"
 msgstr ""
 
-#: ../../../using-the-compiler.rst:715
+#: ../../../using-the-compiler.rst:716
 msgid "Error Types"
 msgstr ""
 
-#: ../../../using-the-compiler.rst:717
+#: ../../../using-the-compiler.rst:718
 msgid ""
 "``JSONError``: JSON input doesn't conform to the required format, e.g. input "
 "is not a JSON object, the language is not supported, etc."
 msgstr ""
 
-#: ../../../using-the-compiler.rst:718
+#: ../../../using-the-compiler.rst:719
 msgid ""
 "``IOError``: IO and import processing errors, such as unresolvable URL or "
 "hash mismatch in supplied sources."
 msgstr ""
 
-#: ../../../using-the-compiler.rst:719
+#: ../../../using-the-compiler.rst:720
 msgid "``ParserError``: Source code doesn't conform to the language rules."
 msgstr ""
 
-#: ../../../using-the-compiler.rst:720
+#: ../../../using-the-compiler.rst:721
 msgid ""
 "``DocstringParsingError``: The NatSpec tags in the comment block cannot be "
 "parsed."
 msgstr ""
 
-#: ../../../using-the-compiler.rst:721
+#: ../../../using-the-compiler.rst:722
 msgid ""
 "``SyntaxError``: Syntactical error, such as ``continue`` is used outside of "
 "a ``for`` loop."
 msgstr ""
 
-#: ../../../using-the-compiler.rst:722
+#: ../../../using-the-compiler.rst:723
 msgid ""
 "``DeclarationError``: Invalid, unresolvable or clashing identifier names. "
 "e.g. ``Identifier not found``"
 msgstr ""
 
-#: ../../../using-the-compiler.rst:723
+#: ../../../using-the-compiler.rst:724
 msgid ""
 "``TypeError``: Error within the type system, such as invalid type "
 "conversions, invalid assignments, etc."
 msgstr ""
 
-#: ../../../using-the-compiler.rst:724
+#: ../../../using-the-compiler.rst:725
 msgid ""
 "``UnimplementedFeatureError``: Feature is not supported by the compiler, but "
 "is expected to be supported in future versions."
 msgstr ""
 
-#: ../../../using-the-compiler.rst:725
+#: ../../../using-the-compiler.rst:726
 msgid ""
 "``InternalCompilerError``: Internal bug triggered in the compiler - this "
 "should be reported as an issue."
 msgstr ""
 
-#: ../../../using-the-compiler.rst:726
+#: ../../../using-the-compiler.rst:727
 msgid ""
 "``Exception``: Unknown failure during compilation - this should be reported "
 "as an issue."
 msgstr ""
 
-#: ../../../using-the-compiler.rst:727
+#: ../../../using-the-compiler.rst:728
 msgid ""
 "``CompilerError``: Invalid use of the compiler stack - this should be "
 "reported as an issue."
 msgstr ""
 
-#: ../../../using-the-compiler.rst:728
+#: ../../../using-the-compiler.rst:729
 msgid ""
 "``FatalError``: Fatal error not processed correctly - this should be "
 "reported as an issue."
 msgstr ""
 
-#: ../../../using-the-compiler.rst:729
+#: ../../../using-the-compiler.rst:730
 msgid ""
 "``YulException``: Error during Yul code generation - this should be reported "
 "as an issue."
 msgstr ""
 
-#: ../../../using-the-compiler.rst:730
+#: ../../../using-the-compiler.rst:731
 msgid ""
 "``Warning``: A warning, which didn't stop the compilation, but should be "
 "addressed if possible."
 msgstr ""
 
-#: ../../../using-the-compiler.rst:731
+#: ../../../using-the-compiler.rst:732
 msgid ""
 "``Info``: Information that the compiler thinks the user might find useful, "
 "but is not dangerous and does not necessarily need to be addressed."
 msgstr ""
 
-#: ../../../using-the-compiler.rst:737
+#: ../../../using-the-compiler.rst:738
 msgid "Experimental Mode"
 msgstr ""
 
-#: ../../../using-the-compiler.rst:739
+#: ../../../using-the-compiler.rst:740
 msgid ""
 "Some language and compiler features included in stable releases are not "
 "themselves considered stable. They are sparsely documented, if at all, often "
@@ -1239,33 +1241,33 @@ msgid ""
 "be only accessed by enabling the experimental mode."
 msgstr ""
 
-#: ../../../using-the-compiler.rst:745
+#: ../../../using-the-compiler.rst:746
 msgid ""
 "There are no backwards compatibility guarantees for experimental features. "
 "They are subject to change in breaking ways in non-breaking releases of the "
 "compiler. Only major changes affecting them are recorded in the changelog."
 msgstr ""
 
-#: ../../../using-the-compiler.rst:749
+#: ../../../using-the-compiler.rst:750
 msgid ""
 "To enable the experimental mode, use the ``--experimental`` flag on the "
 "command line, or the analogous ``settings.experimental`` boolean setting in "
 "the Standard JSON input."
 msgstr ""
 
-#: ../../../using-the-compiler.rst:752
+#: ../../../using-the-compiler.rst:753
 msgid "Note that the use of this mode is recorded in the metadata:"
 msgstr ""
 
-#: ../../../using-the-compiler.rst:754
+#: ../../../using-the-compiler.rst:755
 msgid "``experimental`` flag in CBOR metadata is set to ``true``,"
 msgstr ""
 
-#: ../../../using-the-compiler.rst:755
+#: ../../../using-the-compiler.rst:756
 msgid "``settings.experimental`` in JSON metadata is set to ``true``,"
 msgstr ""
 
-#: ../../../using-the-compiler.rst:758
+#: ../../../using-the-compiler.rst:759
 msgid ""
 "Prior to version 0.8.35, most of the experimental features were usable "
 "without any extra safeguards. Some were gated behind ``pragma "
@@ -1276,106 +1278,106 @@ msgid ""
 "ready."
 msgstr ""
 
-#: ../../../using-the-compiler.rst:763
+#: ../../../using-the-compiler.rst:764
 msgid "The table below details all currently available experimental features."
 msgstr ""
 
-#: ../../../using-the-compiler.rst:766
+#: ../../../using-the-compiler.rst:767
 msgid "Feature"
 msgstr ""
 
-#: ../../../using-the-compiler.rst:766
+#: ../../../using-the-compiler.rst:767
 msgid "ID"
 msgstr ""
 
-#: ../../../using-the-compiler.rst:766
+#: ../../../using-the-compiler.rst:767
 msgid "Affects bytecode"
 msgstr ""
 
-#: ../../../using-the-compiler.rst:766
+#: ../../../using-the-compiler.rst:767
 msgid "Flag/pragma"
 msgstr ""
 
-#: ../../../using-the-compiler.rst:768
+#: ../../../using-the-compiler.rst:769
 msgid "AST import"
 msgstr ""
 
-#: ../../../using-the-compiler.rst:768
+#: ../../../using-the-compiler.rst:769
 msgid "``ast-import``"
 msgstr ""
 
-#: ../../../using-the-compiler.rst:768 ../../../using-the-compiler.rst:770
-#: ../../../using-the-compiler.rst:774 ../../../using-the-compiler.rst:778
+#: ../../../using-the-compiler.rst:769 ../../../using-the-compiler.rst:771
+#: ../../../using-the-compiler.rst:775 ../../../using-the-compiler.rst:779
 msgid "yes"
 msgstr ""
 
-#: ../../../using-the-compiler.rst:768
+#: ../../../using-the-compiler.rst:769
 msgid "``--import-ast``"
 msgstr ""
 
-#: ../../../using-the-compiler.rst:770
+#: ../../../using-the-compiler.rst:771
 msgid "EVM Assembly import"
 msgstr ""
 
-#: ../../../using-the-compiler.rst:770
+#: ../../../using-the-compiler.rst:771
 msgid "``evmasm-import``"
 msgstr ""
 
-#: ../../../using-the-compiler.rst:770
+#: ../../../using-the-compiler.rst:771
 msgid "``--import-asm-json``"
 msgstr ""
 
-#: ../../../using-the-compiler.rst:772
+#: ../../../using-the-compiler.rst:773
 msgid "IR AST"
 msgstr ""
 
-#: ../../../using-the-compiler.rst:772
+#: ../../../using-the-compiler.rst:773
 msgid "``ir-ast``"
 msgstr ""
 
-#: ../../../using-the-compiler.rst:772 ../../../using-the-compiler.rst:776
+#: ../../../using-the-compiler.rst:773 ../../../using-the-compiler.rst:777
 msgid "no"
 msgstr ""
 
-#: ../../../using-the-compiler.rst:772
+#: ../../../using-the-compiler.rst:773
 msgid "``--ir-ast-json``, ``--ir-optimized-ast-json``"
 msgstr ""
 
-#: ../../../using-the-compiler.rst:774
+#: ../../../using-the-compiler.rst:775
 msgid "Non-mainnet EVMs"
 msgstr ""
 
-#: ../../../using-the-compiler.rst:774
+#: ../../../using-the-compiler.rst:775
 msgid "``evm``"
 msgstr ""
 
-#: ../../../using-the-compiler.rst:774
+#: ../../../using-the-compiler.rst:775
 msgid "``--evm-version <version name>``"
 msgstr ""
 
-#: ../../../using-the-compiler.rst:776
+#: ../../../using-the-compiler.rst:777
 msgid "Ethdebug"
 msgstr ""
 
-#: ../../../using-the-compiler.rst:776
+#: ../../../using-the-compiler.rst:777
 msgid "``ethdebug``"
 msgstr ""
 
-#: ../../../using-the-compiler.rst:776
+#: ../../../using-the-compiler.rst:777
 msgid ""
 "``--ethdebug-resources``, ``--ethdebug-compilation``, ``--ethdebug-"
 "program``, ``--ethdebug-program-runtime``, ``--debug-info ethdebug``"
 msgstr ""
 
-#: ../../../using-the-compiler.rst:778
+#: ../../../using-the-compiler.rst:779
 msgid "SSA CFG"
 msgstr ""
 
-#: ../../../using-the-compiler.rst:778
+#: ../../../using-the-compiler.rst:779
 msgid "``ssa-cfg``"
 msgstr ""
 
-#: ../../../using-the-compiler.rst:778
+#: ../../../using-the-compiler.rst:779
 msgid "``--via-ssa-cfg``"
 msgstr ""
 
@@ -1447,10 +1449,10 @@ msgstr ""
 msgid "standard JSON"
 msgstr ""
 
-#: ../../../using-the-compiler.rst:733
+#: ../../../using-the-compiler.rst:734
 msgid "Experimental mode"
 msgstr ""
 
-#: ../../../using-the-compiler.rst:733
+#: ../../../using-the-compiler.rst:734
 msgid "--experimental"
 msgstr ""

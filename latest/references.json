@@ -37,9 +37,9 @@
     "branch" : "develop",
     "commit" : 
     {
-      "date" : "2026-11-16 13:44:53 +0100",
-      "hash" : "41d9e65bb809a1605b506507678e4987ff495926",
-      "title" : "Merge pull request #17224 from walnuthq/fix/json-integer-range-checks"
+      "date" : "2026-12-07 14:52:23 +0100",
+      "hash" : "389bc56ebfabc0892b9dec490cda916cd8b705f3",
+      "title" : "Merge pull request #17383 from argotorg/sort-changelog-for-0.9.0"
     }
   },
   "type" : "branch",

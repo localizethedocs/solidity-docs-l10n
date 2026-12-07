@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Solidity latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-05-11 11:02+0000\n"
+"POT-Creation-Date: 2026-12-07 21:30+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -79,7 +79,7 @@ msgstr ""
 #: ../../../assembly.rst:43
 msgid ""
 "// SPDX-License-Identifier: GPL-3.0\n"
-"pragma solidity >=0.4.16 <0.9.0;\n"
+"pragma solidity >=0.4.16 <0.10.0;\n"
 "\n"
 "library GetCode {\n"
 "    // This will report a warning - `at` will be promoted to reserved "
@@ -113,7 +113,7 @@ msgstr ""
 #: ../../../assembly.rst:70
 msgid ""
 "// SPDX-License-Identifier: GPL-3.0\n"
-"pragma solidity >=0.4.16 <0.9.0;\n"
+"pragma solidity >=0.4.16 <0.10.0;\n"
 "\n"
 "\n"
 "library VectorSum {\n"
@@ -188,8 +188,8 @@ msgid ""
 "Local variables that refer to memory evaluate to the address of the variable "
 "in memory, not the value itself. Such variables can also be assigned to, but "
 "note that an assignment will only change the pointer and not the data and "
-"that it is your responsibility to respect Solidity's memory management. See :"
-"ref:`Conventions in Solidity <conventions-in-solidity>`."
+"that it is your responsibility to respect Solidity's memory management. "
+"See :ref:`Conventions in Solidity <conventions-in-solidity>`."
 msgstr ""
 
 #: ../../../assembly.rst:136
@@ -211,7 +211,7 @@ msgstr ""
 #: ../../../assembly.rst:146
 msgid ""
 "// SPDX-License-Identifier: GPL-3.0\n"
-"pragma solidity >=0.8.10 <0.9.0;\n"
+"pragma solidity >=0.8.10 <0.10.0;\n"
 "\n"
 "contract C {\n"
 "    // Assigns a new selector and address to the return variable @fun\n"
@@ -252,14 +252,23 @@ msgid ""
 "part of a state variable, though."
 msgstr ""
 
-#: ../../../assembly.rst:179
+#: ../../../assembly.rst:180
+msgid ""
+"The compiler assigns each state variable a disjoint storage region "
+"(see :ref:`storage layout <storage-inplace-encoding>`). Using ``.slot`` to "
+"place two variables in overlapping storage lies outside these guarantees, "
+"and operations that depend on the layout, such as a storage-to-storage copy, "
+"may then produce incorrect results."
+msgstr ""
+
+#: ../../../assembly.rst:185
 msgid "Local Solidity variables are available for assignments, for example:"
 msgstr ""
 
-#: ../../../assembly.rst:181
+#: ../../../assembly.rst:187
 msgid ""
 "// SPDX-License-Identifier: GPL-3.0\n"
-"pragma solidity >=0.8.28 <0.9.0;\n"
+"pragma solidity >=0.8.28 <0.10.0;\n"
 "\n"
 "// This will report a warning\n"
 "contract C {\n"
@@ -276,7 +285,7 @@ msgid ""
 "}"
 msgstr ""
 
-#: ../../../assembly.rst:202
+#: ../../../assembly.rst:208
 msgid ""
 "If you access variables of a type that spans less than 256 bits (for example "
 "``uint64``, ``address``, or ``bytes16``), you cannot make any assumptions "
@@ -288,14 +297,14 @@ msgid ""
 "{ signextend(<num_bytes_of_x_minus_one>, x) }``"
 msgstr ""
 
-#: ../../../assembly.rst:213
+#: ../../../assembly.rst:219
 msgid ""
 "Since Solidity 0.6.0, the name of an inline assembly variable may not shadow "
 "any declaration visible in the scope of the inline assembly block (including "
 "variable, contract and function declarations)."
 msgstr ""
 
-#: ../../../assembly.rst:217
+#: ../../../assembly.rst:223
 msgid ""
 "Since Solidity 0.7.0, variables and functions declared inside the inline "
 "assembly block may not contain ``.``, but using ``.`` is valid to access "
@@ -303,11 +312,11 @@ msgid ""
 "still valid to use dots if you use Solidity in Yul-only mode."
 msgstr ""
 
-#: ../../../assembly.rst:223
+#: ../../../assembly.rst:229
 msgid "Things to Avoid"
 msgstr ""
 
-#: ../../../assembly.rst:225
+#: ../../../assembly.rst:231
 msgid ""
 "Inline assembly might have a quite high-level look, but it actually is "
 "extremely low-level. Function calls, loops, ifs and switches are converted "
@@ -317,15 +326,15 @@ msgid ""
 "the end of their block is reached."
 msgstr ""
 
-#: ../../../assembly.rst:235
+#: ../../../assembly.rst:241
 msgid "Conventions in Solidity"
 msgstr ""
 
-#: ../../../assembly.rst:240
+#: ../../../assembly.rst:246
 msgid "Values of Typed Variables"
 msgstr ""
 
-#: ../../../assembly.rst:242
+#: ../../../assembly.rst:248
 msgid ""
 "In contrast to EVM assembly, Solidity has types which are narrower than 256 "
 "bits, e.g. ``uint24``. For efficiency, most arithmetic operations ignore the "
@@ -336,11 +345,11 @@ msgid ""
 "higher-order bits first."
 msgstr ""
 
-#: ../../../assembly.rst:254
+#: ../../../assembly.rst:260
 msgid "Memory Management"
 msgstr ""
 
-#: ../../../assembly.rst:256
+#: ../../../assembly.rst:262
 msgid ""
 "Solidity manages memory in the following way. There is a \"free memory "
 "pointer\" at position ``0x40`` in memory. If you want to allocate memory, "
@@ -353,7 +362,7 @@ msgid ""
 "for allocating memory that follows the process outlined above:"
 msgstr ""
 
-#: ../../../assembly.rst:266
+#: ../../../assembly.rst:272
 msgid ""
 "function allocate(length) -> pos {\n"
 "  pos := mload(0x40)\n"
@@ -361,7 +370,7 @@ msgid ""
 "}"
 msgstr ""
 
-#: ../../../assembly.rst:273
+#: ../../../assembly.rst:279
 msgid ""
 "The first 64 bytes of memory can be used as \"scratch space\" for short-term "
 "allocation. The 32 bytes after the free memory pointer (i.e., starting at "
@@ -370,7 +379,7 @@ msgid ""
 "starts at ``0x80``, which is the initial value of the free memory pointer."
 msgstr ""
 
-#: ../../../assembly.rst:280
+#: ../../../assembly.rst:286
 msgid ""
 "Elements in memory arrays in Solidity always occupy multiples of 32 bytes "
 "(this is even true for ``bytes1[]``, but not for ``bytes`` and ``string``). "
@@ -379,18 +388,18 @@ msgid ""
 "array elements."
 msgstr ""
 
-#: ../../../assembly.rst:286
+#: ../../../assembly.rst:292
 msgid ""
 "Statically-sized memory arrays do not have a length field, but it might be "
 "added later to allow better convertibility between statically and "
 "dynamically-sized arrays; so, do not rely on this."
 msgstr ""
 
-#: ../../../assembly.rst:291
+#: ../../../assembly.rst:297
 msgid "Memory Safety"
 msgstr ""
 
-#: ../../../assembly.rst:293
+#: ../../../assembly.rst:299
 msgid ""
 "Without the use of inline assembly, the compiler can rely on memory to "
 "remain in a well-defined state at all times. This is especially relevant "
@@ -400,7 +409,7 @@ msgid ""
 "optimizations, if it can rely on certain assumptions about memory use."
 msgstr ""
 
-#: ../../../assembly.rst:298
+#: ../../../assembly.rst:304
 msgid ""
 "While we recommend to always respect Solidity's memory model, inline "
 "assembly allows you to use memory in an incompatible way. Therefore, moving "
@@ -409,42 +418,42 @@ msgid ""
 "contains a memory operation or assigns to Solidity variables in memory."
 msgstr ""
 
-#: ../../../assembly.rst:303
+#: ../../../assembly.rst:309
 msgid ""
 "However, you can specifically annotate an assembly block to indicate that it "
 "in fact respects Solidity's memory model as follows:"
 msgstr ""
 
-#: ../../../assembly.rst:306
+#: ../../../assembly.rst:312
 msgid ""
 "assembly (\"memory-safe\") {\n"
 "    ...\n"
 "}"
 msgstr ""
 
-#: ../../../assembly.rst:312
+#: ../../../assembly.rst:318
 msgid ""
 "In particular, a memory-safe assembly block may only access the following "
 "memory ranges:"
 msgstr ""
 
-#: ../../../assembly.rst:314
+#: ../../../assembly.rst:320
 msgid ""
 "Memory allocated by yourself using a mechanism like the ``allocate`` "
 "function described above."
 msgstr ""
 
-#: ../../../assembly.rst:315
+#: ../../../assembly.rst:321
 msgid ""
 "Memory allocated by Solidity, e.g. memory within the bounds of a memory "
 "array you reference."
 msgstr ""
 
-#: ../../../assembly.rst:316
+#: ../../../assembly.rst:322
 msgid "The scratch space between memory offset 0 and 64 mentioned above."
 msgstr ""
 
-#: ../../../assembly.rst:317
+#: ../../../assembly.rst:323
 msgid ""
 "Temporary memory that is located *after* the value of the free memory "
 "pointer at the beginning of the assembly block, i.e. memory that is "
@@ -452,14 +461,14 @@ msgid ""
 "pointer."
 msgstr ""
 
-#: ../../../assembly.rst:320
+#: ../../../assembly.rst:326
 msgid ""
 "Furthermore, if the assembly block assigns to Solidity variables in memory, "
 "you need to assure that accesses to the Solidity variables only access these "
 "memory ranges."
 msgstr ""
 
-#: ../../../assembly.rst:323
+#: ../../../assembly.rst:329
 msgid ""
 "Since this is mainly about the optimizer, these restrictions still need to "
 "be followed, even if the assembly block reverts or terminates. As an "
@@ -467,7 +476,7 @@ msgid ""
 "value of ``returndatasize()`` may exceed the 64 byte scratch space:"
 msgstr ""
 
-#: ../../../assembly.rst:327
+#: ../../../assembly.rst:333
 msgid ""
 "assembly {\n"
 "  returndatacopy(0, 0, returndatasize())\n"
@@ -475,14 +484,14 @@ msgid ""
 "}"
 msgstr ""
 
-#: ../../../assembly.rst:334
+#: ../../../assembly.rst:340
 msgid ""
 "On the other hand, the following code *is* memory safe, because memory "
 "beyond the location pointed to by the free memory pointer can safely be used "
 "as temporary scratch space:"
 msgstr ""
 
-#: ../../../assembly.rst:337
+#: ../../../assembly.rst:343
 msgid ""
 "assembly (\"memory-safe\") {\n"
 "  let p := mload(0x40)\n"
@@ -491,34 +500,34 @@ msgid ""
 "}"
 msgstr ""
 
-#: ../../../assembly.rst:345
+#: ../../../assembly.rst:351
 msgid ""
 "Note that you do not need to update the free memory pointer if there is no "
 "following allocation, but you can only use memory starting from the current "
 "offset given by the free memory pointer."
 msgstr ""
 
-#: ../../../assembly.rst:348
+#: ../../../assembly.rst:354
 msgid ""
 "If the memory operations use a length of zero, it is also fine to just use "
 "any offset (not only if it falls into the scratch space):"
 msgstr ""
 
-#: ../../../assembly.rst:350
+#: ../../../assembly.rst:356
 msgid ""
 "assembly (\"memory-safe\") {\n"
 "  revert(0, 0)\n"
 "}"
 msgstr ""
 
-#: ../../../assembly.rst:356
+#: ../../../assembly.rst:362
 msgid ""
 "Note that not only memory operations in inline assembly itself can be memory-"
 "unsafe, but also assignments to Solidity variables of reference type in "
 "memory. For example the following is not memory-safe:"
 msgstr ""
 
-#: ../../../assembly.rst:359
+#: ../../../assembly.rst:365
 msgid ""
 "bytes memory x;\n"
 "assembly {\n"
@@ -527,14 +536,14 @@ msgid ""
 "x[0x20] = 0x42;"
 msgstr ""
 
-#: ../../../assembly.rst:367
+#: ../../../assembly.rst:373
 msgid ""
 "Inline assembly that neither involves any operations that access memory nor "
 "assigns to any Solidity variables in memory is automatically considered "
 "memory-safe and does not need to be annotated."
 msgstr ""
 
-#: ../../../assembly.rst:371
+#: ../../../assembly.rst:377
 msgid ""
 "It is your responsibility to make sure that the assembly actually satisfies "
 "the memory model. If you annotate an assembly block as memory-safe, but "
@@ -542,14 +551,14 @@ msgid ""
 "undefined behavior that cannot easily be discovered by testing."
 msgstr ""
 
-#: ../../../assembly.rst:375
+#: ../../../assembly.rst:381
 msgid ""
 "In case you are developing a library that is meant to be compatible across "
 "multiple versions of Solidity, you can use a special comment to annotate an "
 "assembly block as memory-safe:"
 msgstr ""
 
-#: ../../../assembly.rst:378
+#: ../../../assembly.rst:384
 msgid ""
 "/// @solidity memory-safe-assembly\n"
 "assembly {\n"
@@ -557,18 +566,18 @@ msgid ""
 "}"
 msgstr ""
 
-#: ../../../assembly.rst:386
+#: ../../../assembly.rst:392
 msgid ""
 "The ``memory-safe-assembly`` special comment is deprecated and scheduled for "
 "removal. In new code targeting recent compilers, use the assembly block "
 "annotation."
 msgstr ""
 
-#: ../../../assembly.rst:390
+#: ../../../assembly.rst:396
 msgid "Advanced Safe Use of Memory"
 msgstr ""
 
-#: ../../../assembly.rst:392
+#: ../../../assembly.rst:398
 msgid ""
 "Beyond the strict definition of memory-safety given above, there are cases "
 "in which you may want to use more than 64 bytes of scratch space starting at "
@@ -578,7 +587,7 @@ msgid ""
 "following conditions:"
 msgstr ""
 
-#: ../../../assembly.rst:397
+#: ../../../assembly.rst:403
 msgid ""
 "By the end of the assembly block, the free memory pointer at offset ``0x40`` "
 "is restored to a sane value (i.e. it is either restored to its original "
@@ -586,14 +595,14 @@ msgid ""
 "memory word at offset ``0x60`` is restored to a value of zero."
 msgstr ""
 
-#: ../../../assembly.rst:401
+#: ../../../assembly.rst:407
 msgid ""
 "The assembly block terminates, i.e. execution can never return to high-level "
 "Solidity code. This is the case, for example, if your assembly block "
 "unconditionally ends in calling the ``revert`` opcode."
 msgstr ""
 
-#: ../../../assembly.rst:404
+#: ../../../assembly.rst:410
 msgid ""
 "Furthermore, you need to be aware that the default-value of dynamic arrays "
 "in Solidity point to memory offset ``0x60``, so for the duration of "

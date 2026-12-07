@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Solidity latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-05 16:54+0000\n"
+"POT-Creation-Date: 2026-12-07 21:30+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -74,7 +74,7 @@ msgstr ""
 
 #: ../../../types/value-types.rst:23 ../../../types/value-types.rst:41
 #: ../../../types/value-types.rst:172 ../../../types/value-types.rst:223
-#: ../../../types/value-types.rst:438
+#: ../../../types/value-types.rst:435
 msgid "Operators:"
 msgstr ""
 
@@ -118,19 +118,19 @@ msgid ""
 msgstr ""
 
 #: ../../../types/value-types.rst:43 ../../../types/value-types.rst:174
-#: ../../../types/value-types.rst:440
+#: ../../../types/value-types.rst:437
 msgid ""
 "Comparisons: ``<=``, ``<``, ``==``, ``!=``, ``>=``, ``>`` (evaluate to "
 "``bool``)"
 msgstr ""
 
-#: ../../../types/value-types.rst:44 ../../../types/value-types.rst:441
+#: ../../../types/value-types.rst:44 ../../../types/value-types.rst:438
 msgid ""
 "Bit operators: ``&``, ``|``, ``^`` (bitwise exclusive or), ``~`` (bitwise "
 "negation)"
 msgstr ""
 
-#: ../../../types/value-types.rst:45 ../../../types/value-types.rst:442
+#: ../../../types/value-types.rst:45 ../../../types/value-types.rst:439
 msgid "Shift operators: ``<<`` (left shift), ``>>`` (right shift)"
 msgstr ""
 
@@ -513,12 +513,12 @@ msgstr ""
 
 #: ../../../types/value-types.rst:264
 msgid ""
-"If ``x`` is a contract address, its code (more specifically: its :ref:"
-"`receive-ether-function`, if present, or otherwise its :ref:`fallback-"
-"function`, if present) will be executed together with the ``transfer`` call "
-"(this is a feature of the EVM and cannot be prevented). If that execution "
-"runs out of gas or fails in any way, the Ether transfer will be reverted and "
-"the current contract will stop with an exception."
+"If ``x`` is a contract address, its code (more specifically: "
+"its :ref:`receive-ether-function`, if present, or otherwise "
+"its :ref:`fallback-function`, if present) will be executed together with the "
+"``transfer`` call (this is a feature of the EVM and cannot be prevented). If "
+"that execution runs out of gas or fails in any way, the Ether transfer will "
+"be reverted and the current contract will stop with an exception."
 msgstr ""
 
 #: ../../../types/value-types.rst:267
@@ -565,8 +565,8 @@ msgstr ""
 msgid ""
 "``send`` is deprecated and scheduled for removal. Simple ether transfers can "
 "still be performed using the :ref:`call function <address_call_functions>` "
-"with with an optionally provided maximum amount of gas and empty payload, i."
-"e., ``call{value: <amount>}(\"\")``. By default this forwards all the "
+"with with an optionally provided maximum amount of gas and empty payload, "
+"i.e., ``call{value: <amount>}(\"\")``. By default this forwards all the "
 "remaining gas, subject to additional limits imposed by some EVM versions "
 "(such as the `63/64th rule <https://eips.ethereum.org/EIPS/eip-150>`_ "
 "introduced by ``tangerineWhistle``). As with any external call, the ``gas`` "
@@ -584,8 +584,8 @@ msgid ""
 "``delegatecall`` and ``staticcall`` are provided. They all take a single "
 "``bytes memory`` parameter and return the success condition (as a ``bool``) "
 "and the returned data (``bytes memory``). The functions ``abi.encode``, "
-"``abi.encodePacked``, ``abi.encodeWithSelector`` and ``abi."
-"encodeWithSignature`` can be used to encode structured data."
+"``abi.encodePacked``, ``abi.encodeWithSelector`` and "
+"``abi.encodeWithSignature`` can be used to encode structured data."
 msgstr ""
 
 #: ../../../types/value-types.rst:315
@@ -623,8 +623,8 @@ msgstr ""
 
 #: ../../../types/value-types.rst:338
 msgid ""
-"address(nameReg).call{gas: 1000000}(abi."
-"encodeWithSignature(\"register(string)\", \"MyName\"));"
+"address(nameReg).call{gas: 1000000}"
+"(abi.encodeWithSignature(\"register(string)\", \"MyName\"));"
 msgstr ""
 
 #: ../../../types/value-types.rst:342
@@ -633,8 +633,8 @@ msgstr ""
 
 #: ../../../types/value-types.rst:344
 msgid ""
-"address(nameReg).call{value: 1 ether}(abi."
-"encodeWithSignature(\"register(string)\", \"MyName\"));"
+"address(nameReg).call{value: 1 ether}"
+"(abi.encodeWithSignature(\"register(string)\", \"MyName\"));"
 msgstr ""
 
 #: ../../../types/value-types.rst:348
@@ -643,8 +643,8 @@ msgstr ""
 
 #: ../../../types/value-types.rst:350
 msgid ""
-"address(nameReg).call{gas: 1000000, value: 1 ether}(abi."
-"encodeWithSignature(\"register(string)\", \"MyName\"));"
+"address(nameReg).call{gas: 1000000, value: 1 ether}"
+"(abi.encodeWithSignature(\"register(string)\", \"MyName\"));"
 msgstr ""
 
 #: ../../../types/value-types.rst:354
@@ -657,53 +657,46 @@ msgid ""
 "suitable for delegatecall to be used."
 msgstr ""
 
-#: ../../../types/value-types.rst:357
+#: ../../../types/value-types.rst:356
 msgid ""
-"Prior to homestead, only a limited variant called ``callcode`` was available "
-"that did not provide access to the original ``msg.sender`` and ``msg.value`` "
-"values. This function was removed in version 0.5.0."
+"The function ``staticcall`` can be used as well. This is basically the same "
+"as ``call``, but will revert if the called function modifies the state in "
+"any way."
 msgstr ""
 
-#: ../../../types/value-types.rst:359
-msgid ""
-"Since byzantium ``staticcall`` can be used as well. This is basically the "
-"same as ``call``, but will revert if the called function modifies the state "
-"in any way."
-msgstr ""
-
-#: ../../../types/value-types.rst:361
+#: ../../../types/value-types.rst:358
 msgid ""
 "All three functions ``call``, ``delegatecall`` and ``staticcall`` are very "
 "low-level functions and should only be used as a *last resort* as they break "
 "the type-safety of Solidity."
 msgstr ""
 
-#: ../../../types/value-types.rst:363
+#: ../../../types/value-types.rst:360
 msgid ""
 "The ``gas`` option is available on all three methods, while the ``value`` "
 "option is only available on ``call``."
 msgstr ""
 
-#: ../../../types/value-types.rst:367
+#: ../../../types/value-types.rst:364
 msgid ""
 "It is best to avoid relying on hardcoded gas values in your smart contract "
 "code, regardless of whether state is read from or written to, as this can "
 "have many pitfalls. Also, access to gas might change in the future."
 msgstr ""
 
-#: ../../../types/value-types.rst:371
+#: ../../../types/value-types.rst:368
 msgid "``code`` and ``codehash``"
 msgstr ""
 
-#: ../../../types/value-types.rst:373
+#: ../../../types/value-types.rst:370
 msgid ""
 "You can query the deployed code for any smart contract. Use ``.code`` to get "
-"the EVM bytecode as a ``bytes memory``, which might be empty. Use ``."
-"codehash`` to get the Keccak-256 hash of that code (as a ``bytes32``). Note "
-"that ``addr.codehash`` is cheaper than using ``keccak256(addr.code)``."
+"the EVM bytecode as a ``bytes memory``, which might be empty. Use "
+"``.codehash`` to get the Keccak-256 hash of that code (as a ``bytes32``). "
+"Note that ``addr.codehash`` is cheaper than using ``keccak256(addr.code)``."
 msgstr ""
 
-#: ../../../types/value-types.rst:378
+#: ../../../types/value-types.rst:375
 msgid ""
 "The output of ``addr.codehash`` may be ``0`` if the account associated with "
 "``addr`` is empty or non-existent (i.e., it has no code, zero balance, and "
@@ -715,24 +708,24 @@ msgid ""
 "defined by `EIP-1052 <https://eips.ethereum.org/EIPS/eip-1052>`_."
 msgstr ""
 
-#: ../../../types/value-types.rst:385
+#: ../../../types/value-types.rst:382
 msgid ""
 "All contracts can be converted to ``address`` type, so it is possible to "
 "query the balance of the current contract using ``address(this).balance``."
 msgstr ""
 
-#: ../../../types/value-types.rst:393
+#: ../../../types/value-types.rst:390
 msgid "Contract Types"
 msgstr ""
 
-#: ../../../types/value-types.rst:395
+#: ../../../types/value-types.rst:392
 msgid ""
 "Every :ref:`contract<contracts>` defines its own type. You can implicitly "
 "convert contracts to contracts they inherit from. Contracts can be "
 "explicitly converted to and from the ``address`` type."
 msgstr ""
 
-#: ../../../types/value-types.rst:399
+#: ../../../types/value-types.rst:396
 msgid ""
 "Explicit conversion to and from the ``address payable`` type is only "
 "possible if the contract type has a receive or payable fallback function.  "
@@ -742,95 +735,95 @@ msgid ""
 "more information in the section about the :ref:`address type<address>`."
 msgstr ""
 
-#: ../../../types/value-types.rst:408
+#: ../../../types/value-types.rst:405
 msgid ""
 "Before version 0.5.0, contracts directly derived from the address type and "
 "there was no distinction between ``address`` and ``address payable``."
 msgstr ""
 
-#: ../../../types/value-types.rst:411
+#: ../../../types/value-types.rst:408
 msgid ""
 "If you declare a local variable of contract type (``MyContract c``), you can "
 "call functions on that contract. Take care to assign it from somewhere that "
 "is the same contract type."
 msgstr ""
 
-#: ../../../types/value-types.rst:415
+#: ../../../types/value-types.rst:412
 msgid ""
 "You can also instantiate contracts (which means they are newly created). You "
 "can find more details in the :ref:`'Contracts via new'<creating-contracts>` "
 "section."
 msgstr ""
 
-#: ../../../types/value-types.rst:419
+#: ../../../types/value-types.rst:416
 msgid ""
 "The data representation of a contract is identical to that of the "
 "``address`` type and this type is also used in the :ref:`ABI<ABI>`."
 msgstr ""
 
-#: ../../../types/value-types.rst:422
+#: ../../../types/value-types.rst:419
 msgid "Contracts do not support any operators."
 msgstr ""
 
-#: ../../../types/value-types.rst:424
+#: ../../../types/value-types.rst:421
 msgid ""
 "The members of contract types are the external functions of the contract "
 "including any state variables marked as ``public``."
 msgstr ""
 
-#: ../../../types/value-types.rst:427
+#: ../../../types/value-types.rst:424
 msgid ""
 "For a contract ``C`` you can use ``type(C)`` to access :ref:`type "
 "information<meta-type>` about the contract."
 msgstr ""
 
-#: ../../../types/value-types.rst:433
+#: ../../../types/value-types.rst:430
 msgid "Fixed-size byte arrays"
 msgstr ""
 
-#: ../../../types/value-types.rst:435
+#: ../../../types/value-types.rst:432
 msgid ""
 "The value types ``bytes1``, ``bytes2``, ``bytes3``, ..., ``bytes32`` hold a "
 "sequence of bytes from one to up to 32."
 msgstr ""
 
-#: ../../../types/value-types.rst:443
+#: ../../../types/value-types.rst:440
 msgid ""
 "Index access: If ``x`` is of type ``bytesI``, then ``x[k]`` for ``0 <= k < "
 "I`` returns the ``k`` th byte (read-only)."
 msgstr ""
 
-#: ../../../types/value-types.rst:445
+#: ../../../types/value-types.rst:442
 msgid ""
 "The shifting operator works with unsigned integer type as right operand (but "
 "returns the type of the left operand), which denotes the number of bits to "
 "shift by. Shifting by a signed type will produce a compilation error."
 msgstr ""
 
-#: ../../../types/value-types.rst:449
+#: ../../../types/value-types.rst:446
 msgid "Members:"
 msgstr ""
 
-#: ../../../types/value-types.rst:451
+#: ../../../types/value-types.rst:448
 msgid "``.length`` yields the fixed length of the byte array (read-only)."
 msgstr ""
 
-#: ../../../types/value-types.rst:454
+#: ../../../types/value-types.rst:451
 msgid ""
 "The type ``bytes1[]`` is an array of bytes, but due to padding rules, it "
 "wastes 31 bytes of space for each element (except in storage). It is better "
 "to use the ``bytes`` type instead."
 msgstr ""
 
-#: ../../../types/value-types.rst:459
+#: ../../../types/value-types.rst:456
 msgid "Prior to version 0.8.0, ``byte`` used to be an alias for ``bytes1``."
 msgstr ""
 
-#: ../../../types/value-types.rst:466
+#: ../../../types/value-types.rst:463
 msgid "Address Literals"
 msgstr ""
 
-#: ../../../types/value-types.rst:468
+#: ../../../types/value-types.rst:465
 msgid ""
 "Hexadecimal literals that pass the address checksum test, for example "
 "``0xdCad3a6d3569DF655070DEd06cb7A1b2Ccd1D3AF`` are of ``address`` type. "
@@ -839,31 +832,31 @@ msgid ""
 "append (for bytesNN types) zeros to remove the error."
 msgstr ""
 
-#: ../../../types/value-types.rst:475
+#: ../../../types/value-types.rst:472
 msgid ""
-"The mixed-case address checksum format is defined in `EIP-55 <https://github."
-"com/ethereum/EIPs/blob/master/EIPS/eip-55.md>`_."
+"The mixed-case address checksum format is defined in `EIP-55 <https://"
+"github.com/ethereum/EIPs/blob/master/EIPS/eip-55.md>`_."
 msgstr ""
 
-#: ../../../types/value-types.rst:482
+#: ../../../types/value-types.rst:479
 msgid "Rational and Integer Literals"
 msgstr ""
 
-#: ../../../types/value-types.rst:484
+#: ../../../types/value-types.rst:481
 msgid ""
 "Integer literals are formed from a sequence of digits in the range 0-9. They "
 "are interpreted as decimals. For example, ``69`` means sixty nine. Octal "
 "literals do not exist in Solidity and leading zeros are invalid."
 msgstr ""
 
-#: ../../../types/value-types.rst:488
+#: ../../../types/value-types.rst:485
 msgid ""
 "Decimal fractional literals are formed by a ``.`` with at least one number "
-"after the decimal point. Examples include ``.1`` and ``1.3`` (but not ``1."
-"``)."
+"after the decimal point. Examples include ``.1`` and ``1.3`` (but not "
+"``1.``)."
 msgstr ""
 
-#: ../../../types/value-types.rst:491
+#: ../../../types/value-types.rst:488
 msgid ""
 "Scientific notation in the form of ``2e10`` is also supported, where the "
 "mantissa can be fractional but the exponent has to be an integer. The "
@@ -871,7 +864,7 @@ msgid ""
 "``-2e10``, ``2e-10``, ``2.5e1``."
 msgstr ""
 
-#: ../../../types/value-types.rst:496
+#: ../../../types/value-types.rst:493
 msgid ""
 "Underscores can be used to separate the digits of a numeric literal to aid "
 "readability. For example, decimal ``123_000``, hexadecimal ``0x2eff_abde``, "
@@ -881,7 +874,7 @@ msgid ""
 "containing underscores, the underscores are ignored."
 msgstr ""
 
-#: ../../../types/value-types.rst:502
+#: ../../../types/value-types.rst:499
 msgid ""
 "Number literal expressions retain arbitrary precision until they are "
 "converted to a non-literal type (i.e. by using them together with anything "
@@ -890,7 +883,7 @@ msgid ""
 "divisions do not truncate in number literal expressions."
 msgstr ""
 
-#: ../../../types/value-types.rst:507
+#: ../../../types/value-types.rst:504
 msgid ""
 "For example, ``(2**800 + 1) - 2**800`` results in the constant ``1`` (of "
 "type ``uint8``) although intermediate results would not even fit the machine "
@@ -898,28 +891,28 @@ msgid ""
 "non-integers were used in between)."
 msgstr ""
 
-#: ../../../types/value-types.rst:512
+#: ../../../types/value-types.rst:509
 msgid ""
 "While most operators produce a literal expression when applied to literals, "
 "there are certain operators that do not follow this pattern:"
 msgstr ""
 
-#: ../../../types/value-types.rst:514
+#: ../../../types/value-types.rst:511
 msgid "Ternary operator (``... ? ... : ...``),"
 msgstr ""
 
-#: ../../../types/value-types.rst:515
+#: ../../../types/value-types.rst:512
 msgid "Array subscript (``<array>[<index>]``)."
 msgstr ""
 
-#: ../../../types/value-types.rst:517
+#: ../../../types/value-types.rst:514
 msgid ""
 "You might expect expressions like ``255 + (true ? 1 : 0)`` or ``255 + [1, 2, "
 "3][0]`` to be equivalent to using the literal 256 directly, but in fact they "
 "are computed within the type ``uint8`` and can overflow."
 msgstr ""
 
-#: ../../../types/value-types.rst:520
+#: ../../../types/value-types.rst:517
 msgid ""
 "Any operator that can be applied to integers can also be applied to number "
 "literal expressions as long as the operands are integers. If any of the two "
@@ -928,7 +921,7 @@ msgid ""
 "rational number)."
 msgstr ""
 
-#: ../../../types/value-types.rst:525
+#: ../../../types/value-types.rst:522
 msgid ""
 "Shifts and exponentiation with literal numbers as left (or base) operand and "
 "integer types as the right (exponent) operand are always performed in the "
@@ -936,14 +929,14 @@ msgid ""
 "literals) type, regardless of the type of the right (exponent) operand."
 msgstr ""
 
-#: ../../../types/value-types.rst:531
+#: ../../../types/value-types.rst:528
 msgid ""
 "Division on integer literals used to truncate in Solidity prior to version "
 "0.4.0, but it now converts into a rational number, i.e. ``5 / 2`` is not "
 "equal to ``2``, but to ``2.5``."
 msgstr ""
 
-#: ../../../types/value-types.rst:534
+#: ../../../types/value-types.rst:531
 msgid ""
 "Solidity has a number literal type for each rational number. Integer "
 "literals and rational number literals belong to number literal types. "
@@ -953,7 +946,7 @@ msgid ""
 "number literal type for the rational number three."
 msgstr ""
 
-#: ../../../types/value-types.rst:543
+#: ../../../types/value-types.rst:540
 msgid ""
 "Number literal expressions are converted into a non-literal type as soon as "
 "they are used with non-literal expressions. Disregarding types, the value of "
@@ -963,17 +956,17 @@ msgid ""
 "and ``uint128``, the Solidity compiler does not accept this code."
 msgstr ""
 
-#: ../../../types/value-types.rst:550
+#: ../../../types/value-types.rst:547
 msgid ""
 "uint128 a = 1;\n"
 "uint128 b = 2.5 + a + 0.5;"
 msgstr ""
 
-#: ../../../types/value-types.rst:559
+#: ../../../types/value-types.rst:556
 msgid "String Literals and Types"
 msgstr ""
 
-#: ../../../types/value-types.rst:561
+#: ../../../types/value-types.rst:558
 msgid ""
 "String literals are written with either double or single-quotes (``\"foo\"`` "
 "or ``'bar'``), and they can also be split into multiple consecutive parts "
@@ -984,66 +977,66 @@ msgid ""
 "``bytes32``, if they fit, to ``bytes`` and to ``string``."
 msgstr ""
 
-#: ../../../types/value-types.rst:563
+#: ../../../types/value-types.rst:560
 msgid ""
 "For example, with ``bytes32 samevar = \"stringliteral\"`` the string literal "
 "is interpreted in its raw byte form when assigned to a ``bytes32`` type."
 msgstr ""
 
-#: ../../../types/value-types.rst:565
+#: ../../../types/value-types.rst:562
 msgid ""
 "String literals can only contain printable ASCII characters, which means the "
 "characters between and including 0x20 .. 0x7E."
 msgstr ""
 
-#: ../../../types/value-types.rst:567
+#: ../../../types/value-types.rst:564
 msgid ""
 "Additionally, string literals also support the following escape characters:"
 msgstr ""
 
-#: ../../../types/value-types.rst:569
+#: ../../../types/value-types.rst:566
 msgid "``\\<newline>`` (escapes an actual newline)"
 msgstr ""
 
-#: ../../../types/value-types.rst:570
+#: ../../../types/value-types.rst:567
 msgid "``\\\\`` (backslash)"
 msgstr ""
 
-#: ../../../types/value-types.rst:571
+#: ../../../types/value-types.rst:568
 msgid "``\\'`` (single quote)"
 msgstr ""
 
-#: ../../../types/value-types.rst:572
+#: ../../../types/value-types.rst:569
 msgid "``\\\"`` (double quote)"
 msgstr ""
 
-#: ../../../types/value-types.rst:573
+#: ../../../types/value-types.rst:570
 msgid "``\\n`` (newline)"
 msgstr ""
 
-#: ../../../types/value-types.rst:574
+#: ../../../types/value-types.rst:571
 msgid "``\\r`` (carriage return)"
 msgstr ""
 
-#: ../../../types/value-types.rst:575
+#: ../../../types/value-types.rst:572
 msgid "``\\t`` (tab)"
 msgstr ""
 
-#: ../../../types/value-types.rst:576
+#: ../../../types/value-types.rst:573
 msgid "``\\xNN`` (hex escape, see below)"
 msgstr ""
 
-#: ../../../types/value-types.rst:577
+#: ../../../types/value-types.rst:574
 msgid "``\\uNNNN`` (unicode escape, see below)"
 msgstr ""
 
-#: ../../../types/value-types.rst:579
+#: ../../../types/value-types.rst:576
 msgid ""
 "``\\xNN`` takes a hex value and inserts the appropriate byte, while "
 "``\\uNNNN`` takes a Unicode codepoint and inserts an UTF-8 sequence."
 msgstr ""
 
-#: ../../../types/value-types.rst:583
+#: ../../../types/value-types.rst:580
 msgid ""
 "Until version 0.8.0 there were three additional escape sequences: ``\\b``, "
 "``\\f`` and ``\\v``. They are commonly available in other languages but "
@@ -1052,31 +1045,31 @@ msgid ""
 "respectively, just as any other ASCII character."
 msgstr ""
 
-#: ../../../types/value-types.rst:588
+#: ../../../types/value-types.rst:585
 msgid ""
 "The string in the following example has a length of ten bytes. It starts "
 "with a newline byte, followed by a double quote, a single quote a backslash "
 "character and then (without separator) the character sequence ``abcdef``."
 msgstr ""
 
-#: ../../../types/value-types.rst:593
+#: ../../../types/value-types.rst:590
 msgid ""
 "\"\\n\\\"\\'\\\\abc\\\n"
 "def\""
 msgstr ""
 
-#: ../../../types/value-types.rst:599
+#: ../../../types/value-types.rst:596
 msgid ""
 "Any Unicode line terminator which is not a newline (i.e. LF, VF, FF, CR, "
 "NEL, LS, PS) is considered to terminate the string literal. Newline only "
 "terminates the string literal if it is not preceded by a ``\\``."
 msgstr ""
 
-#: ../../../types/value-types.rst:605
+#: ../../../types/value-types.rst:602
 msgid "Unicode Literals"
 msgstr ""
 
-#: ../../../types/value-types.rst:607
+#: ../../../types/value-types.rst:604
 msgid ""
 "While regular string literals can only contain ASCII, Unicode literals – "
 "prefixed with the keyword ``unicode`` – can contain any valid UTF-8 "
@@ -1084,15 +1077,15 @@ msgid ""
 "literals."
 msgstr ""
 
-#: ../../../types/value-types.rst:610
+#: ../../../types/value-types.rst:607
 msgid "string memory a = unicode\"Hello 😃\";"
 msgstr ""
 
-#: ../../../types/value-types.rst:617
+#: ../../../types/value-types.rst:614
 msgid "Hexadecimal Literals"
 msgstr ""
 
-#: ../../../types/value-types.rst:619
+#: ../../../types/value-types.rst:616
 msgid ""
 "Hexadecimal literals are prefixed with the keyword ``hex`` and are enclosed "
 "in double or single-quotes (``hex\"001122FF\"``, ``hex'0011_22_FF'``). Their "
@@ -1101,50 +1094,50 @@ msgid ""
 "will be the binary representation of the hexadecimal sequence."
 msgstr ""
 
-#: ../../../types/value-types.rst:625
+#: ../../../types/value-types.rst:622
 msgid ""
 "Multiple hexadecimal literals separated by whitespace are concatenated into "
 "a single literal: ``hex\"00112233\" hex\"44556677\"`` is equivalent to "
 "``hex\"0011223344556677\"``"
 msgstr ""
 
-#: ../../../types/value-types.rst:628
+#: ../../../types/value-types.rst:625
 msgid ""
 "Hexadecimal literals in some ways behave like :ref:`string literals "
 "<string_literals>` but are not implicitly convertible to the ``string`` type."
 msgstr ""
 
-#: ../../../types/value-types.rst:636
+#: ../../../types/value-types.rst:633
 msgid "Enums"
 msgstr ""
 
-#: ../../../types/value-types.rst:638
+#: ../../../types/value-types.rst:635
 msgid ""
 "Enums are one way to create a user-defined type in Solidity. They are "
 "explicitly convertible to and from all unsigned integer types but implicit "
 "conversion is not allowed. The explicit conversion from integer checks at "
-"runtime that the value lies inside the range of the enum and causes a :ref:"
-"`Panic error<assert-and-require>` otherwise. Enums require at least one "
-"member, and its default value when declared is the first member. Enums "
+"runtime that the value lies inside the range of the enum and causes "
+"a :ref:`Panic error<assert-and-require>` otherwise. Enums require at least "
+"one member, and its default value when declared is the first member. Enums "
 "cannot have more than 256 members."
 msgstr ""
 
-#: ../../../types/value-types.rst:645
+#: ../../../types/value-types.rst:642
 msgid ""
 "The data representation is the same as for enums in C: The options are "
 "represented by subsequent unsigned integer values starting from ``0``."
 msgstr ""
 
-#: ../../../types/value-types.rst:648
+#: ../../../types/value-types.rst:645
 msgid ""
 "Using ``type(NameOfEnum).min`` and ``type(NameOfEnum).max`` you can get the "
 "smallest and respectively largest value of the given enum."
 msgstr ""
 
-#: ../../../types/value-types.rst:652
+#: ../../../types/value-types.rst:649
 msgid ""
 "// SPDX-License-Identifier: GPL-3.0\n"
-"pragma solidity ^0.8.8;\n"
+"pragma solidity >=0.8.8 <0.10.0;\n"
 "\n"
 "contract test {\n"
 "    enum ActionChoices { GoLeft, GoRight, GoStraight, SitStill }\n"
@@ -1177,56 +1170,56 @@ msgid ""
 "}"
 msgstr ""
 
-#: ../../../types/value-types.rst:687
+#: ../../../types/value-types.rst:684
 msgid ""
 "Enums can also be declared on the file level, outside of contract or library "
 "definitions."
 msgstr ""
 
-#: ../../../types/value-types.rst:694
+#: ../../../types/value-types.rst:691
 msgid "User-defined Value Types"
 msgstr ""
 
-#: ../../../types/value-types.rst:696
+#: ../../../types/value-types.rst:693
 msgid ""
 "A user-defined value type allows creating a zero cost abstraction over an "
 "elementary value type. This is similar to an alias, but with stricter type "
 "requirements."
 msgstr ""
 
-#: ../../../types/value-types.rst:699
+#: ../../../types/value-types.rst:696
 msgid ""
 "A user-defined value type is defined using ``type C is V``, where ``C`` is "
 "the name of the newly introduced type and ``V`` has to be a built-in value "
 "type (the \"underlying type\"). The function ``C.wrap`` is used to convert "
-"from the underlying type to the custom type. Similarly, the function ``C."
-"unwrap`` is used to convert from the custom type to the underlying type."
+"from the underlying type to the custom type. Similarly, the function "
+"``C.unwrap`` is used to convert from the custom type to the underlying type."
 msgstr ""
 
-#: ../../../types/value-types.rst:704
+#: ../../../types/value-types.rst:701
 msgid ""
 "The type ``C`` does not have any operators or attached member functions. In "
 "particular, even the operator ``==`` is not defined. Explicit and implicit "
 "conversions to and from other types are disallowed."
 msgstr ""
 
-#: ../../../types/value-types.rst:708
+#: ../../../types/value-types.rst:705
 msgid ""
 "The data-representation of values of such types are inherited from the "
 "underlying type and the underlying type is also used in the ABI."
 msgstr ""
 
-#: ../../../types/value-types.rst:711
+#: ../../../types/value-types.rst:708
 msgid ""
 "The following example illustrates a custom type ``UFixed256x18`` "
 "representing a decimal fixed point type with 18 decimals and a minimal "
 "library to do arithmetic operations on the type."
 msgstr ""
 
-#: ../../../types/value-types.rst:715
+#: ../../../types/value-types.rst:712
 msgid ""
 "// SPDX-License-Identifier: GPL-3.0\n"
-"pragma solidity ^0.8.8;\n"
+"pragma solidity >=0.8.8 <0.10.0;\n"
 "\n"
 "// Represent a 18 decimal, 256 bit wide fixed point type using a user-"
 "defined value type.\n"
@@ -1241,8 +1234,8 @@ msgid ""
 "    /// arithmetic on uint256.\n"
 "    function add(UFixed256x18 a, UFixed256x18 b) internal pure returns "
 "(UFixed256x18) {\n"
-"        return UFixed256x18.wrap(UFixed256x18.unwrap(a) + UFixed256x18."
-"unwrap(b));\n"
+"        return UFixed256x18.wrap(UFixed256x18.unwrap(a) + "
+"UFixed256x18.unwrap(b));\n"
 "    }\n"
 "    /// Multiplies UFixed256x18 and uint256. Reverts on overflow, relying on "
 "checked\n"
@@ -1265,20 +1258,20 @@ msgid ""
 "}"
 msgstr ""
 
-#: ../../../types/value-types.rst:749
+#: ../../../types/value-types.rst:746
 msgid ""
 "Notice how ``UFixed256x18.wrap`` and ``FixedMath.toUFixed256x18`` have the "
-"same signature but perform two very different operations: The ``UFixed256x18."
-"wrap`` function returns a ``UFixed256x18`` that has the same data "
-"representation as the input, whereas ``toUFixed256x18`` returns a "
+"same signature but perform two very different operations: The "
+"``UFixed256x18.wrap`` function returns a ``UFixed256x18`` that has the same "
+"data representation as the input, whereas ``toUFixed256x18`` returns a "
 "``UFixed256x18`` that has the same numerical value."
 msgstr ""
 
-#: ../../../types/value-types.rst:759
+#: ../../../types/value-types.rst:756
 msgid "Function Types"
 msgstr ""
 
-#: ../../../types/value-types.rst:761
+#: ../../../types/value-types.rst:758
 msgid ""
 "Function types are the types of functions. Variables of a function type can "
 "be assigned from functions and function parameters of function type can be "
@@ -1286,7 +1279,7 @@ msgid ""
 "types come in two flavours - *internal* and *external* functions:"
 msgstr ""
 
-#: ../../../types/value-types.rst:766
+#: ../../../types/value-types.rst:763
 msgid ""
 "Internal functions can only be called inside the current contract (more "
 "specifically, inside the current code unit, which also includes internal "
@@ -1296,52 +1289,52 @@ msgid ""
 "of the current contract internally."
 msgstr ""
 
-#: ../../../types/value-types.rst:773
+#: ../../../types/value-types.rst:770
 msgid ""
 "External functions consist of an address and a function signature and they "
 "can be passed via and returned from external function calls."
 msgstr ""
 
-#: ../../../types/value-types.rst:776
+#: ../../../types/value-types.rst:773
 msgid ""
 "Note that public functions of the current contract can be used both as an "
 "internal and as an external function. To use ``f`` as an internal function, "
 "just use ``f``, if you want to use its external form, use ``this.f``."
 msgstr ""
 
-#: ../../../types/value-types.rst:780
+#: ../../../types/value-types.rst:777
 msgid ""
-"If a function type variable is not initialised, calling it results in a :ref:"
-"`Panic error<assert-and-require>`. The same happens if you call a function "
-"after using ``delete`` on it."
+"If a function type variable is not initialised, calling it results in "
+"a :ref:`Panic error<assert-and-require>`. The same happens if you call a "
+"function after using ``delete`` on it."
 msgstr ""
 
-#: ../../../types/value-types.rst:785
+#: ../../../types/value-types.rst:782
 msgid "Lambda or inline functions are planned but not yet supported."
 msgstr ""
 
-#: ../../../types/value-types.rst:788
+#: ../../../types/value-types.rst:785
 msgid "Declaration syntax"
 msgstr ""
 
-#: ../../../types/value-types.rst:790
+#: ../../../types/value-types.rst:787
 msgid "Function types are notated as follows:"
 msgstr ""
 
-#: ../../../types/value-types.rst:792
+#: ../../../types/value-types.rst:789
 msgid ""
 "function (<parameter types>) {internal|external} [pure|view|payable] "
 "[returns (<return types>)]"
 msgstr ""
 
-#: ../../../types/value-types.rst:797
+#: ../../../types/value-types.rst:794
 msgid ""
 "In contrast to the parameter types, the return types cannot be empty - if "
 "the function type should not return anything, the whole ``returns (<return "
 "types>)`` part has to be omitted."
 msgstr ""
 
-#: ../../../types/value-types.rst:801
+#: ../../../types/value-types.rst:798
 msgid ""
 "By default, function types are internal, so the ``internal`` keyword can be "
 "omitted. Note that this only applies to function types. Visibility has to be "
@@ -1349,11 +1342,11 @@ msgid ""
 "default."
 msgstr ""
 
-#: ../../../types/value-types.rst:807
+#: ../../../types/value-types.rst:804
 msgid "Conversions"
 msgstr ""
 
-#: ../../../types/value-types.rst:809
+#: ../../../types/value-types.rst:806
 msgid ""
 "A function type ``A`` is implicitly convertible to a function type ``B`` if "
 "and only if their parameter types are identical, their return types are "
@@ -1362,24 +1355,24 @@ msgid ""
 "In particular:"
 msgstr ""
 
-#: ../../../types/value-types.rst:814
+#: ../../../types/value-types.rst:811
 msgid ""
 "``pure`` functions can be converted to ``view`` and ``non-payable`` functions"
 msgstr ""
 
-#: ../../../types/value-types.rst:815
+#: ../../../types/value-types.rst:812
 msgid "``view`` functions can be converted to ``non-payable`` functions"
 msgstr ""
 
-#: ../../../types/value-types.rst:816
+#: ../../../types/value-types.rst:813
 msgid "``payable`` functions can be converted to ``non-payable`` functions"
 msgstr ""
 
-#: ../../../types/value-types.rst:818
+#: ../../../types/value-types.rst:815
 msgid "No other conversions between function types are possible."
 msgstr ""
 
-#: ../../../types/value-types.rst:820
+#: ../../../types/value-types.rst:817
 msgid ""
 "The rule about ``payable`` and ``non-payable`` might be a little confusing, "
 "but in essence, if a function is ``payable``, this means that it also "
@@ -1391,24 +1384,24 @@ msgid ""
 "other way around."
 msgstr ""
 
-#: ../../../types/value-types.rst:829
+#: ../../../types/value-types.rst:826
 msgid ""
 "Additionally, When you define a ``non-payable`` function pointer, the "
 "compiler does not enforce that the pointed function will actually reject "
 "ether. Instead, it enforces that the function pointer is never used to send "
 "ether. Which makes it possible to assign a ``payable`` function pointer to a "
-"``non-payable`` function pointer ensuring both types behave the same way, i."
-"e, both cannot be used to send ether."
+"``non-payable`` function pointer ensuring both types behave the same way, "
+"i.e, both cannot be used to send ether."
 msgstr ""
 
-#: ../../../types/value-types.rst:836
+#: ../../../types/value-types.rst:833
 msgid ""
 "If external function types are used outside of the context of Solidity, they "
 "are treated as the ``function`` type, which encodes the address followed by "
 "the function identifier together in a single ``bytes24`` type."
 msgstr ""
 
-#: ../../../types/value-types.rst:840
+#: ../../../types/value-types.rst:837
 msgid ""
 "A function of an internal type can be assigned to a variable of an internal "
 "function type regardless of where it is defined. This includes private, "
@@ -1417,7 +1410,7 @@ msgid ""
 "compatible with public and external contract functions."
 msgstr ""
 
-#: ../../../types/value-types.rst:848
+#: ../../../types/value-types.rst:845
 msgid ""
 "External functions with ``calldata`` parameters are incompatible with "
 "external function types with ``calldata`` parameters. They are compatible "
@@ -1433,88 +1426,82 @@ msgid ""
 "meaningless in a function pointer on the caller's side."
 msgstr ""
 
-#: ../../../types/value-types.rst:859
+#: ../../../types/value-types.rst:856
 msgid ""
-"Comparison of internal function pointers can have unexpected results in the "
-"legacy pipeline with the optimizer enabled, as it can collapse identical "
-"functions into one, which will then lead to said function pointers comparing "
-"as equal instead of not. Such comparisons are not advised, and will lead to "
-"the compiler issuing a warning, until the next breaking release (0.9.0), "
-"when the warning will be upgraded to an error, thereby making such "
-"comparisons disallowed."
+"Since Solidity 0.9.0, internal function pointers can no longer be compared."
 msgstr ""
 
-#: ../../../types/value-types.rst:864
+#: ../../../types/value-types.rst:858
 msgid ""
-"Libraries are excluded because they require a ``delegatecall`` and use :ref:"
-"`a different ABI convention for their selectors <library-selectors>`. "
-"Functions declared in interfaces do not have definitions so pointing at them "
-"does not make sense either."
+"Libraries are excluded because they require a ``delegatecall`` and "
+"use :ref:`a different ABI convention for their selectors <library-"
+"selectors>`. Functions declared in interfaces do not have definitions so "
+"pointing at them does not make sense either."
 msgstr ""
 
-#: ../../../types/value-types.rst:869
+#: ../../../types/value-types.rst:863
 msgid "Members"
 msgstr ""
 
-#: ../../../types/value-types.rst:871
+#: ../../../types/value-types.rst:865
 msgid "External (or public) functions have the following members:"
 msgstr ""
 
-#: ../../../types/value-types.rst:873
+#: ../../../types/value-types.rst:867
 msgid "``.address`` returns the address of the contract of the function."
 msgstr ""
 
-#: ../../../types/value-types.rst:874
+#: ../../../types/value-types.rst:868
 msgid ""
 "``.selector`` returns the :ref:`ABI function selector "
 "<abi_function_selector>`"
 msgstr ""
 
-#: ../../../types/value-types.rst:877
+#: ../../../types/value-types.rst:871
 msgid ""
-"External (or public) functions used to have the additional members ``."
-"gas(uint)`` and ``.value(uint)``. These were deprecated in Solidity 0.6.2 "
+"External (or public) functions used to have the additional members "
+"``.gas(uint)`` and ``.value(uint)``. These were deprecated in Solidity 0.6.2 "
 "and removed in Solidity 0.7.0. Instead use ``{gas: ...}`` and ``{value: ...}"
 "`` to specify the amount of gas or the amount of wei sent to a function, "
 "respectively. See :ref:`External Function Calls <external-function-calls>` "
 "for more information."
 msgstr ""
 
-#: ../../../types/value-types.rst:887
+#: ../../../types/value-types.rst:881
 msgid "Value stability across contract updates"
 msgstr ""
 
-#: ../../../types/value-types.rst:889
+#: ../../../types/value-types.rst:883
 msgid ""
 "An important aspect to consider when using values of function types is "
 "whether the value will remain valid if the underlying code changes."
 msgstr ""
 
-#: ../../../types/value-types.rst:892
+#: ../../../types/value-types.rst:886
 msgid ""
 "The state of the blockchain is not completely immutable and there are "
 "multiple ways to place different code under the same address:"
 msgstr ""
 
-#: ../../../types/value-types.rst:895
+#: ../../../types/value-types.rst:889
 msgid ""
 "Directly deploying different code using :ref:`salted contract "
 "creation<salted-contract-creations>`."
 msgstr ""
 
-#: ../../../types/value-types.rst:896
+#: ../../../types/value-types.rst:890
 msgid ""
 "Delegating to a different contract via :ref:`DELEGATECALL<delegatecall>` "
 "(upgradeable code behind a proxy contract is a common example of this)."
 msgstr ""
 
-#: ../../../types/value-types.rst:898
+#: ../../../types/value-types.rst:892
 msgid ""
 "Account abstraction as defined by `EIP-7702 <https://eips.ethereum.org/EIPS/"
 "eip-7702>`_."
 msgstr ""
 
-#: ../../../types/value-types.rst:900
+#: ../../../types/value-types.rst:894
 msgid ""
 "External function types can be considered as stable as contract's ABI, which "
 "makes them very portable. Their ABI representation always consists of a "
@@ -1524,35 +1511,37 @@ msgid ""
 "affected the same way, so there is no additional risk in such use."
 msgstr ""
 
-#: ../../../types/value-types.rst:906
+#: ../../../types/value-types.rst:900
 msgid ""
 "In case of internal functions, however, the value is an identifier that is "
 "strongly tied to contract's bytecode. The actual representation of the "
 "identifier is an implementation detail and may change between compiler "
 "versions or even :ref:`between different backends<internal-function-pointers-"
-"in-ir>`. Values assigned under a given representation are deterministic (i."
-"e. guaranteed to remain the same as long as the source code is the same) but "
-"are easily affected by changes such as adding, removing or reordering of "
+"in-ir>`. Values assigned under a given representation are deterministic "
+"(i.e. guaranteed to remain the same as long as the source code is the same) "
+"but are easily affected by changes such as adding, removing or reordering of "
 "functions. The compiler is also free to remove internal functions that are "
 "never used, which may affect other identifiers. Some representations, e.g. "
 "one where identifiers are simply jump targets, may be affected by virtually "
 "any change, even one completely unrelated to internal functions."
 msgstr ""
 
-#: ../../../types/value-types.rst:917
+#: ../../../types/value-types.rst:911
 msgid ""
 "To counter this, the language limits the use of internal function types "
 "outside of the context in which they are valid. This is why internal "
 "function types cannot be used as parameters of external functions (or in any "
-"other way that is exposed in contract's ABI). However, there are still "
-"situations where it is up to the user to decide whether their use is safe or "
-"not. For example long-term storage of such values in state variables is "
-"discouraged, but may be safe if the contract code is never going to be "
-"updated. It is also always possible to side-step any safeguards by using "
-"inline assembly. Such use always needs careful consideration."
+"other way that is exposed in contract's ABI). For the same reason they "
+"cannot be stored in ``calldata``, which only holds ABI-encoded data, not "
+"even when nested in structs or arrays. However, there are still situations "
+"where it is up to the user to decide whether their use is safe or not. For "
+"example long-term storage of such values in state variables is discouraged, "
+"but may be safe if the contract code is never going to be updated. It is "
+"also always possible to side-step any safeguards by using inline assembly. "
+"Such use always needs careful consideration."
 msgstr ""
 
-#: ../../../types/value-types.rst:928
+#: ../../../types/value-types.rst:924
 msgid ""
 "The removal of unused internal functions only takes into account explicit "
 "references to such functions by name. Implicit references, such as assigning "
@@ -1561,18 +1550,18 @@ msgid ""
 "elsewhere in the source."
 msgstr ""
 
-#: ../../../types/value-types.rst:935
+#: ../../../types/value-types.rst:931
 msgid "Examples"
 msgstr ""
 
-#: ../../../types/value-types.rst:937
+#: ../../../types/value-types.rst:933
 msgid "Example that shows how to use the members:"
 msgstr ""
 
-#: ../../../types/value-types.rst:939
+#: ../../../types/value-types.rst:935
 msgid ""
 "// SPDX-License-Identifier: GPL-3.0\n"
-"pragma solidity >=0.6.4 <0.9.0;\n"
+"pragma solidity >=0.6.4 <0.10.0;\n"
 "\n"
 "contract Example {\n"
 "    function f() public payable returns (bytes4) {\n"
@@ -1586,14 +1575,14 @@ msgid ""
 "}"
 msgstr ""
 
-#: ../../../types/value-types.rst:955
+#: ../../../types/value-types.rst:951
 msgid "Example that shows how to use internal function types:"
 msgstr ""
 
-#: ../../../types/value-types.rst:957
+#: ../../../types/value-types.rst:953
 msgid ""
 "// SPDX-License-Identifier: GPL-3.0\n"
-"pragma solidity >=0.4.16 <0.9.0;\n"
+"pragma solidity >=0.4.16 <0.10.0;\n"
 "\n"
 "library ArrayUtils {\n"
 "    // internal functions can be used in internal library functions because\n"
@@ -1649,14 +1638,14 @@ msgid ""
 "}"
 msgstr ""
 
-#: ../../../types/value-types.rst:1015
+#: ../../../types/value-types.rst:1011
 msgid "Another example that uses external function types:"
 msgstr ""
 
-#: ../../../types/value-types.rst:1017
+#: ../../../types/value-types.rst:1013
 msgid ""
 "// SPDX-License-Identifier: GPL-3.0\n"
-"pragma solidity >=0.4.22 <0.9.0;\n"
+"pragma solidity >=0.4.22 <0.10.0;\n"
 "\n"
 "\n"
 "contract Oracle {\n"
@@ -1776,51 +1765,59 @@ msgstr ""
 
 #: ../../../types/reference-types.rst:58
 msgid ""
+"Arrays and structs that contain :ref:`internal function types "
+"<function_types>`, directly or nested, cannot use ``calldata`` as their data "
+"location. Calldata only holds ABI-encoded data and internal function types "
+"have no ABI encoding."
+msgstr ""
+
+#: ../../../types/reference-types.rst:63
+msgid ""
 "Prior to version 0.5.0 the data location could be omitted, and would default "
 "to different locations depending on the kind of variable, function type, "
 "etc., but all complex types must now give an explicit data location."
 msgstr ""
 
-#: ../../../types/reference-types.rst:65
+#: ../../../types/reference-types.rst:70
 msgid "Data location and assignment behavior"
 msgstr ""
 
-#: ../../../types/reference-types.rst:67
+#: ../../../types/reference-types.rst:72
 msgid ""
 "Data locations are not only relevant for persistency of data, but also for "
 "the semantics of assignments:"
 msgstr ""
 
-#: ../../../types/reference-types.rst:69
+#: ../../../types/reference-types.rst:74
 msgid ""
 "Assignments between ``storage`` and ``memory`` (or from ``calldata``) always "
 "create an independent copy."
 msgstr ""
 
-#: ../../../types/reference-types.rst:71
+#: ../../../types/reference-types.rst:76
 msgid ""
 "Assignments from ``memory`` to ``memory`` only create references. This means "
 "that changes to one memory variable are also visible in all other memory "
 "variables that refer to the same data."
 msgstr ""
 
-#: ../../../types/reference-types.rst:74
+#: ../../../types/reference-types.rst:79
 msgid ""
 "Assignments from ``storage`` to a **local** storage variable also only "
 "assign a reference."
 msgstr ""
 
-#: ../../../types/reference-types.rst:76
+#: ../../../types/reference-types.rst:81
 msgid ""
 "All other assignments to ``storage`` always copy. Examples for this case are "
 "assignments to state variables or to members of local variables of storage "
 "struct type, even if the local variable itself is just a reference."
 msgstr ""
 
-#: ../../../types/reference-types.rst:81
+#: ../../../types/reference-types.rst:86
 msgid ""
 "// SPDX-License-Identifier: GPL-3.0\n"
-"pragma solidity >=0.5.0 <0.9.0;\n"
+"pragma solidity >=0.5.0 <0.10.0;\n"
 "\n"
 "contract C {\n"
 "    // The data location of x is storage.\n"
@@ -1860,22 +1857,22 @@ msgid ""
 "}"
 msgstr ""
 
-#: ../../../types/reference-types.rst:120
+#: ../../../types/reference-types.rst:125
 msgid "Arrays"
 msgstr ""
 
-#: ../../../types/reference-types.rst:122
+#: ../../../types/reference-types.rst:127
 msgid ""
 "Arrays can have a compile-time fixed size, or they can have a dynamic size."
 msgstr ""
 
-#: ../../../types/reference-types.rst:124
+#: ../../../types/reference-types.rst:129
 msgid ""
 "The type of an array of fixed size ``k`` and element type ``T`` is written "
 "as ``T[k]``, and an array of dynamic size as ``T[]``."
 msgstr ""
 
-#: ../../../types/reference-types.rst:127
+#: ../../../types/reference-types.rst:132
 msgid ""
 "For example, an array of 5 dynamic arrays of ``uint`` is written as ``uint[]"
 "[5]``. The notation is reversed compared to some other languages. In "
@@ -1884,13 +1881,13 @@ msgid ""
 "languages such as C."
 msgstr ""
 
-#: ../../../types/reference-types.rst:133
+#: ../../../types/reference-types.rst:138
 msgid ""
 "Indices are zero-based, and access is in the opposite direction of the "
 "declaration."
 msgstr ""
 
-#: ../../../types/reference-types.rst:136
+#: ../../../types/reference-types.rst:141
 msgid ""
 "For example, if you have a variable ``uint[][5] memory x``, you access the "
 "seventh ``uint`` in the third dynamic array using ``x[2][6]``, and to access "
@@ -1899,7 +1896,7 @@ msgid ""
 "type ``T``."
 msgstr ""
 
-#: ../../../types/reference-types.rst:142
+#: ../../../types/reference-types.rst:147
 msgid ""
 "Array elements can be of any type, including mapping or struct. The general "
 "restrictions for types apply, in that mappings can only be stored in the "
@@ -1907,33 +1904,33 @@ msgid ""
 "that are :ref:`ABI types <ABI>`."
 msgstr ""
 
-#: ../../../types/reference-types.rst:146
+#: ../../../types/reference-types.rst:151
 msgid ""
 "It is possible to mark state variable arrays ``public`` and have Solidity "
 "create a :ref:`getter <visibility-and-getters>`. The numeric index becomes a "
 "required parameter for the getter."
 msgstr ""
 
-#: ../../../types/reference-types.rst:149
+#: ../../../types/reference-types.rst:154
 msgid ""
-"Accessing an array past its end causes a failing assertion. Methods ``."
-"push()`` and ``.push(value)`` can be used to append a new element at the end "
-"of a dynamically-sized array, where ``.push()`` appends a zero-initialized "
-"element and returns a reference to it."
+"Accessing an array past its end causes a failing assertion. Methods "
+"``.push()`` and ``.push(value)`` can be used to append a new element at the "
+"end of a dynamically-sized array, where ``.push()`` appends a zero-"
+"initialized element and returns a reference to it."
 msgstr ""
 
-#: ../../../types/reference-types.rst:154
+#: ../../../types/reference-types.rst:159
 msgid ""
 "Dynamically-sized arrays can only be resized in storage. In memory, such "
 "arrays can be of arbitrary size but the size cannot be changed once an array "
 "is allocated."
 msgstr ""
 
-#: ../../../types/reference-types.rst:164
+#: ../../../types/reference-types.rst:169
 msgid "``bytes`` and ``string`` as Arrays"
 msgstr ""
 
-#: ../../../types/reference-types.rst:166
+#: ../../../types/reference-types.rst:171
 msgid ""
 "Variables of type ``bytes`` and ``string`` are special arrays. The ``bytes`` "
 "type is similar to ``bytes1[]``, but it is packed tightly in calldata and "
@@ -1941,28 +1938,28 @@ msgid ""
 "access."
 msgstr ""
 
-#: ../../../types/reference-types.rst:170
+#: ../../../types/reference-types.rst:175
 msgid ""
 "Solidity does not have string manipulation functions, but there are third-"
 "party string libraries. You can also compare two strings by their keccak256-"
-"hash using ``keccak256(abi.encodePacked(s1)) == keccak256(abi."
-"encodePacked(s2))`` and concatenate two strings using ``string.concat(s1, "
-"s2)``."
+"hash using ``keccak256(abi.encodePacked(s1)) == "
+"keccak256(abi.encodePacked(s2))`` and concatenate two strings using "
+"``string.concat(s1, s2)``."
 msgstr ""
 
-#: ../../../types/reference-types.rst:175
+#: ../../../types/reference-types.rst:180
 msgid ""
 "You should use ``bytes`` over ``bytes1[]`` because it is cheaper, since "
 "using ``bytes1[]`` in ``memory`` adds 31 padding bytes between the elements. "
-"Note that in ``storage``, the padding is absent due to tight packing, see :"
-"ref:`bytes and string <bytes-and-string>`. As a general rule, use ``bytes`` "
-"for arbitrary-length raw byte data and ``string`` for arbitrary-length "
-"string (UTF-8) data. If you can limit the length to a certain number of "
-"bytes, always use one of the value types ``bytes1`` to ``bytes32`` because "
-"they are much cheaper."
+"Note that in ``storage``, the padding is absent due to tight packing, "
+"see :ref:`bytes and string <bytes-and-string>`. As a general rule, use "
+"``bytes`` for arbitrary-length raw byte data and ``string`` for arbitrary-"
+"length string (UTF-8) data. If you can limit the length to a certain number "
+"of bytes, always use one of the value types ``bytes1`` to ``bytes32`` "
+"because they are much cheaper."
 msgstr ""
 
-#: ../../../types/reference-types.rst:183
+#: ../../../types/reference-types.rst:188
 msgid ""
 "If you want to access the byte-representation of a string ``s``, use "
 "``bytes(s).length`` / ``bytes(s)[7] = 'x';``. Keep in mind that you are "
@@ -1970,20 +1967,20 @@ msgid ""
 "individual characters."
 msgstr ""
 
-#: ../../../types/reference-types.rst:194
+#: ../../../types/reference-types.rst:199
 msgid "The functions ``bytes.concat`` and ``string.concat``"
 msgstr ""
 
-#: ../../../types/reference-types.rst:196
+#: ../../../types/reference-types.rst:201
 msgid ""
-"You can concatenate an arbitrary number of ``string`` values using ``string."
-"concat``. The function returns a single ``string memory`` array that "
-"contains the contents of the arguments without padding. If you want to use "
-"parameters of other types that are not implicitly convertible to ``string``, "
-"you need to convert them to ``string`` first."
+"You can concatenate an arbitrary number of ``string`` values using "
+"``string.concat``. The function returns a single ``string memory`` array "
+"that contains the contents of the arguments without padding. If you want to "
+"use parameters of other types that are not implicitly convertible to "
+"``string``, you need to convert them to ``string`` first."
 msgstr ""
 
-#: ../../../types/reference-types.rst:200
+#: ../../../types/reference-types.rst:205
 msgid ""
 "Analogously, the ``bytes.concat`` function can concatenate an arbitrary "
 "number of ``bytes`` or ``bytes1 ... bytes32`` values. The function returns a "
@@ -1993,10 +1990,10 @@ msgid ""
 "``bytes`` or ``bytes1``/.../``bytes32`` first."
 msgstr ""
 
-#: ../../../types/reference-types.rst:205
+#: ../../../types/reference-types.rst:210
 msgid ""
 "// SPDX-License-Identifier: GPL-3.0\n"
-"pragma solidity ^0.8.12;\n"
+"pragma solidity >=0.8.12 <0.10.0;\n"
 "\n"
 "contract C {\n"
 "    string s = \"Storage\";\n"
@@ -2009,23 +2006,23 @@ msgid ""
 "\n"
 "        bytes memory concatBytes = bytes.concat(bytes(s), bc, bc[:2], "
 "\"Literal\", bytes(sm), b);\n"
-"        assert((bytes(s).length + bc.length + 2 + 7 + bytes(sm).length + b."
-"length) == concatBytes.length);\n"
+"        assert((bytes(s).length + bc.length + 2 + 7 + bytes(sm).length + "
+"b.length) == concatBytes.length);\n"
 "    }\n"
 "}"
 msgstr ""
 
-#: ../../../types/reference-types.rst:221
+#: ../../../types/reference-types.rst:226
 msgid ""
 "If you call ``string.concat`` or ``bytes.concat`` without arguments they "
 "return an empty array."
 msgstr ""
 
-#: ../../../types/reference-types.rst:226
+#: ../../../types/reference-types.rst:231
 msgid "Allocating Memory Arrays"
 msgstr ""
 
-#: ../../../types/reference-types.rst:228
+#: ../../../types/reference-types.rst:233
 msgid ""
 "Memory arrays with dynamic length can be created using the ``new`` operator. "
 "As opposed to storage arrays, it is **not** possible to resize memory arrays "
@@ -2034,16 +2031,16 @@ msgid ""
 "every element."
 msgstr ""
 
-#: ../../../types/reference-types.rst:234
+#: ../../../types/reference-types.rst:239
 msgid ""
 "As all variables in Solidity, the elements of newly allocated arrays are "
 "always initialized with the :ref:`default value<default-value>`."
 msgstr ""
 
-#: ../../../types/reference-types.rst:237
+#: ../../../types/reference-types.rst:242
 msgid ""
 "// SPDX-License-Identifier: GPL-3.0\n"
-"pragma solidity >=0.4.16 <0.9.0;\n"
+"pragma solidity >=0.4.16 <0.10.0;\n"
 "\n"
 "contract C {\n"
 "    function f(uint len) public pure {\n"
@@ -2056,37 +2053,37 @@ msgid ""
 "}"
 msgstr ""
 
-#: ../../../types/reference-types.rst:255
+#: ../../../types/reference-types.rst:260
 msgid "Array Literals"
 msgstr ""
 
-#: ../../../types/reference-types.rst:257
+#: ../../../types/reference-types.rst:262
 msgid ""
 "An array literal is a comma-separated list of one or more expressions, "
 "enclosed in square brackets (``[...]``). For example ``[1, a, f(3)]``. The "
 "type of the array literal is determined as follows:"
 msgstr ""
 
-#: ../../../types/reference-types.rst:261
+#: ../../../types/reference-types.rst:266
 msgid ""
 "It is always a statically-sized memory array whose length is the number of "
 "expressions."
 msgstr ""
 
-#: ../../../types/reference-types.rst:264
+#: ../../../types/reference-types.rst:269
 msgid ""
 "The base type of the array is the type of the first expression on the list "
 "such that all other expressions can be implicitly converted to it. It is a "
 "type error if this is not possible."
 msgstr ""
 
-#: ../../../types/reference-types.rst:268
+#: ../../../types/reference-types.rst:273
 msgid ""
 "It is not enough that there is a type all the elements can be converted to. "
 "One of the elements has to be of that type."
 msgstr ""
 
-#: ../../../types/reference-types.rst:271
+#: ../../../types/reference-types.rst:276
 msgid ""
 "In the example below, the type of ``[1, 2, 3]`` is ``uint8[3] memory``, "
 "because the type of each of these constants is ``uint8``. If you want the "
@@ -2094,10 +2091,10 @@ msgid ""
 "element to ``uint``."
 msgstr ""
 
-#: ../../../types/reference-types.rst:276
+#: ../../../types/reference-types.rst:281
 msgid ""
 "// SPDX-License-Identifier: GPL-3.0\n"
-"pragma solidity >=0.4.16 <0.9.0;\n"
+"pragma solidity >=0.4.16 <0.10.0;\n"
 "\n"
 "contract C {\n"
 "    function f() public pure {\n"
@@ -2109,7 +2106,7 @@ msgid ""
 "}"
 msgstr ""
 
-#: ../../../types/reference-types.rst:290
+#: ../../../types/reference-types.rst:295
 msgid ""
 "The array literal ``[1, -1]`` is invalid because the type of the first "
 "expression is ``uint8`` while the type of the second is ``int8`` and they "
@@ -2117,17 +2114,17 @@ msgid ""
 "``[int8(1), -1]``, for example."
 msgstr ""
 
-#: ../../../types/reference-types.rst:294
+#: ../../../types/reference-types.rst:299
 msgid ""
 "Since fixed-size memory arrays of different type cannot be converted into "
 "each other (even if the base types can), you always have to specify a common "
 "base type explicitly if you want to use two-dimensional array literals:"
 msgstr ""
 
-#: ../../../types/reference-types.rst:298
+#: ../../../types/reference-types.rst:303
 msgid ""
 "// SPDX-License-Identifier: GPL-3.0\n"
-"pragma solidity >=0.4.16 <0.9.0;\n"
+"pragma solidity >=0.4.16 <0.10.0;\n"
 "\n"
 "contract C {\n"
 "    function f() public pure returns (uint24[2][4] memory) {\n"
@@ -2142,16 +2139,16 @@ msgid ""
 "}"
 msgstr ""
 
-#: ../../../types/reference-types.rst:312
+#: ../../../types/reference-types.rst:317
 msgid ""
 "Fixed size memory arrays cannot be assigned to dynamically-sized memory "
 "arrays, i.e. the following is not possible:"
 msgstr ""
 
-#: ../../../types/reference-types.rst:315
+#: ../../../types/reference-types.rst:320
 msgid ""
 "// SPDX-License-Identifier: GPL-3.0\n"
-"pragma solidity >=0.4.0 <0.9.0;\n"
+"pragma solidity >=0.4.0 <0.10.0;\n"
 "\n"
 "// This will not compile.\n"
 "contract C {\n"
@@ -2163,22 +2160,22 @@ msgid ""
 "}"
 msgstr ""
 
-#: ../../../types/reference-types.rst:329
+#: ../../../types/reference-types.rst:334
 msgid ""
 "It is planned to remove this restriction in the future, but it creates some "
 "complications because of how arrays are passed in the ABI."
 msgstr ""
 
-#: ../../../types/reference-types.rst:332
+#: ../../../types/reference-types.rst:337
 msgid ""
 "If you want to initialize dynamically-sized arrays, you have to assign the "
 "individual elements:"
 msgstr ""
 
-#: ../../../types/reference-types.rst:335
+#: ../../../types/reference-types.rst:340
 msgid ""
 "// SPDX-License-Identifier: GPL-3.0\n"
-"pragma solidity >=0.4.16 <0.9.0;\n"
+"pragma solidity >=0.4.16 <0.10.0;\n"
 "\n"
 "contract C {\n"
 "    function f() public pure {\n"
@@ -2190,26 +2187,26 @@ msgid ""
 "}"
 msgstr ""
 
-#: ../../../types/reference-types.rst:354
+#: ../../../types/reference-types.rst:359
 msgid "Array Members"
 msgstr ""
 
-#: ../../../types/reference-types.rst:356
+#: ../../../types/reference-types.rst:361
 msgid "**length**:"
 msgstr ""
 
-#: ../../../types/reference-types.rst:357
+#: ../../../types/reference-types.rst:362
 msgid ""
 "Arrays have a ``length`` member that contains their number of elements. The "
 "length of memory arrays is fixed (but dynamic, i.e. it can depend on runtime "
 "parameters) once they are created."
 msgstr ""
 
-#: ../../../types/reference-types.rst:360
+#: ../../../types/reference-types.rst:365
 msgid "**push()**:"
 msgstr ""
 
-#: ../../../types/reference-types.rst:361
+#: ../../../types/reference-types.rst:366
 msgid ""
 "Dynamic storage arrays and ``bytes`` (not ``string``) have a member function "
 "called ``push()`` that you can use to append a zero-initialised element at "
@@ -2217,22 +2214,22 @@ msgid ""
 "be used like ``x.push().t = 2`` or ``x.push() = b``."
 msgstr ""
 
-#: ../../../types/reference-types.rst:365
+#: ../../../types/reference-types.rst:370
 msgid "**push(x)**:"
 msgstr ""
 
-#: ../../../types/reference-types.rst:366
+#: ../../../types/reference-types.rst:371
 msgid ""
 "Dynamic storage arrays and ``bytes`` (not ``string``) have a member function "
 "called ``push(x)`` that you can use to append a given element at the end of "
 "the array. The function returns nothing."
 msgstr ""
 
-#: ../../../types/reference-types.rst:369
+#: ../../../types/reference-types.rst:374
 msgid "**pop()**:"
 msgstr ""
 
-#: ../../../types/reference-types.rst:370
+#: ../../../types/reference-types.rst:375
 msgid ""
 "Dynamic storage arrays and ``bytes`` (not ``string``) have a member function "
 "called ``pop()`` that you can use to remove an element from the end of the "
@@ -2240,33 +2237,20 @@ msgid ""
 "element. The function returns nothing."
 msgstr ""
 
-#: ../../../types/reference-types.rst:375
+#: ../../../types/reference-types.rst:380
 msgid ""
 "Increasing the length of a storage array by calling ``push()`` has constant "
 "gas costs because storage is zero-initialised, while decreasing the length "
 "by calling ``pop()`` has a cost that depends on the \"size\" of the element "
 "being removed. If that element is an array, it can be very costly, because "
-"it includes explicitly clearing the removed elements similar to calling :ref:"
-"`delete<delete>` on them."
-msgstr ""
-
-#: ../../../types/reference-types.rst:384
-msgid ""
-"To use arrays of arrays in external (instead of public) functions, you need "
-"to activate ABI coder v2."
+"it includes explicitly clearing the removed elements similar to "
+"calling :ref:`delete<delete>` on them."
 msgstr ""
 
 #: ../../../types/reference-types.rst:388
 msgid ""
-"In EVM versions before Byzantium, it was not possible to access dynamic "
-"arrays returned from function calls. If you call functions that return "
-"dynamic arrays, make sure to use an EVM that is set to Byzantium mode."
-msgstr ""
-
-#: ../../../types/reference-types.rst:393
-msgid ""
 "// SPDX-License-Identifier: GPL-3.0\n"
-"pragma solidity >=0.6.0 <0.9.0;\n"
+"pragma solidity >=0.6.0 <0.10.0;\n"
 "\n"
 "contract ArrayContract {\n"
 "    uint[2**20] aLotOfIntegers;\n"
@@ -2366,11 +2350,11 @@ msgid ""
 "}"
 msgstr ""
 
-#: ../../../types/reference-types.rst:497
+#: ../../../types/reference-types.rst:492
 msgid "Dangling References to Storage Array Elements"
 msgstr ""
 
-#: ../../../types/reference-types.rst:499
+#: ../../../types/reference-types.rst:494
 msgid ""
 "When working with storage arrays, you need to take care to avoid dangling "
 "references. A dangling reference is a reference that points to something "
@@ -2380,10 +2364,10 @@ msgid ""
 "array:"
 msgstr ""
 
-#: ../../../types/reference-types.rst:504
+#: ../../../types/reference-types.rst:499
 msgid ""
 "// SPDX-License-Identifier: GPL-3.0\n"
-"pragma solidity >=0.8.0 <0.9.0;\n"
+"pragma solidity >=0.8.0 <0.10.0;\n"
 "\n"
 "contract C {\n"
 "    uint[][] s;\n"
@@ -2404,7 +2388,7 @@ msgid ""
 "}"
 msgstr ""
 
-#: ../../../types/reference-types.rst:526
+#: ../../../types/reference-types.rst:521
 msgid ""
 "The write in ``ptr.push(0x42)`` will **not** revert, despite the fact that "
 "``ptr`` no longer refers to a valid element of ``s``. Since the compiler "
@@ -2414,7 +2398,7 @@ msgid ""
 "element."
 msgstr ""
 
-#: ../../../types/reference-types.rst:532
+#: ../../../types/reference-types.rst:527
 msgid ""
 "Note that Solidity does not allow to declare references to value types in "
 "storage. These kinds of explicit dangling references are restricted to "
@@ -2422,10 +2406,10 @@ msgid ""
 "temporarily when using complex expressions in tuple assignments:"
 msgstr ""
 
-#: ../../../types/reference-types.rst:536
+#: ../../../types/reference-types.rst:531
 msgid ""
 "// SPDX-License-Identifier: GPL-3.0\n"
-"pragma solidity >=0.8.0 <0.9.0;\n"
+"pragma solidity >=0.8.0 <0.10.0;\n"
 "\n"
 "contract C {\n"
 "    uint[] s;\n"
@@ -2461,23 +2445,23 @@ msgid ""
 "}"
 msgstr ""
 
-#: ../../../types/reference-types.rst:569
+#: ../../../types/reference-types.rst:564
 msgid ""
 "It is always safer to only assign to storage once per statement and to avoid "
 "complex expressions on the left-hand-side of an assignment."
 msgstr ""
 
-#: ../../../types/reference-types.rst:572
+#: ../../../types/reference-types.rst:567
 msgid ""
 "You need to take particular care when dealing with references to elements of "
 "``bytes`` arrays, since a ``.push()`` on a bytes array may switch :ref:`from "
 "short to long layout in storage<bytes-and-string>`."
 msgstr ""
 
-#: ../../../types/reference-types.rst:576
+#: ../../../types/reference-types.rst:571
 msgid ""
 "// SPDX-License-Identifier: GPL-3.0\n"
-"pragma solidity >=0.8.0 <0.9.0;\n"
+"pragma solidity >=0.8.0 <0.10.0;\n"
 "\n"
 "// This will report a warning\n"
 "contract C {\n"
@@ -2490,7 +2474,7 @@ msgid ""
 "}"
 msgstr ""
 
-#: ../../../types/reference-types.rst:591
+#: ../../../types/reference-types.rst:586
 msgid ""
 "Here, when the first ``x.push()`` is evaluated, ``x`` is still stored in "
 "short layout, thereby ``x.push()`` returns a reference to an element in the "
@@ -2503,7 +2487,7 @@ msgid ""
 "do not simultaneously index-access the array in the same statement."
 msgstr ""
 
-#: ../../../types/reference-types.rst:600
+#: ../../../types/reference-types.rst:595
 msgid ""
 "While the above describes the behavior of dangling storage references in the "
 "current version of the compiler, any code with dangling references should be "
@@ -2512,15 +2496,15 @@ msgid ""
 "dangling references."
 msgstr ""
 
-#: ../../../types/reference-types.rst:606
+#: ../../../types/reference-types.rst:601
 msgid "Be sure to avoid dangling references in your code!"
 msgstr ""
 
-#: ../../../types/reference-types.rst:613
+#: ../../../types/reference-types.rst:608
 msgid "Array Slices"
 msgstr ""
 
-#: ../../../types/reference-types.rst:616
+#: ../../../types/reference-types.rst:611
 msgid ""
 "Array slices are a view on a contiguous portion of an array. They are "
 "written as ``x[start:end]``, where ``start`` and ``end`` are expressions "
@@ -2528,45 +2512,45 @@ msgid ""
 "element of the slice is ``x[start]`` and the last element is ``x[end - 1]``."
 msgstr ""
 
-#: ../../../types/reference-types.rst:622
+#: ../../../types/reference-types.rst:617
 msgid ""
 "If ``start`` is greater than ``end`` or if ``end`` is greater than the "
 "length of the array, an exception is thrown."
 msgstr ""
 
-#: ../../../types/reference-types.rst:625
+#: ../../../types/reference-types.rst:620
 msgid ""
 "Both ``start`` and ``end`` are optional: ``start`` defaults to ``0`` and "
 "``end`` defaults to the length of the array."
 msgstr ""
 
-#: ../../../types/reference-types.rst:628
+#: ../../../types/reference-types.rst:623
 msgid ""
 "Array slices do not have any members. They are implicitly convertible to "
 "arrays of their underlying type and support index access. Index access is "
 "not absolute in the underlying array, but relative to the start of the slice."
 msgstr ""
 
-#: ../../../types/reference-types.rst:634
+#: ../../../types/reference-types.rst:629
 msgid ""
 "Array slices do not have a type name which means no variable can have an "
 "array slices as type, they only exist in intermediate expressions."
 msgstr ""
 
-#: ../../../types/reference-types.rst:639
+#: ../../../types/reference-types.rst:634
 msgid "As of now, array slices are only implemented for calldata arrays."
 msgstr ""
 
-#: ../../../types/reference-types.rst:641
+#: ../../../types/reference-types.rst:636
 msgid ""
 "Array slices are useful to ABI-decode secondary data passed in function "
 "parameters:"
 msgstr ""
 
-#: ../../../types/reference-types.rst:643
+#: ../../../types/reference-types.rst:638
 msgid ""
 "// SPDX-License-Identifier: GPL-3.0\n"
-"pragma solidity >=0.8.5 <0.9.0;\n"
+"pragma solidity >=0.8.5 <0.10.0;\n"
 "contract Proxy {\n"
 "    /// @dev Address of the client contract managed by proxy i.e., this "
 "contract\n"
@@ -2594,20 +2578,20 @@ msgid ""
 "}"
 msgstr ""
 
-#: ../../../types/reference-types.rst:677
+#: ../../../types/reference-types.rst:672
 msgid "Structs"
 msgstr ""
 
-#: ../../../types/reference-types.rst:679
+#: ../../../types/reference-types.rst:674
 msgid ""
 "Solidity provides a way to define new types in the form of structs, which is "
 "shown in the following example:"
 msgstr ""
 
-#: ../../../types/reference-types.rst:682
+#: ../../../types/reference-types.rst:677
 msgid ""
 "// SPDX-License-Identifier: GPL-3.0\n"
-"pragma solidity >=0.6.2 <0.9.0;\n"
+"pragma solidity >=0.6.2 <0.10.0;\n"
 "\n"
 "// Defines a new type with two fields.\n"
 "// Declaring a struct outside of a contract allows\n"
@@ -2651,8 +2635,8 @@ msgid ""
 "        // and copies it over to storage.\n"
 "        // Note that you can also use Funder(msg.sender, msg.value) to "
 "initialise.\n"
-"        c.funders[c.numFunders++] = Funder({addr: msg.sender, amount: msg."
-"value});\n"
+"        c.funders[c.numFunders++] = Funder({addr: msg.sender, amount: "
+"msg.value});\n"
 "        c.amount += msg.value;\n"
 "    }\n"
 "\n"
@@ -2669,7 +2653,7 @@ msgid ""
 "}"
 msgstr ""
 
-#: ../../../types/reference-types.rst:739
+#: ../../../types/reference-types.rst:734
 msgid ""
 "The contract does not provide the full functionality of a crowdfunding "
 "contract, but it contains the basic concepts necessary to understand "
@@ -2677,7 +2661,7 @@ msgid ""
 "themselves contain mappings and arrays."
 msgstr ""
 
-#: ../../../types/reference-types.rst:744
+#: ../../../types/reference-types.rst:739
 msgid ""
 "It is not possible for a struct to contain a member of its own type, "
 "although the struct itself can be the value type of a mapping member or it "
@@ -2685,7 +2669,18 @@ msgid ""
 "necessary, as the size of the struct has to be finite."
 msgstr ""
 
-#: ../../../types/reference-types.rst:749
+#: ../../../types/reference-types.rst:746
+msgid ""
+"A struct whose values can contain other values of the same type, for example "
+"as elements of a dynamically-sized array member, is called *recursive*. In "
+"storage, the data of a nested struct lives inside the struct that contains "
+"it (cf. :ref:`storage layout <storage-hashed-encoding>`), and copying to a "
+"struct overwrites everything nested in it. See :ref:`copying-recursive-"
+"structs` for what that means when one of the two structs in a copy is nested "
+"in the other."
+msgstr ""
+
+#: ../../../types/reference-types.rst:750
 msgid ""
 "Note how in all the functions, a struct type is assigned to a local variable "
 "with data location ``storage``. This does not copy the struct but only "
@@ -2693,18 +2688,132 @@ msgid ""
 "actually write to the state."
 msgstr ""
 
-#: ../../../types/reference-types.rst:754
+#: ../../../types/reference-types.rst:755
 msgid ""
 "Of course, you can also directly access the members of the struct without "
 "assigning it to a local variable, as in ``campaigns[campaignID].amount = 0``."
 msgstr ""
 
-#: ../../../types/reference-types.rst:759
+#: ../../../types/reference-types.rst:760
 msgid ""
 "Until Solidity 0.7.0, memory-structs containing members of storage-only "
 "types (e.g. mappings) were allowed and assignments like "
 "``campaigns[campaignID] = Campaign(beneficiary, goal, 0, 0)`` in the example "
 "above would work and just silently skip those members."
+msgstr ""
+
+#: ../../../types/reference-types.rst:767
+msgid "Copying Recursive Storage Structs"
+msgstr ""
+
+#: ../../../types/reference-types.rst:769
+msgid ""
+"A :ref:`recursive struct <recursive-structs>` is only valid in Solidity if "
+"it contains its own type through a dynamically-sized array or a mapping."
+msgstr ""
+
+#: ../../../types/reference-types.rst:771
+msgid ""
+"If it is recursive through a mapping, it cannot be copied at all and the "
+"compiler rejects the attempt, as mappings themselves cannot be copied."
+msgstr ""
+
+#: ../../../types/reference-types.rst:773
+msgid ""
+"A struct that is recursive through a dynamically-sized array can be copied. "
+"Such a struct can contain other structs of the same type: the elements of "
+"its array, the elements of their arrays, and so on. For example, ``root`` in "
+"the contract below contains ``root.children[0]``. Special rules apply when "
+"such a struct is copied from storage to storage and either the source or the "
+"target of the copy contains the other:"
+msgstr ""
+
+#: ../../../types/reference-types.rst:778
+msgid ""
+"If the target contains the source, as in ``root = root.children[0]``, the "
+"copy is supported. The target receives the value that the source had before "
+"the copy."
+msgstr ""
+
+#: ../../../types/reference-types.rst:780
+msgid ""
+"If the source contains the target, as in ``root.children[0] = root``, the "
+"copy is not supported. Its behavior is undefined: it may revert and should "
+"be avoided."
+msgstr ""
+
+#: ../../../types/reference-types.rst:783
+msgid ""
+"// SPDX-License-Identifier: GPL-3.0\n"
+"pragma solidity >=0.8.39;\n"
+"\n"
+"contract Tree {\n"
+"    // Recursive through a dynamically-sized array: can be copied.\n"
+"    struct Node {\n"
+"        uint value;\n"
+"        Node[] children;\n"
+"    }\n"
+"\n"
+"    // Recursive through a mapping: contains a mapping and can therefore\n"
+"    // not be copied. The compiler rejects assignments to variables of this "
+"type.\n"
+"    struct Registry {\n"
+"        uint value;\n"
+"        mapping(uint => Registry) entries;\n"
+"    }\n"
+"\n"
+"    Node root;\n"
+"\n"
+"    function copyFromNested() public {\n"
+"        root.value = 1;\n"
+"        root.children.push();\n"
+"        root.children[0].value = 2;\n"
+"        // The target (root) contains the source (root.children[0]): "
+"supported.\n"
+"        root = root.children[0];\n"
+"        // Now root.value is 2 and root.children is empty.\n"
+"    }\n"
+"\n"
+"    function copyOntoNested() public {\n"
+"        root.children.push();\n"
+"        // The source (root) contains the target (root.children[0]): not "
+"supported.\n"
+"        // Its behavior is undefined; avoid this.\n"
+"        root.children[0] = root;\n"
+"    }\n"
+"}"
+msgstr ""
+
+#: ../../../types/reference-types.rst:821
+msgid ""
+"If the target contains the source, the copy behaves as if a snapshot of the "
+"source were taken before the target is modified. Writing to the target "
+"directly would overwrite parts of the source before they have been read."
+msgstr ""
+
+#: ../../../types/reference-types.rst:824
+msgid ""
+"Whether the target contains the source is checked at runtime by comparing "
+"storage locations. The check is part of every copy of a recursive struct "
+"from storage to storage, even if neither struct contains the other. Its gas "
+"cost grows with the number of structs that the target contains."
+msgstr ""
+
+#: ../../../types/reference-types.rst:829
+msgid ""
+"Avoid copies in which the source contains the target. If the target is part "
+"of the source, writing to the target adds to the data that still has to be "
+"copied. The behavior of such a copy is undefined and it may revert. Besides "
+"assignments such as ``root.children[0] = root``, an example is "
+"``root.children.push(root)``. ``push`` copies its argument to a new element "
+"of ``root.children``, which ``root`` contains."
+msgstr ""
+
+#: ../../../types/reference-types.rst:835
+msgid ""
+"Assignments from ``memory`` to ``memory`` do not copy the data but only a "
+"reference to it. For them, it therefore does not matter whether the source "
+"contains the target or the target contains the source."
 msgstr ""
 
 #: ../../../types/mapping-types.rst:5
@@ -2773,7 +2882,7 @@ msgstr ""
 #: ../../../types/mapping-types.rst:46
 msgid ""
 "// SPDX-License-Identifier: GPL-3.0\n"
-"pragma solidity >=0.4.0 <0.9.0;\n"
+"pragma solidity >=0.4.0 <0.10.0;\n"
 "\n"
 "contract MappingExample {\n"
 "    mapping(address => uint) public balances;\n"
@@ -2794,10 +2903,10 @@ msgstr ""
 
 #: ../../../types/mapping-types.rst:67
 msgid ""
-"The example below is a simplified version of an `ERC20 token <https://github."
-"com/OpenZeppelin/openzeppelin-contracts/blob/master/contracts/token/ERC20/"
-"ERC20.sol>`_. ``_allowances`` is an example of a mapping type inside another "
-"mapping type."
+"The example below is a simplified version of an `ERC20 token <https://"
+"github.com/OpenZeppelin/openzeppelin-contracts/blob/master/contracts/token/"
+"ERC20/ERC20.sol>`_. ``_allowances`` is an example of a mapping type inside "
+"another mapping type."
 msgstr ""
 
 #: ../../../types/mapping-types.rst:71
@@ -2811,7 +2920,7 @@ msgstr ""
 #: ../../../types/mapping-types.rst:75
 msgid ""
 "// SPDX-License-Identifier: GPL-3.0\n"
-"pragma solidity ^0.8.18;\n"
+"pragma solidity >=0.8.18 <0.10.0;\n"
 "\n"
 "contract MappingExampleWithNames {\n"
 "    mapping(address user => uint balance) public balances;\n"
@@ -2831,7 +2940,7 @@ msgstr ""
 #: ../../../types/mapping-types.rst:91
 msgid ""
 "// SPDX-License-Identifier: GPL-3.0\n"
-"pragma solidity >=0.4.22 <0.9.0;\n"
+"pragma solidity >=0.4.22 <0.10.0;\n"
 "\n"
 "contract MappingExample {\n"
 "\n"
@@ -2898,7 +3007,7 @@ msgstr ""
 #: ../../../types/mapping-types.rst:147
 msgid ""
 "// SPDX-License-Identifier: GPL-3.0\n"
-"pragma solidity ^0.8.8;\n"
+"pragma solidity >=0.8.8 <0.10.0;\n"
 "\n"
 "struct IndexValue { uint keyIndex; uint value; }\n"
 "struct KeyFlag { uint key; bool deleted; }\n"
@@ -3160,7 +3269,7 @@ msgstr ""
 #: ../../../types/operators.rst:92
 msgid ""
 "// SPDX-License-Identifier: GPL-3.0\n"
-"pragma solidity >=0.4.0 <0.9.0;\n"
+"pragma solidity >=0.4.0 <0.10.0;\n"
 "\n"
 "contract DeleteExample {\n"
 "    uint data;\n"
@@ -3631,7 +3740,7 @@ msgstr ""
 #: ../../../types/conversion.rst:116
 msgid ""
 "// SPDX-License-Identifier: GPL-3.0\n"
-"pragma solidity ^0.8.5;\n"
+"pragma solidity >=0.8.5 <0.10.0;\n"
 "\n"
 "contract C {\n"
 "    bytes s = \"abcdefgh\";\n"
@@ -3749,9 +3858,9 @@ msgid ""
 msgstr ""
 
 #: ../../../types.rst:1 ../../../types/conversion.rst:1
-#: ../../../types/reference-types.rst:1 ../../../types/reference-types.rst:672
-#: ../../../types/value-types.rst:1 ../../../types/value-types.rst:388
-#: ../../../types/value-types.rst:754
+#: ../../../types/reference-types.rst:1 ../../../types/reference-types.rst:667
+#: ../../../types/value-types.rst:1 ../../../types/value-types.rst:385
+#: ../../../types/value-types.rst:751
 msgid "type"
 msgstr ""
 
@@ -3783,7 +3892,7 @@ msgstr ""
 msgid "int"
 msgstr ""
 
-#: ../../../types/value-types.rst:33 ../../../types/value-types.rst:477
+#: ../../../types/value-types.rst:33 ../../../types/value-types.rst:474
 msgid "integer"
 msgstr ""
 
@@ -3800,7 +3909,7 @@ msgid "fixed point number"
 msgstr ""
 
 #: ../../../types/conversion.rst:187 ../../../types/value-types.rst:183
-#: ../../../types/value-types.rst:461
+#: ../../../types/value-types.rst:458
 msgid "address"
 msgstr ""
 
@@ -3828,72 +3937,72 @@ msgstr ""
 msgid "transfer"
 msgstr ""
 
-#: ../../../types/value-types.rst:388
+#: ../../../types/value-types.rst:385
 msgid "contract type"
 msgstr ""
 
-#: ../../../types/value-types.rst:388
+#: ../../../types/value-types.rst:385
 msgid "contract"
 msgstr ""
 
-#: ../../../types/value-types.rst:430
+#: ../../../types/value-types.rst:427
 msgid "byte array"
 msgstr ""
 
-#: ../../../types/value-types.rst:430
+#: ../../../types/value-types.rst:427
 msgid "bytes32"
 msgstr ""
 
 #: ../../../types/conversion.rst:133 ../../../types/conversion.rst:156
-#: ../../../types/conversion.rst:187 ../../../types/reference-types.rst:252
-#: ../../../types/value-types.rst:461 ../../../types/value-types.rst:477
-#: ../../../types/value-types.rst:555 ../../../types/value-types.rst:602
-#: ../../../types/value-types.rst:614
+#: ../../../types/conversion.rst:187 ../../../types/reference-types.rst:257
+#: ../../../types/value-types.rst:458 ../../../types/value-types.rst:474
+#: ../../../types/value-types.rst:552 ../../../types/value-types.rst:599
+#: ../../../types/value-types.rst:611
 msgid "literal"
 msgstr ""
 
-#: ../../../types/value-types.rst:477
+#: ../../../types/value-types.rst:474
 msgid "rational number"
 msgstr ""
 
-#: ../../../types/conversion.rst:133 ../../../types/value-types.rst:477
+#: ../../../types/conversion.rst:133 ../../../types/value-types.rst:474
 msgid "rational"
 msgstr ""
 
-#: ../../../types/conversion.rst:156 ../../../types/reference-types.rst:157
-#: ../../../types/value-types.rst:555
+#: ../../../types/conversion.rst:156 ../../../types/reference-types.rst:162
+#: ../../../types/value-types.rst:552
 msgid "string"
 msgstr ""
 
-#: ../../../types/value-types.rst:602
+#: ../../../types/value-types.rst:599
 msgid "unicode"
 msgstr ""
 
-#: ../../../types/conversion.rst:156 ../../../types/value-types.rst:614
+#: ../../../types/conversion.rst:156 ../../../types/value-types.rst:611
 msgid "hexadecimal"
 msgstr ""
 
-#: ../../../types/reference-types.rst:157 ../../../types/value-types.rst:614
+#: ../../../types/reference-types.rst:162 ../../../types/value-types.rst:611
 msgid "bytes"
 msgstr ""
 
-#: ../../../types/value-types.rst:631
+#: ../../../types/value-types.rst:628
 msgid "enum"
 msgstr ""
 
-#: ../../../types/value-types.rst:689
+#: ../../../types/value-types.rst:686
 msgid "user defined value type"
 msgstr ""
 
-#: ../../../types/value-types.rst:689
+#: ../../../types/value-types.rst:686
 msgid "custom type"
 msgstr ""
 
-#: ../../../types/value-types.rst:754
+#: ../../../types/value-types.rst:751
 msgid "function type"
 msgstr ""
 
-#: ../../../types/value-types.rst:754
+#: ../../../types/value-types.rst:751
 msgid "function"
 msgstr ""
 
@@ -3917,60 +4026,60 @@ msgstr ""
 msgid "location"
 msgstr ""
 
-#: ../../../types/reference-types.rst:1 ../../../types/reference-types.rst:115
-#: ../../../types/reference-types.rst:223
-#: ../../../types/reference-types.rst:252
-#: ../../../types/reference-types.rst:349
-#: ../../../types/reference-types.rst:492
-#: ../../../types/reference-types.rst:608
+#: ../../../types/reference-types.rst:1 ../../../types/reference-types.rst:120
+#: ../../../types/reference-types.rst:228
+#: ../../../types/reference-types.rst:257
+#: ../../../types/reference-types.rst:354
+#: ../../../types/reference-types.rst:487
+#: ../../../types/reference-types.rst:603
 msgid "array"
 msgstr ""
 
-#: ../../../types/reference-types.rst:1 ../../../types/reference-types.rst:672
+#: ../../../types/reference-types.rst:1 ../../../types/reference-types.rst:667
 msgid "struct"
 msgstr ""
 
-#: ../../../types/reference-types.rst:188
+#: ../../../types/reference-types.rst:193
 msgid "bytes-concat"
 msgstr ""
 
-#: ../../../types/reference-types.rst:188
+#: ../../../types/reference-types.rst:193
 msgid "string-concat"
 msgstr ""
 
-#: ../../../types/reference-types.rst:223
+#: ../../../types/reference-types.rst:228
 msgid "allocating"
 msgstr ""
 
-#: ../../../types/reference-types.rst:223
+#: ../../../types/reference-types.rst:228
 msgid "new"
 msgstr ""
 
-#: ../../../types/reference-types.rst:252
+#: ../../../types/reference-types.rst:257
 msgid "inline"
 msgstr ""
 
-#: ../../../types/reference-types.rst:252
+#: ../../../types/reference-types.rst:257
 msgid "arrays"
 msgstr ""
 
-#: ../../../types/reference-types.rst:349
+#: ../../../types/reference-types.rst:354
 msgid "length"
 msgstr ""
 
-#: ../../../types/reference-types.rst:349
+#: ../../../types/reference-types.rst:354
 msgid "push"
 msgstr ""
 
-#: ../../../types/reference-types.rst:349
+#: ../../../types/reference-types.rst:354
 msgid "pop"
 msgstr ""
 
-#: ../../../types/reference-types.rst:492
+#: ../../../types/reference-types.rst:487
 msgid "dangling storage references"
 msgstr ""
 
-#: ../../../types/reference-types.rst:608
+#: ../../../types/reference-types.rst:603
 msgid "slice"
 msgstr ""
 
