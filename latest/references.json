@@ -37,9 +37,9 @@
     "branch" : "develop",
     "commit" : 
     {
-      "date" : "2026-11-16 13:44:53 +0100",
-      "hash" : "41d9e65bb809a1605b506507678e4987ff495926",
-      "title" : "Merge pull request #17224 from walnuthq/fix/json-integer-range-checks"
+      "date" : "2026-12-23 12:51:17 +0100",
+      "hash" : "8827887b0501bd3dbc870a8d6cb8f7cae8c1dd63",
+      "title" : "Build: Cmake 3.28 (#17488)"
     }
   },
   "type" : "branch",
